@@ -234,7 +234,7 @@ function buildHTML(data, bodyHtml) {
 
   // Header block
   parts.push('<div class="letter-header">');
-  parts.push('<div class="company-name">Aquila Space Technologies Pty Ltd</div>');
+  parts.push('<div class="company-name">' + escapeHtml(data.company || 'Aquila Space Technologies Pty Ltd') + '</div>');
   if (data.classification) {
     parts.push('<div class="classification">' + escapeHtml(data.classification) + '</div>');
   }
