@@ -6,7 +6,6 @@ draft: false
 ogImage: "https://ageofwonders.org/og/bridge-to-infinity.png"
 ---
 
-import Callout from '../../components/Callout.astro';
 import PullQuote from '../../components/PullQuote.astro';
 import DataInsight from '../../components/DataInsight.astro';
 import Share from '../../components/Share.astro';
@@ -14,22 +13,21 @@ import CollapsibleAppendix from '../../components/CollapsibleAppendix.astro';
 import Figure from '../../components/Figure.astro';
 import meridianLaunch from '../../../public/images/meridian-launch.png';
 import halcyonAngled from '../../../public/images/halcyon-angled.png';
-import lunarMassDriver from '../../../public/images/lunar-mass-driver.png';
 import earthset from '../../../public/images/Earthset.jpeg';
 
 Imagine the journey.
 
-Three g, sustained: a firm, even weight pressing you into the reclined seat. The cabin is small. Twelve people. Everyone breathing steadily against the load.
+Three g. A firm, even weight pressing you into the reclined seat. The cabin is small. Twelve people. Everyone breathing steadily against the load.
 
-You are inside a mountain, accelerating through an evacuated shaft bored through bedrock. The coils fire in sequence. No roar. No vibration. Just the low hum of grid electricity becoming speed. Thirty seconds. Eight hundred and fifty metres per second.
+You are inside a mountain. In a tunnel emptied of air, the coils fire in sequence. No roar. Just the low hum of grid electricity becoming speed. Thirty seconds. Eight hundred and fifty metres per second.
 
-The tunnel curves toward vertical. The push shifts sideways, centripetal, building. Three g becoming five, briefly touching seven at the tightest bend. Twenty seconds of roller-coaster geometry through the mountain's shoulder. Then it eases.
+The tunnel curves towards vertical. Your seat turns with the pull. Three g becoming five, briefly touching seven at the tightest bend. Twenty seconds through the mountain's shoulder. Then it eases.
 
 **And silence.**
 
-The vehicle coasts up the pylon in vacuum. Sixteen seconds of weightlessness. Through the window, the sky is black. Stars steady against deep indigo. The curve of the Earth runs pale along the southeast horizon. Twenty kilometres up, the air outside is less than a tenth of what it was on the ground.
+Your hands float off your lap. Sixteen seconds of weightlessness as the vehicle coasts up the pylon in vacuum. Through the window, stars steady against deep indigo shading into black. The curve of the Earth runs pale along the southeast horizon.
 
-The exit is gentle. At seven hundred metres per second, the thin air presses softly, less dynamic pressure than a rocket ever faces at Max Q. The lifting body banks: one smooth roll, about one g. Then the engine lights: a nudge, under one g, building over seven minutes to five g in the final seconds as propellant burns off. Most of the burn is below three g. Quieter than turbulence.
+Twenty kilometres up, you meet the air. There's just enough of it for the lifting body to bank. One smooth roll. Then the engine lights. A nudge at first, building over seven minutes as the tanks empty. Five g in the final seconds.
 
 Finally. Cutoff.
 
@@ -38,28 +36,29 @@ Finally. Cutoff.
 <Figure
   src={meridianLaunch}
   alt="Meridian electromagnetic launch system, vertical needle rising from a mountain summit into the stratosphere at night"
-  caption="Meridian concept. At twenty kilometres, the air is less than a tenth of its surface density."
-  wide
+  caption="Meridian, a proposal for a first stage that stays on Earth."
 />
 
 <span id="i-the-atmosphere-tax"></span>
 
 ## I. The Sky We Leave Behind
 
-To reach orbit, a spacecraft must gain speed while climbing through air.
+To stay up, you have to go sideways.
 
-A spacecraft in low Earth orbit moves at roughly 7.8 km/s. Fast enough to circle the planet in ninety minutes. But reaching orbit from the ground costs <a class="xref" href="#appendix-b">closer to 9.2 km/s</a>.<sup><a href="#ref-1">[1]</a></sup> That extra 1.4 km/s is almost entirely wasted fighting gravity and air. These losses compound exponentially through the rocket equation.<sup><a href="#ref-2">[2]</a></sup>
+In low Earth orbit you travel at nearly eight kilometres a second. Round the world in ninety minutes. To get there from the ground a rocket has to supply roughly 9.2 kilometres a second, much of the difference spent climbing against gravity and pushing through air.<sup><a href="#ref-1">[1]</a></sup> And the propellant for the last minute of the climb has to be lifted through every minute before it.<sup><a href="#ref-2">[2]</a></sup>
 
-Max Q—the moment of greatest aerodynamic pressure—shapes the vehicle's shell, structure, and engine schedule. Rockets are built around ninety seconds of dense air.
+The air presses hardest early in the flight. Engineers call that moment Max Q. It helps decide the shape of the vehicle, the strength of its shell, even when the engines must throttle back.
 
 <DataInsight
-  insight="95% of Earth's atmospheric mass sits below 25 km."
-  context="An elevated launcher would give the orbital stage a thinner atmosphere to cross."
+  insight="Climb twenty kilometres and you leave almost 95% of the atmosphere below you."
+  context="The little air that remains can still turn a wing."
 />
 
-Reusable rockets will bootstrap the space economy, pushing costs toward \$50–200/kg and seeding the first lunar industry. But chemical rocketry through dense atmosphere faces a throughput ceiling that has nothing to do with cost. Every launch deposits combustion products, soot, aluminium oxide, water vapour, directly into the stratosphere, where they accumulate.
+I expect reusable rockets to bring the cost of orbit down to \$50–200 a kilogram and seed the first lunar industry. But suppose the fare falls as far as we hope. What happens to the sky?
 
-NOAA-affiliated research shows non-linear stratospheric ozone and climate damage at roughly 10× current launch rates.<sup><a href="#ref-3">[3]</a></sup> Measurements already detect spacecraft re-entry metals in stratospheric aerosol at today's cadence.<sup><a href="#ref-4">[4]</a></sup> Moving civilisation off-Earth requires not 10× but 400–1,000× current orbital throughput, megatonnes per year, sustained for decades.
+Kerosene rockets leave soot in the stratosphere. In a NOAA study, ten times the soot meant a warmer stratosphere and less ozone.<sup><a href="#ref-3">[3]</a></sup> We can already find the metals of returning spacecraft in the particles drifting there.<sup><a href="#ref-4">[4]</a></sup>
+
+I want us to be able to carry millions of tonnes into orbit every year, hundreds of times what we carry now. We need a way to make that journey over and over again.
 
 Rockets are the horse. The Bridge is the railroad.
 
@@ -67,26 +66,25 @@ Rockets are the horse. The Bridge is the railroad.
 
 ## II. A Needle Through the Atmosphere
 
-The proposal is infrastructure: a vertical electromagnetic launcher, embedded in a mountain, reaching through the stratosphere.
+I propose we build a vertical electromagnetic launcher into a mountain and extend it into the stratosphere.
 
 **Meridian.**
 
 <Figure
   src={halcyonAngled}
   alt="Halcyon orbital vehicle banking through the upper atmosphere, angled view showing the lifting body geometry against a darkening sky"
-  caption="Halcyon concept. The proposed bank turns part of the launcher's vertical throw towards the horizon."
-  wide
+  caption="Halcyon, the proposed orbital stage, turning towards the horizon."
 />
 
-A tunnel accelerates the vehicle through bedrock. A pylon carries it from the summit into the stratosphere. At altitude, the lifting body banks, turning towards the horizon before the engine has burned a gram of propellant (<a class="xref" href="#appendix-c2">Appendix C2</a>, <a class="xref" href="#appendix-e">E</a>).
+The first difficulty is fitting that curve inside a mountain. A simple circular turn would rise almost fourteen kilometres on its own. The flight you took needs a different path (<a class="xref" href="#appendix-e">Appendix E</a>).
 
-Twenty kilometres is where three conditions coincide. Thick enough for a lifting body to bank: <a class="xref" href="#appendix-a">7% of sea-level density</a> gives real aerodynamic authority at even modest speeds. Sparse enough that the exit pulse is brief and structurally manageable, gentler than re-entry, which is already solved. And high enough that the aerodynamic bank carries the vehicle to <a class="xref" href="#appendix-c">~28–29 km before the engine lights</a>.
+The tunnel gives the vehicle its speed. The hollow pylon gives it a path through the densest part of the air. Then, before the engine has burned a gram of propellant, the vehicle needs the atmosphere back (<a class="xref" href="#appendix-c2">Appendix C2</a>).
 
-At that altitude, atmospheric pressure is under 2% of sea level. The engine fires in effectively true vacuum from ignition, at 99%+ of its theoretical efficiency. No other exit altitude satisfies all three as cleanly.
+At twenty kilometres, air has <a class="xref" href="#appendix-a">7% of its sea-level density</a>. Exit much higher and there's little for a wing to push against. Much lower and the air hits hard, particularly on the faster cargo flights. On the flight you took, the vehicle is still climbing as it banks. By the time the engine lights, you're <a class="xref" href="#appendix-c">about twenty-seven kilometres up</a>.
 
-The bank turns vertical speed towards the horizon. In the idealised geometry, gaining a hundred metres per second sideways costs about seven metres per second of climb speed. Call it the Pythagorean Dividend (<a class="xref" href="#appendix-c2">Appendix C2</a>). Drag still takes its share. The stratosphere becomes a gearbox, turning part of the launcher's vertical throw into speed the orbital stage can use.
+Here is the lovely part. At seven hundred metres per second, you can trade seven metres per second of climb for a hundred sideways. Try it with the sides of a right triangle. That's the ideal geometry. Drag still takes its share. I call it the Pythagorean Dividend (<a class="xref" href="#appendix-c2">Appendix C2</a>).
 
-Electricity provides the throw. Thin air provides the turn. Vacuum provides the burn. Each layer does less work because the one before it did more. The rocket equation amplifies every saving exponentially.
+Electricity provides the throw. Thin air provides the turn. Vacuum provides the burn.
 
 <span id="iii-the-workhorse-stage"></span>
 
@@ -96,17 +94,17 @@ Electricity provides the throw. Thin air provides the turn. Vacuum provides the 
 
 ## III. The Mountain is a Stage
 
-Once the atmosphere is someone else's problem, the orbital stage transforms.
+What would you build if you could start the flight of your rocket up there?
 
-Call it Halcyon. It ignites in near-vacuum, already banked toward the horizon. Its nozzle can expand fully for space. The same lifting body that turns through the thin air comes home to a runway, using the re-entry techniques that reusable spacecraft have developed (<a class="xref" href="#appendix-c3">Appendix C3</a>).<sup><a href="#ref-5">[5]</a></sup>
+Call it Halcyon. Its engine has the wide nozzle of a space-going upper stage. The same lifting body that turns through the thin air on the way out brings it home to a runway (<a class="xref" href="#appendix-c3">Appendix C3</a>).<sup><a href="#ref-5">[5]</a></sup>
 
 And it can use hydrogen.
 
-Ground vehicles default to dense propellants that survive Max Q. Hydrogen offers far higher exhaust velocity, but its bulk punishes sea-level flight. Meridian removes that constraint. The engine fires a pure vacuum nozzle at full expansion ratio. It is like the second stage of a two-stage rocket.<sup><a href="#ref-6">[6]</a></sup>
+Liquid hydrogen takes up a great deal of room. Launch from the ground and you have to push those tanks through dense air. Up here the broad body gives the tanks somewhere to go, and the engine can take full advantage of hydrogen's high exhaust velocity.<sup><a href="#ref-6">[6]</a></sup>
 
-In the cargo model, hydrogen and oxygen cut propellant by 64% against the all-rocket kerosene baseline; the gentler crewed flight saves 58% (<a class="xref" href="#appendix-d">Appendix D</a>). Halcyon's broad body gives the bulky hydrogen somewhere to go. Nuclear thermal propulsion offers a later upgrade (<a class="xref" href="#appendix-m">Appendix M</a>).<sup><a href="#ref-7">[7]</a></sup>
+In the model, Meridian and a hydrogen–oxygen engine together save 64% of the propellant on a cargo flight compared with a kerosene rocket lifting the same final mass. The gentler passenger flight saves 58% (<a class="xref" href="#appendix-d">Appendix D</a>). A nuclear thermal engine could take the idea further (<a class="xref" href="#appendix-m">Appendix M</a>).<sup><a href="#ref-7">[7]</a></sup>
 
-Engineers have chased the spaceplane since the 1960s. A reusable single-stage-to-orbit vehicle must fit structure, propellant, and payload inside an unforgiving mass budget. The X-33 and VentureStar ran into that constraint (<a class="xref" href="#appendix-q">Appendix Q</a>). Meridian moves the starting line to 20 km. In the model, that leaves room for a reusable vehicle and useful cargo.
+For decades, the dream of a reusable spaceplane has come down to what weighs how much. Give the hydrogen tank a stronger wall and you may have spent the weight of your cargo. The X-33 programme ran straight into that tank problem (<a class="xref" href="#appendix-q">Appendix Q</a>). Move the starting line twenty kilometres up and the arithmetic changes.
 
 <PullQuote>
 
@@ -119,29 +117,31 @@ The mountain carries what the vehicle never could.
 
 ## IV. A Timetable to Orbit
 
-The difference between a space programme and a space economy is cadence. A mature orbital economy needs the regularity of ports, rail, and container shipping.
+If you miss today's flight, when is the next one?
 
-**The port.** Meridian is fixed infrastructure, used constantly, maintained on schedules, amortised over decades. It never moves. Electricity is Meridian's main variable input. Vehicle propellant, maintenance, and amortisation set the delivered price.
+The difference between a space programme and a space economy is cadence. A port can tell you when the next ship sails. A railway can tell you when the next train leaves. Imagine being able to ask the same question of a mountain.
 
-**The locomotive.** Halcyon: a reusable lifting body, optionally crewed, that mates with Meridian, completes orbital insertion in near-vacuum, glides back to a runway, and turns around for the next flight.
+**The port.** Meridian stays put. You build it once, maintain it for decades and spread the cost across every departure.
 
-**The container.** Standardised cargo pods, sized to the launcher bore and the shuttle bay. The container is cheap. The locomotive is expensive. You replace containers. You maintain locomotives.
+**The locomotive.** Halcyon takes a load into orbit, glides back to a runway and returns for another.
 
-The throughput changes the conversation. In 2024, all of humanity put roughly 2,171 tonnes into orbit.<sup><a href="#ref-8">[8]</a></sup> One launcher at daily cadence delivers more than ten times that. Faster cadences scale toward <a class="xref" href="#appendix-g">400× the world's annual upmass</a> at a shot an hour.
+**The container.** A standard cargo pod fits the bore of the launcher and the bay of the shuttle. The container is cheap. The locomotive is expensive. You replace containers. You maintain locomotives.
+
+In 2024 the whole world put 2,171 tonnes of spacecraft into orbit.<sup><a href="#ref-8">[8]</a></sup> At <a class="xref" href="#appendix-g">fifty tonnes of cargo a day</a>, one launcher would pass that mark in February. Now imagine a departure every hour.
 
 <span id="v-the-two-mass-drivers"></span>
 
 ## V. The Moon Supplies the Bricks
 
-The Moon is the natural source of bulk mass for space.
+Suppose you wanted to build a city up there. Where would you get the aluminium?
 
-The Moon's gravity well is 22 times shallower than Earth's.<sup><a href="#ref-9">[9]</a></sup> The energy to lift a kilogram of structural aluminium from the Moon to cis-lunar orbit is less than <a class="xref" href="#appendix-h">one-twentieth the energy to lift the same kilogram from Earth</a>.<sup><a href="#ref-10">[10]</a></sup> And the Moon has no atmosphere, no vacuum tube, no aerodynamic heating, no Max Q. A lunar mass driver is roughly 14 km of track at 20g under open sky, powered from crater rims where the Sun almost never sets.
+For the energy it takes a kilogram to escape Earth, twenty-two kilograms can escape the Moon.<sup><a href="#ref-9">[9]</a></sup> Even for delivery to high Earth orbit, the estimate is <a class="xref" href="#appendix-h">less than a twentieth</a>.<sup><a href="#ref-10">[10]</a></sup> And on the Moon you can lay fourteen kilometres of track under the open sky. No vacuum tube. No aerodynamic heating. No Max Q.
 
-Launching processed material from the Moon into cis-lunar orbit costs roughly <a class="xref" href="#appendix-j">\$0.04/kg in electricity</a>. Processing the regolith costs far more. The gravity well is the part that disappears.<sup><a href="#ref-11">[11]</a></sup>
+At three cents a kilowatt-hour, a lunar mass driver could send a kilogram of aluminium on its way for about <a class="xref" href="#appendix-j">four cents in electricity</a>.<sup><a href="#ref-11">[11]</a></sup> The expensive part is getting the aluminium out of the rock.
 
-The Moon's crust is exactly the inventory a space civilisation needs for bulk construction: oxygen, silicon, aluminium, iron, magnesium, calcium, titanium.<sup><a href="#ref-12">[12]</a></sup> Structural metals, glass, ceramics, radiation shielding, the heavy, voluminous things that dominate construction mass and are expensive to launch from Earth because there is so much of them.
+Underfoot are oxygen, silicon, aluminium, iron, magnesium, calcium and titanium.<sup><a href="#ref-12">[12]</a></sup> Enough to begin making the beams, the windows, the ceramic tiles and the thick walls that will stand between a sleeping family and the radiation outside.
 
-The round-trip light time to the Moon is about 2.6 seconds: too slow for direct reflexes, fast enough for supervised teleoperation of industrial robots, excavators, and fabrication systems.<sup><a href="#ref-13">[13]</a></sup> The first lunar industrial base runs on machines and a data link.
+A signal goes to the Moon and back in about 2.6 seconds. Too slow for your hand on the controls to catch a slipping load. Fast enough to tell a machine where to dig next.<sup><a href="#ref-13">[13]</a></sup> The first lunar industrial base runs on machines and a data link.
 
 <PullQuote>
 
@@ -149,9 +149,9 @@ The Moon supplies the bricks. Electricity lifts them.
 
 </PullQuote>
 
-An O'Neill-scale rotating habitat for 10,000 people might mass 150,000 tonnes. If the Moon supplies 90% of that as structural bulk, Earth only needs to export roughly 15,000 tonnes per habitat, about 1.5 tonnes per person. As orbital fabs mature, the per-capita burden decays toward an irreducible floor of genuinely Earth-origin things: semiconductors, biological diversity, precision instruments, cultural capital. The full decay model is in <a class="xref" href="#appendix-l">Appendix L</a>.
+Take a rotating habitat for ten thousand people, weighing 150,000 tonnes. Let the Moon supply nine tenths of it. That leaves a tonne and a half to bring from Earth for each future resident. As the workshops up there learn to make more of what they need, the cargo from Earth gets smaller and more precious. A precision instrument. A chip. A seed (<a class="xref" href="#appendix-l">Appendix L</a>).
 
-Housing is one task; carrying people there is another. A passenger needs a vehicle, propellant, life support, and reserves. Reuse makes the journey cheaper over time. Cargo goes first, until the fare falls far enough that millions can choose to follow.
+And one day a passenger. A berth, air, water and a margin for the journey home all cost mass. Cargo goes first, until the fare falls far enough that millions can choose to follow.
 
 Earth exports the blueprint. The Moon exports the bricks. Cis-lunar space builds the city.
 
@@ -164,20 +164,17 @@ Earth exports the blueprint. The Moon exports the bricks. Cis-lunar space builds
 
 ## VI. For a City Between Two Worlds
 
-An economy needs supply chains that close, transactions that settle, and machines that take instructions. Across the Earth–Moon system, a signal returns in under three seconds: slow enough to notice, fast enough to coordinate. Beyond the Moon, the delay grows quickly. Cis-lunar space can still function as one economy because its machines, markets, and people can answer one another.<sup><a href="#ref-14">[14]</a></sup>
+Two and a half seconds is a curious distance. It's a long time for a reflex. It's a perfectly ordinary pause in a conversation. A machinist on the Moon can show an engineer on Earth the part that won't fit, turn it over and try the suggestion while they're still talking.<sup><a href="#ref-14">[14]</a></sup>
 
 <PullQuote>
 
-Meridian makes orbit cheap. Latency defines how far the economy stretches.
+Meridian brings down the fare. The speed of light decides how far we can go and still work side by side.
 
 </PullQuote>
 
+I think heavy industry will go first. The ore comes from the Moon. Radiators discharge the heat of the furnaces into the dark. In the right orbit, sunlight is nearly continuous. [Computation follows power](/essays/leviathan). Then workers. Then families. Then cities.
 
-Inside that neighbourhood, industry migrates in a specific order.
-
-Heavy industry goes first. Smelting, refining, and chemical processing generate heat and waste Earth's biosphere must absorb. In space, radiators discharge heat into the dark. Feedstock arrives from the Moon. Power follows industry. At the right high orbit, sunlight is nearly continuous. [Computation follows power](/essays/leviathan). Then workers. Then families. Then cities.
-
-Each arrival depends on the one before it. Population follows closed logistics, the same way every city in history was a port or a crossroads before it was a home.
+A port becomes a home when the ships come often enough to count on.
 
 
 <span id="vii-the-great-de-industrialisation"></span>
@@ -188,41 +185,33 @@ Each arrival depends on the one before it. Population follows closed logistics, 
 
 For three centuries, industrial civilisation has used Earth's atmosphere as a chimney, its rivers as coolant, its crust as a mine, and its ecosystems as a buffer against the side effects of production.
 
-Meridian changes that.
-
-Once heavy industry can operate in space, powered by continuous solar energy, fed by lunar material, cooled by radiators facing the void, the pressure on Earth's biosphere begins to reverse.
+Consider just the walls of that city. Mine the metal on Earth and the mine is here, the tailings are here, the river running past them is here. Make the walls from lunar rock and the river has nothing to do with it.
 
 <Figure
   src={earthset}
-  alt="Earthset photographed by the Artemis II crew, Earth setting below the lunar horizon"
-  caption="Earthset, Artemis II, 2026. The world an orbital economy would leave behind."
+  alt="A crescent of blue and white Earth sinks behind the grey, cratered limb of the Moon."
+  caption="Earthset. Photographed by the Artemis II crew on 6 April 2026. NASA."
   wide
 />
 
-The atmosphere stops absorbing industrial waste heat. The oceans stop receiving runoff from extraction. Mines close because their products are better sourced from the Moon. Smelters, refineries, and chemical plants migrate to orbital platforms where their emissions no longer enter a living biosphere.
+The first great customer for a factory in space is the next factory in space. Beams, tanks, solar arrays and radiators stay where they were made. A city grows without opening another mine on Earth.
 
-Space industry manufactures infrastructure for space residents: habitat shells, solar arrays, structural trusses, propellant tankage, radiator panels. The output stays in space because the customers are in space. At scale, the orbital economy consumes its own output to grow.
-
-Earth becomes selective about what it hosts. Biology. Culture. Agriculture on land that was never strip-mined. Forests that were never cleared for industry. Rivers that run clean because no one is using them as coolant.
+I want us to go further. As more of us live and work up there, we can begin to choose what stays here. Which valley to give back to the forest. Which river to let run cold again.
 
 <DataInsight
   insight="The most ambitious conservation project in history could be an infrastructure programme."
   context="Give industry somewhere better to go."
 />
 
-Earth needs civilisation to grow large enough to move its heaviest footprint somewhere else. Give it a larger canvas. The footprint shrinks.
-
-Meridian has its own costs: solar land use, electrolysis water demand, re-entry aerosols, orbital debris governance. Each demands serious engineering (<a class="xref" href="#appendix-n">Appendix N</a>).<sup><a href="#ref-15">[15]</a></sup><sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-16">[16]</a></sup><sup><a href="#ref-17">[17]</a></sup> But the sum of managed externalities at scale is categorically smaller than continuing to use Earth's biosphere as a process buffer.
+Meridian itself takes land for solar power and water for hydrogen. Every returning vehicle crosses the atmosphere. Every new orbit we use has to be kept clear (<a class="xref" href="#appendix-n">Appendix N</a>).<sup><a href="#ref-15">[15]</a></sup><sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-16">[16]</a></sup><sup><a href="#ref-17">[17]</a></sup> I believe we can leave a smaller footprint here by growing large enough to put our heaviest industries elsewhere.
 
 <span id="viii-the-cathedral"></span>
 
 ## VIII. Building Our Cathedral
 
-This will be a programme of infrastructure built across generations, the way cathedrals were built, by people who knew they would never see the finished work, for communities that did not yet exist.
+We will build this the way we built cathedrals, across generations, for communities that do not yet exist, knowing we may never see the finished work.
 
-Each phase depends on the one before it. Rockets bootstrap the lunar economy. The lunar economy justifies Meridian. Meridian feeds the orbital build-out. The build-out creates the demand that pulls industry, then populations, off-world. The chain ends with [the free starships](/essays/the-free-starship): vessels that can leave the supply line behind.
-
-Once Meridian is built, the cost of orbit drops to electricity and process engineering. The Moon supplies the mass. Earth supplies only the complexity. Cis-lunar industry builds what cis-lunar residents need.
+Rockets carry the first machines to the Moon. The work those machines begin gives us a reason to build Meridian. A timetable to orbit lets people make a life there. And one day those people build [the free starships](/essays/the-free-starship), vessels that can leave the supply line behind.
 
 And Earth becomes what it always could have been.
 
@@ -237,25 +226,23 @@ And Earth becomes what it always could have been.
 
 <CollapsibleAppendix title="Technical Appendix">
 
-The appendices follow the design from ascent to settlement. Their reference cases use different mass and energy boundaries:
+How much of a rocket's work can a mountain do? These are my estimates. The first tables follow a flight. The later ones ask what it would take to run a service.
 
-| Question | Read | Comparison boundary |
+| Question | Read | What the comparison assumes |
 |---|---|---|
-| What reaches the orbital stage? | <a class="xref" href="#appendix-a">A–C3</a> | Atmosphere, trajectory, bank, and exit loads; crew and cargo remain separate. |
-| How much propellant is saved? | <a class="xref" href="#appendix-d">D–D2</a> | 100 t post-burn mass; reference cargo engine duty 7.2 km/s. |
-| What must be built? | <a class="xref" href="#appendix-e">E–F2</a> | Shared bore, terminal structure, and the pylon-free alternative. |
-| What does transport cost? | <a class="xref" href="#appendix-g">G–K</a> | Launcher energy, lunar export, and delivered payload; K uses 7.7 km/s. |
-| What happens at scale? | <a class="xref" href="#appendix-l">L–P</a> | Settlement scenarios and industrial burdens; M uses 7.3 km/s, while O retains its stated 116 kWh/kg case. |
-| What can break the proposal? | <a class="xref" href="#appendix-q">Q–R</a> | Payload margin and dated or engineering-dependent falsifiers. |
+| What happens when the vehicle meets the air? | <a class="xref" href="#appendix-a">A–C3</a> | Two flights, one for passengers and one for freight |
+| How much propellant stays on the ground? | <a class="xref" href="#appendix-d">D–D2</a> | 100 t of vehicle and cargo after the burn, 7.2 km/s for the cargo engine |
+| What must we build? | <a class="xref" href="#appendix-e">E–F2</a> | A shared bore, a pylon and a possible route without one |
+| What does the journey cost? | <a class="xref" href="#appendix-g">G–K</a> | Electricity, propellant, vehicle and infrastructure. K uses 7.7 km/s |
+| What would a city need? | <a class="xref" href="#appendix-l">L–P</a> | Settlement and industry. M uses 7.3 km/s. O uses 116 kWh/kg delivered |
+| Where could the argument fail? | <a class="xref" href="#appendix-q">Q–R</a> | Mass left for cargo, engineering tests and dates |
 
-Keep post-burn mass distinct from payload, kinetic energy from wall-plug energy, and energy cost from the full delivered price. Each calculation states its own assumptions.
+A tonne that reaches orbit may be part of the vehicle coming home. Where the question is what a customer receives, I count only the payload.
 
 
-### <span id="appendix-a" class="appendix-anchor"></span>A. Atmospheric Density and the 95% Line
+### <span id="a-atmospheric-density-and-the-95-line"></span><span id="appendix-a" class="appendix-anchor"></span>A. How Much Air Is Left?
 
-*The launcher exit dynamic pressure is high and useful.*
-
-Using the U.S. Standard Atmosphere (1976),<sup><a href="#ref-18">[18]</a></sup> air density $\rho$ falls approximately exponentially with altitude:
+Density tells us how much air the wing meets. Pressure tells us the weight of the whole column still overhead. Both come from the *U.S. Standard Atmosphere*.<sup><a href="#ref-18">[18]</a></sup>
 
 | Altitude (km) | $\rho$ (kg/m³) | % of sea-level density | Cumulative mass above (%) |
 |---|---|---|---|
@@ -265,9 +252,9 @@ Using the U.S. Standard Atmosphere (1976),<sup><a href="#ref-18">[18]</a></sup> 
 | 25 | 0.039 | 3.2% | ~2.5% |
 | 30 | 0.018 | 1.5% | ~1.2% |
 
-Atmospheric pressure at altitude $h$ approximates the weight of the overlying air column: $P(h) = P_0 \, e^{-h/H}$, where $H \approx 8.5$ km is the scale height. Since pressure is proportional to the mass of air above, ~94% of atmospheric mass lies below 20 km, ~97% below 25 km, and ~99% below 30 km (the body's "95% below 25 km" is the conservative round).
+About 94.5% of the mass of the atmosphere lies below 20 km and 97.5% below 25 km. A simple approximation is $P(h) = P_0 \, e^{-h/H}$, where $P_0$ is sea-level pressure and $H$ the scale height. The table uses the standard atmosphere, since $H$ varies with temperature.
 
-Dynamic pressure at launcher exit: $q = \tfrac{1}{2}\rho v^2$
+What the vehicle feels also depends on its speed $v$. In air of density $\rho$, the dynamic pressure is $q = \tfrac{1}{2}\rho v^2$.
 
 | Exit altitude | $\rho$ (kg/m³) | $v$ = 2.5 km/s | $v$ = 3.0 km/s |
 |---|---|---|---|
@@ -275,50 +262,42 @@ Dynamic pressure at launcher exit: $q = \tfrac{1}{2}\rho v^2$
 | 25 km | 0.039 | 122 kPa | 176 kPa |
 | 30 km | 0.018 | 56 kPa | 81 kPa |
 
-For comparison, a typical rocket experiences Max Q of 30–40 kPa at ~12 km altitude and ~500 m/s. A lower exit (20–25 km) exposes the vehicle to more air. More air means higher aerodynamic authority for the bank manoeuvre that converts surplus vertical velocity into horizontal momentum (<a class="xref" href="#appendix-c2">Appendix C2</a>).
-
-A lower exit shortens the pylon and increases aerodynamic authority. At 20 km, the purpose-built cargo model gains about 500 m/s horizontally. Its 3 km/s climb carries it rapidly through the highest-pressure layer.
+At 20 km, the passenger flight at 700 m/s meets about 22 kPa, below a typical rocket's 30–40 kPa maximum. Fast cargo meets 401 kPa. The same air that gives the wing purchase also loads it. C2 estimates the turn and C3 the price the structure pays.
 
 
-### <span id="appendix-b" class="appendix-anchor"></span>B. Launch Budget Decomposition
+### <span id="b-launch-budget-decomposition"></span><span id="appendix-b" class="appendix-anchor"></span>B. Where the Speed Goes
 
-*The benefit of altitude is atmospheric bypass, not orbital mechanics.*
-
-A representative NASA launch budget for a 200 km circular orbit:<sup><a href="#ref-1">[1]</a></sup>
+Consider a flight to a circular orbit 200 km above Earth. The values below are an illustrative budget. The actual losses depend on the flight path.<sup><a href="#ref-1">[1]</a></sup> I use 9.2 km/s as the round comparison case throughout.
 
 | Component | $\Delta v$ (km/s) | Notes |
 |---|---|---|
-| Ideal surface-to-orbit | 7.97 | Vis-viva from surface to 200 km circular |
+| Ideal surface-to-orbit | 8.03 | 7.97 onto an ellipse grazing Earth, then 0.06 to circularise |
 | Earth rotation credit | −0.41 | At 28.5° latitude (Cape Canaveral class) |
 | Gravity loss | +1.10 | Propellant spent fighting gravity during ascent |
 | Drag loss | +0.50 | Propellant spent overcoming aerodynamic drag |
 | Steering loss | +0.10 | Trajectory shaping and guidance corrections |
-| **Total rocket $\Delta v$** | **9.26** | |
+| **Total rocket $\Delta v$** | **9.32** | |
 
-Circular orbital speed at 200 km: $v_{circ} = \sqrt{\mu / (R_E + h)} \approx 7.79$ km/s.
+Earth's gravitational parameter $\mu$ and radius $R_E$ give the circular speed at altitude $h$, $v_{circ} = \sqrt{\mu / (R_E + h)} \approx 7.79$ km/s at 200 km.
 
-**What the launcher removes.** A near-vertical electromagnetic assist to ~20 km altitude and ~3 km/s upward velocity eliminates or sharply reduces:
-- Drag loss (~0.5 km/s): payload exits above 93%+ of the atmosphere
-- Gravity loss (~0.9–1.1 km/s): all but eliminated. The launcher does the vertical climb electromagnetically (no engine burn, no gravity loss during ascent). The lifting body banks immediately after exit, converting vertical momentum into horizontal momentum aerodynamically before engine ignition, so the powered burn begins near-horizontal and nearly perpendicular to the gravity vector
-- Steering loss (~0.1 km/s): the vacuum stage can pitch directly to optimal burn attitude
-- *Additional*: the aerodynamic bank converts ~100–500 m/s of surplus vertical velocity into horizontal momentum at zero propellant cost, depending on vehicle class (~500 m/s for purpose-built cargo at 3 km/s, ~100 m/s for human-rated at 700 m/s with full bank. See <a class="xref" href="#appendix-c2">Appendix C2</a>)
+**What Meridian takes on.** Give cargo a 1.5 km/s allowance for the climb and a further 500 m/s for the bank. That leaves the engine 7.2 km/s. Give the slower passenger flight 1.3 km/s for the climb and about 100 m/s for the bank. That leaves 7.8 km/s (Appendix C2).
 
-The cargo budget removes roughly 1.5 km/s of launch losses and credits another 500 m/s to the bank, leaving about 7.2 km/s for the engine. The human case exits at 700 m/s, gains about 100 m/s aerodynamically, and assigns about 7.8 km/s to the engine. See <a class="xref" href="#appendix-c2">Appendix C2</a>.
+These are assumptions about the whole flight. A powered trajectory has to show what is left of the vertical speed after the turn and how much the stage loses to gravity and drag. Counting the lift impulse alone gives too much credit to the wing.
 
-**Altitude vs velocity contribution.** The change in required circular orbital speed due to the slightly larger orbital radius at 30 km is:
+How much does height alone change the circular speed? Even at 30 km the difference is small. With distances in kilometres,
 
 $$
 \Delta v_{alt} = v_{circ}(0) - v_{circ}(30\text{ km}) = \sqrt{\frac{\mu}{R_E}} - \sqrt{\frac{\mu}{R_E + 30}} \approx 19 \text{ m/s}
 $$
 
-The 19 m/s change is negligible beside the atmospheric and gravity-loss savings.
+Compare those 19 m/s with the 1,500 m/s attributed to the climb.
 
 
 ### <span id="appendix-c" class="appendix-anchor"></span>C. Ballistic Arc and Burn Window
 
-These unpowered arcs define the coasting envelope. The intended stage banks and ignites seconds after exit, so its powered trajectory departs from the table almost immediately.
+If the engine never lit, how long would the stage have above the exit? Ignore air and treat gravity as constant for a first estimate. The intended flight starts turning almost at once.
 
-From an exit altitude $h_0$ with vertical velocity $v_0$, the additional height gained on an unburned arc:
+Starting at altitude $h_0$ with vertical speed $v_0$, the vehicle gains an additional height
 
 $$
 \Delta h = \frac{v_0^2}{2g}
@@ -334,18 +313,18 @@ where $g \approx 9.8$ m/s² at 20 km (negligibly less than surface $g_0$).
 | 25 km | 3.0 | 459 km | 484 km | 306 s (5.1 min) | ~10 min |
 | 30 km | 3.0 | 459 km | 489 km | 306 s (5.1 min) | ~10 min |
 
-The 3 km/s cargo case has roughly ten minutes above its 20 km exit altitude without a burn. The intended bank gains about 500 m/s before ignition; the powered ascent uses that speed rather than following the full ballistic arc. See <a class="xref" href="#appendix-c2">Appendix C2</a>.
+Cargo has roughly ten minutes above the exit in this approximation. Supplying 7.2 km/s in a five-minute burn requires an average acceleration of $\bar{a} = 7200 / 300 = 24$ m/s², about 2.4 g.
 
-For a cargo hydrolox stage with $\Delta v \approx 7.2$ km/s (after ~500 m/s aero credit at 20 km), a 5-minute burn (300 s) gives average acceleration $\bar{a} = 7200 / 300 = 24$ m/s², or about 2.4 g—a reasonable upper-stage acceleration for cargo. The crewed vehicle burns for ~7 minutes from 0.9 g to 5 g (85% below 3 g); its 2.4-minute ballistic window is extended by wing lift and centrifugal effects, so the burn fits comfortably. See <a class="xref" href="#appendix-e">Appendix E</a>.
+The passenger case is harder. The opening ride assumes roughly eleven seconds of banking, then a seven-minute burn from 0.9 to 5 g. The unpowered arc gives only 2.4 minutes. Lift, thrust and the growing horizontal speed must keep the vehicle aloft for the rest of the climb. Establishing that trajectory remains an open question. See <a class="xref" href="#appendix-e">Appendix E</a>. At constant thrust and exhaust speed, burning the passenger propellant in 420 seconds gives 0.91 g at ignition and 5.02 g at cutoff, before gravity and drag.
 
 
-### <span id="appendix-c2" class="appendix-anchor"></span>C2. Aerodynamic Turn Optimisation
+### <span id="c2-aerodynamic-turn-optimisation"></span><span id="appendix-c2" class="appendix-anchor"></span>C2. How Far Can a Wing Turn the Climb?
 
-The cargo model supplies about 3 km/s vertically while reserving roughly 500–700 m/s to remain above the atmosphere during the burn. The bank converts part of the surplus to horizontal velocity. The following approximation estimates that conversion.
+The wing has only a few seconds in useful air. How much sideways speed can it gain before the air thins? The cargo case starts at 3 km/s and assumes it needs some 500–700 m/s of vertical speed in reserve.
 
 **Closed-form solution.** Air density falls exponentially with altitude: $\rho(h) = \rho_0 \, e^{-(h - h_0)/H}$ where $H \approx 7.5$ km is the scale height. For a vehicle climbing at velocity $v_0$, altitude increases as $h(t) \approx h_0 + v_0 t$, so $\rho(t) = \rho_0 \, e^{-v_0 t / H}$.
 
-The lateral acceleration from aerodynamic lift is:
+Let $S$ be wing area, $C_L$ the lift coefficient and $m$ the vehicle's mass, including propellant. The lateral acceleration due to lift is
 
 $$
 a(t) = \frac{\tfrac{1}{2}\rho(t) \, v_0^2 \, S \, C_L}{m} = \frac{\rho_0 \, v_0^2 \, S \, C_L}{2m} \, e^{-v_0 t / H}
@@ -357,35 +336,33 @@ $$
 \boxed{\Delta v_{\text{aero}} = \frac{\rho_0 \, v_0 \, H \, S \, C_L}{2m}}
 $$
 
-This is exact in the limit of constant climb speed (a good approximation: the vehicle loses only ~2–3% of its 3 km/s to gravity during the ~3 s of significant aero authority). Aero delta-v scales linearly with exit density $\rho_0$, exit speed $v_0$, scale height $H$, and the vehicle's lift parameter $S C_L / m$.
+With constant speed and lift coefficient, the sideways impulse per kilogram grows in proportion to the density at exit. In this approximation, lowering the exit by $H\ln 2 \approx 5$ km doubles the gain. It also doubles the initial load.
 
-Since $\rho_0 = \rho_{\text{SL}} \, e^{-h_0/H}$, **every $H\ln 2 \approx 5$ km lower in exit altitude doubles the free delta-v** (each 7.5 km multiplies it by $e$). This is why exit altitude matters so much.
+**What does a larger vehicle gain?** It needs a larger wing to land. The question is how much weight each square metre must carry.
 
-**Wing loading.** The formula uses full exit mass, including propellant. A 50 t payload with hydrolox for a 7.2 km/s burn gives roughly 484 t at exit.
-
-Runway landing sets planform area through $W_L=m_{\text{final}}g/S$. With $m_{\text{exit}}=R\,m_{\text{final}}$, substitution gives:
+Let $W_L=m_{\text{final}}g/S$ be the wing loading just after the burn, with the cargo still aboard. An empty return will be lighter. With $m_{\text{exit}}=R\,m_{\text{final}}$, substitution gives
 
 $$
 \boxed{\Delta v_{\text{aero}} = \frac{\rho_0 \, v_0 \, H \, C_L \, g}{2 \, R \, W_L}}
 $$
 
-**Absolute mass cancels.** Landing wing loading, lift coefficient, exit density, and mass ratio determine the result. A heavier vehicle requires proportionally more planform.
+The absolute mass cancels. Double the mass and double the wing, keeping the mass ratio and lift coefficient fixed, and the turn is the same.
 
-For a purpose-built cargo drone landing at $W_L \approx 2{,}000$ N/m² (approach speed ~130 knots, comparable to a regional airliner) with $C_L = 0.5$ at ~30° hypersonic AoA, carrying 50 t of payload and ~390 t of hydrolox at exit ($R \approx 4.8$): planform area ~490 m² (~31 m × 16 m), total exit mass ~484 t. At 20 km exit this gives ~500 m/s—half a kilometre per second of free horizontal velocity, earned from the air itself.
+Take 100 t after the burn, about half of it cargo. With $W_L = 2{,}000$ N/m², the wing covers 490 m². The 7.2 km/s case in D puts 485 t at the exit. With $C_L = 0.5$ and $R = 4.85$, the air at 20 km gives the vehicle about half a kilometre per second sideways.
 
-**Design envelope.** For a 50 t payload at $v_0 = 3$ km/s, hydrolox, $\varepsilon = 0.10$, solved self-consistently ($R$ and $\Delta v_{\text{aero}}$ co-determined):
+**Sensitivity to altitude.** Hold the cargo mass ratio fixed. For these estimates and the tables that follow, I use standard gravity of 9.80665 m/s² and round at the end.
 
 | Exit altitude | $\rho_0$ (kg/m³) | $q_0$ (kPa) | Aero $\Delta v$ (conservative) | Aero $\Delta v$ (purpose-built) | Peak lateral $g$ (conservative) | Peak lateral $g$ (purpose-built) |
 |---|---|---|---|---|---|---|
-| 15 km | 0.195 | 878 | 527 m/s | 1,097 m/s | 21 g | 44 g |
-| 18 km | 0.122 | 549 | 329 m/s | 686 m/s | 13 g | 28 g |
-| 20 km | 0.089 | 401 | 240 m/s | 501 m/s | 10 g | 20 g |
-| 22 km | 0.065 | 293 | 175 m/s | 366 m/s | 7 g | 15 g |
-| 25 km | 0.039 | 176 | 105 m/s | 219 m/s | 4.3 g | 9 g |
-| 28 km | 0.024 | 108 | 65 m/s | 135 m/s | 2.6 g | 5.5 g |
-| 30 km | 0.018 | 81 | 49 m/s | 101 m/s | 2.0 g | 4.1 g |
+| 15 km | 0.195 | 878 | 444 m/s | 1,109 m/s | 18.1 g | 45.2 g |
+| 18 km | 0.122 | 549 | 278 m/s | 694 m/s | 11.3 g | 28.3 g |
+| 20 km | 0.089 | 401 | 202 m/s | 506 m/s | 8.3 g | 20.6 g |
+| 22 km | 0.065 | 293 | 148 m/s | 370 m/s | 6.0 g | 15.1 g |
+| 25 km | 0.039 | 176 | 89 m/s | 222 m/s | 3.6 g | 9.0 g |
+| 28 km | 0.024 | 108 | 55 m/s | 136 m/s | 2.2 g | 5.6 g |
+| 30 km | 0.018 | 81 | 41 m/s | 102 m/s | 1.7 g | 4.2 g |
 
-Conservative: $W_L = 3{,}000$ N/m², $C_L = 0.3$, $L/D = 2.0$ (smaller planform, moderate bank). Purpose-built: $W_L = 2{,}000$ N/m², $C_L = 0.5$, $L/D = 1.5$ (large planform, aggressive bank). Both columns are self-consistent: $R$ is computed from the remaining stage duty after aero credit.
+The conservative case assumes $W_L = 3{,}000$ N/m², $C_L = 0.3$ and a lift-to-drag ratio $L/D = 2.0$. The larger wing uses $2{,}000$ N/m², $C_L = 0.5$ and $L/D = 1.5$. The columns extrapolate the two reference gains at 20 km. Large changes in speed or direction require a new trajectory calculation.
 
 Peak lateral $g$ is the instantaneous load at exit, decaying to 37% within 2.5 seconds ($H/v_0$) as the vehicle climbs into thinner air. These are *brief* pulses, not sustained loads.
 
@@ -403,92 +380,86 @@ $$
 
 | Payload class | $g$-limit | Min exit altitude (conservative) | Min exit altitude (purpose-built) |
 |---|---|---|---|
-| Bulk cargo | 30 g | ~14 km | ~17 km |
-| Rugged cargo | 20 g | ~16 km | ~19 km |
-| Sensitive cargo | 10 g | ~21 km | ~24 km |
-| Human-rated at 3 km/s (brief 5g peak) | 5–7 g | ~24–26 km | ~27–29 km |
+| Bulk cargo | 30 g | ~12 km | ~18 km |
+| Rugged cargo | 20 g | ~14 km | ~20 km |
+| Sensitive cargo | 10 g | ~19 km | ~24 km |
+| Hypothetical lower limit | 5–7 g | ~21–23 km | ~27–29 km |
 
-The table applies at 3 km/s, where exit pressure at 20 km is about 401 kPa. The human vehicle uses a lower speed.
+I interpolated the logarithm of density between rows of the table above, adding 0.414 kg/m³ at 10 km and 0.0082 at 35 km. These are approximate limits on lift alone at 3 km/s. They exclude drag and any load in the tunnel.
 
-**The human vehicle exits at ~700 m/s.** At that speed, exit dynamic pressure is only ~22 kPa, gentler than a rocket's Max Q. The peak lateral g at full bank ($C_L = 0.5$) is:
+**The human vehicle exits at ~700 m/s.** At that speed, exit dynamic pressure is only ~22 kPa. The peak lateral g at full bank ($C_L = 0.5$) is:
 
 $$
 a_{\text{peak}} = \frac{\rho_0 \, v_0^2 \, C_L \, g}{2 \, R \, W_L} = \frac{0.089 \times 490{,}000 \times 0.5 \times 9.81}{2 \times 5.53 \times 2{,}000} \approx 1.0g
 $$
 
-The vehicle banks at full authority with g-loads at level flight. The aero delta-v at full $C_L = 0.5$:
+The same lift coefficient gives the following estimate of horizontal speed gained over the full idealised climb.
 
 $$
-\Delta v_{\text{aero}} = \frac{\rho_0 \, v_0 \, H \, C_L \, g}{2 \, R \, W_L} = \frac{0.089 \times 700 \times 7500 \times 0.5 \times 9.81}{2 \times 5.53 \times 2000} \approx 105 \text{ m/s}
+\Delta v_{\text{aero}} = \frac{\rho_0 \, v_0 \, H \, C_L \, g}{2 \, R \, W_L} = \frac{0.089 \cdot 700 \cdot 7500 \cdot 0.5 \cdot 9.81}{2 \cdot 5.53 \cdot 2000} \approx 104 \text{ m/s}
 $$
 
-Aero credit scales with speed; peak load scales with its square. At 700 m/s, full bank gives about 100 m/s credit at 1 g, versus about 500 m/s for cargo at 3 km/s. Most human-case savings come from the electromagnetic climb and reduced ascent losses.
+The wing has gained only about 66 m/s when the engine lights eleven seconds into the turn. The fraction by time $t$ is $1-e^{-v_0t/H}$. Most of the passenger saving rests on the allowance for the climb.
 
-**Exit altitude and pylon height.** Lower exits increase lift authority, subject to payload loads and heating. The reference design also needs a terminal structure that can be built from its summit.
+**The height of the pylon.** A higher summit means a shorter structure for the same exit altitude. The 23 km row uses 0.055 kg/m³.
 
 | Summit altitude | Pylon height | Exit altitude | Aero $\Delta v$ (cargo 3 km/s, purpose-built) | Aero $\Delta v$ (human 700 m/s, full bank) | Human peak g |
 |---|---|---|---|---|---|
-| 5 km | 10 km | 15 km | 1,097 m/s | ~230 m/s | ~2.2 g |
-| 5 km | 15 km | 20 km | 501 m/s | ~105 m/s | ~1.0 g |
-| **8 km** | **12 km** | **20 km** | **~500 m/s** | **~105 m/s** | **~1.0 g** |
-| 8 km | 10 km | 18 km | 686 m/s | ~143 m/s | ~1.4 g |
-| 8 km | 15 km | 23 km | 310 m/s | ~65 m/s | ~0.7 g |
+| 5 km | 10 km | 15 km | 1,109 m/s | 227 m/s | 2.2 g |
+| 5 km | 15 km | 20 km | 506 m/s | 104 m/s | 1.0 g |
+| **8 km** | **12 km** | **20 km** | **506 m/s** | **104 m/s** | **1.0 g** |
+| 8 km | 10 km | 18 km | 694 m/s | 142 m/s | 1.4 g |
+| 8 km | 15 km | 23 km | 313 m/s | 64 m/s | 0.6 g |
 
-At 700 m/s, the tabulated human loads remain below 3 g, allowing full bank. Lowering the exit from 20 to 15 km raises its credit from about 105 to 230 m/s. Cargo at 3 km/s gains about 1,100 m/s at 15 km but faces a 44 g peak.
+Lower the exit from 20 km to 15 km and the passenger flight gains about 227 m/s instead of 104. Cargo could gain about 1,110 m/s, at the price of a 45 g peak.
 
-**Propellant savings across the design envelope.** For hydrolox ($I_{sp}$ = 465 s, 100 t post-burn mass):
+**Propellant savings across the design envelope.** Round the cargo turn to a speed allowance and vary the engine duty. The first row gives the wing no credit. Each row is a separate budget for 100 t after the burn. Changing the propellant changes the exit mass and would require a fresh calculation of the turn. First try hydrolox at 465 s.
 
 | Exit altitude | Aero $\Delta v$ (cargo) | Engine duty | Mass ratio | Propellant (t) | Savings vs 9.2 km/s kerolox |
 |---|---|---|---|---|---|
 | 30 km (launcher only) | ~0 | 7.7 km/s | 5.41 | 441 | 59% |
 | 25 km | ~220 m/s | 7.5 km/s | 5.18 | 418 | 61% |
-| 20 km | ~500 m/s | 7.2 km/s | 4.84 | 385 | 64% |
+| 20 km | ~500 m/s | 7.2 km/s | 4.85 | 385 | 64% |
 | 18 km | ~690 m/s | 7.0 km/s | 4.64 | 364 | 66% |
-| 15 km | ~1,100 m/s | 6.6 km/s | 4.27 | 327 | 70% |
+| 15 km | ~1,100 m/s | 6.6 km/s | 4.25 | 325 | 70% |
 
 For NTP ($I_{sp}$ = 900 s):
 
 | Exit altitude | Aero $\Delta v$ (cargo) | Engine duty | Mass ratio | Propellant (t) | Savings vs 9.2 km/s kerolox |
 |---|---|---|---|---|---|
-| 30 km (launcher only) | ~0 | 7.7 km/s | 2.40 | 140 | 87% |
+| 30 km (launcher only) | ~0 | 7.7 km/s | 2.39 | 139 | 87% |
 | 20 km | ~500 m/s | 7.2 km/s | 2.26 | 126 | 88% |
-| 15 km | ~1,100 m/s | 6.6 km/s | 2.12 | 112 | 90% |
+| 15 km | ~1,100 m/s | 6.6 km/s | 2.11 | 111 | 90% |
 
-**Drag penalty.** At $L/D = 2$, drag costs about half the lift impulse from the vertical velocity budget. But the vehicle has ~3 km/s vertical and needs only ~500–700 m/s residual. Even at 1,100 m/s of aero delta-v with drag loss of ~550 m/s, the vehicle retains ~2,375 m/s vertical after drag and gravity losses.
+**What drag takes.** At $L/D = 2$ the drag impulse is half the lift impulse. At $L/D = 1.5$ it is two thirds. Neither the sideways gain nor the simple geometry below accounts for that loss of speed or for gravity during the turn.
 
-In the stated envelope, climb speed remains after the bank and drag losses. The landing-sized planform supplies lift authority while the vehicle crosses thinning air; drag still consumes energy.
-
-**Reference design summary.** For an 8 km summit with a 12 km tension-stabilised pylon (20 km exit), 50 t payload:
+**Five flights through one bore.** For each proposed engine duty, use its own hydrolox mass ratio to estimate lift at 20 km. The curve loads are design allowances. The propellant column counts tonnes per 100 t after the burn.
 
 | Vehicle class | Peak g in curve | Exit velocity | Aero Δv | Engine duty (hydrolox) | Propellant per 100 t | Savings |
 |---|---|---|---|---|---|---|
-| Human-rated | 7 g | 700 m/s | ~105 m/s | 7.8 km/s | 453 t | 58% |
-| Sensitive cargo (electronics, optics) | 15 g | ~1.1 km/s | ~165 m/s | 7.6 km/s | 430 t | 60% |
-| Standard cargo (machinery, tanks) | 30 g | ~1.6 km/s | ~240 m/s | 7.5 km/s | 418 t | 61% |
-| Ruggedised cargo (bulk metal, water) | 50 g | ~2.1 km/s | ~315 m/s | 7.4 km/s | 407 t | 62% |
-| Hardened cargo (aggregate, probes) | 100 g | ~3.0 km/s | ~500 m/s | 7.2 km/s | 385 t | 64% |
+| Human-rated | 7 g | 700 m/s | ~104 m/s | 7.8 km/s | 453 t | 58% |
+| Sensitive cargo (electronics, optics) | 15 g | ~1.1 km/s | ~170 m/s | 7.6 km/s | 429 t | 60% |
+| Standard cargo (machinery, tanks) | 30 g | ~1.6 km/s | ~253 m/s | 7.5 km/s | 418 t | 61% |
+| Ruggedised cargo (bulk metal, water) | 50 g | ~2.1 km/s | ~339 m/s | 7.4 km/s | 407 t | 62% |
+| Hardened cargo (aggregate, probes) | 100 g | ~3.0 km/s | ~506 m/s | 7.2 km/s | 385 t | 64% |
 
-All five classes share a roughly 30 km bore—12 km linear and 18 km curvilinear—and the same pylon. The coils change their acceleration programme with the manifest. Curve loads range from 7 g for people to 100 g for hardened freight.
+The same thirty kilometres of tunnel serve all five loads. Each gets a different acceleration programme (E).
 
 **The Pythagorean Dividend.** In an ideal constant-speed bank, $v_{\text{total}}^2=v_v^2+v_h^2$. A modest horizontal gain consumes a small part of the larger vertical component:
 
-| Case | Initial vertical | Aero Δv gained | Vertical after bank | Apogee tax | Tax (%) |
+| Case | Initial vertical | Horizontal gain | Vertical after bank | Vertical speed lost | Share lost |
 |---|---|---|---|---|---|
 | Cargo (3 km/s exit) | 3,000 m/s | 500 m/s | $\sqrt{3000^2 - 500^2} \approx 2{,}958$ m/s | 42 m/s | 1.4% |
 | Human (700 m/s exit) | 700 m/s | 100 m/s | $\sqrt{700^2 - 100^2} \approx 693$ m/s | 7 m/s | 1.0% |
 
-The cargo example trades 42 m/s of vertical velocity for 500 m/s horizontally before drag and gravity losses.
-
-**Why 700 m/s for humans.** Turn radius scales as $v^2/a$. At 852 m/s near the summit and 5 g, it is about 15 km. The same curve gives cargo at 3 km/s roughly 60–90 g. Lowering exit speed reduces dynamic pressure from 401 to 22 kPa but raises propellant from 385 to 453 t per 100 t post-burn mass. Savings fall from 64% to 58%; atmospheric bypass still supplies most of the benefit.
-
-The design uses electricity for climb, residual air for the turn, and near-vacuum for the burn. Lower exit altitude trades greater aerodynamic authority against higher loads; the vehicle and pylon must close together.
+These seven and forty-two metres per second are the geometric cost alone. A real bank costs more.
 
 
 ### <span id="appendix-c3" class="appendix-anchor"></span>C3. Cargo Structural and Thermal Survivability at Exit
 
-*The cargo reference design exits at 3 km/s, 20 km altitude, Mach ~10. Dynamic pressure is 401 kPa—roughly 10× a rocket's Max Q. The calculations below estimate the brief thermal and structural loads that follow.*
+*The cargo vehicle exits at 3 km/s and 20 km altitude, near Mach 10. What happens in the first few seconds?*
 
-**Reference vehicle.** 50 t payload, 10% dry fraction, hydrolox propellant for 7.2 km/s engine duty. Total mass at exit $m_{\text{exit}} \approx 484$ t. Planform $S \approx 490$ m² (~31 m × 16 m) set by runway landing wing loading.
+**Reference vehicle.** The 485 t at exit includes about 385 t of propellant, 48.5 t of vehicle and 51.5 t of payload. The wing covers about 490 m².
 
 #### 1. Aerodynamic Loads
 
@@ -499,20 +470,20 @@ Dynamic pressure: $q_0 = \tfrac{1}{2} \rho_0 v_0^2 = \tfrac{1}{2} \times 0.089 \
 Stagnation (total) pressure at the nose: Using the normal-shock Rayleigh Pitot formula at $M = 10.2$:
 
 $$
-\frac{P_{\text{stag}}}{P_{\text{static}}} \approx \frac{P_2}{P_1} \times \frac{P_{0_2}}{P_2} \approx 116.5 \times 1.107 \approx 129
+\frac{P_{\text{stag}}}{P_{\text{static}}} \approx \frac{P_2}{P_1} \times \frac{P_{0_2}}{P_2} \approx 121.2 \times 1.109 \approx 134.4
 $$
 
 $$
-P_{\text{stag}} = 129 \times 5{,}475 \text{ Pa} \approx 706 \text{ kPa} = 7.1 \text{ bar}
+P_{\text{stag}} = 134.4 \times 5{,}475 \text{ Pa} \approx 736 \text{ kPa} = 7.36 \text{ bar}
 $$
 
-For scale, 7.1 bar is below a fire extinguisher's 12–15 bar and a scuba cylinder's 200–300 bar. Those pressure ratings do not establish the strength of this heated lifting body; the following estimates address its loads.
+The peak pressure lasts only part of the climb. To estimate the total impulse we need to know how quickly the load falls.
 
-**Force decomposition during the aero bank** ($C_L = 0.5$, $L/D = 2$):
+**Force decomposition during the aero bank** ($C_L = 0.5$, $L/D = 1.5$):
 
-- Lift (centripetal): $F_L = C_L \cdot q_0 \cdot S = 0.5 \times 401{,}000 \times 490 = 98.2$ MN → $98.2 / (484{,}000 \times 9.81) \approx 20.7\ g$
-- Drag (axial deceleration): $F_D = F_L / (L/D) = 49.1$ MN → $10.3\ g$
-- Combined load vector: $\sqrt{20.7^2 + 10.3^2} \approx \mathbf{23\ g}$ peak
+- Lift is $F_L=C_L q_0 S \approx 98.2$ MN, or about 20.6 g.
+- Drag is $F_D=F_L/(L/D)\approx65.5$ MN, or about 13.8 g.
+- Together they give $\sqrt{20.6^2+13.8^2}\approx24.8$ g.
 
 **Duration.** The aerodynamic forces decay exponentially as the vehicle climbs into thinning air. The e-folding time is $\tau = H/v_0 = 7500/3000 = 2.5$ s.
 
@@ -524,11 +495,9 @@ For scale, 7.1 bar is below a fire extinguisher's 12–15 bar and a scuba cylind
 | 5.0 s | 14% | 86% |
 | 7.5 s | 5% | 95% |
 
-The model stays above half peak force for 1.7 seconds and delivers 95% of its impulse within 7.5 seconds.
-
 #### 2. Thermal Loading
 
-Using the Sutton-Graves stagnation-point heat-flux approximation with nose radius $R_n = 1.0$ m:
+Take a nose radius $R_n=1.0$ m and use the <a href="https://ntrs.nasa.gov/api/citations/20060004824/downloads/20060004824.pdf#page=4" target="_blank" rel="noopener noreferrer">Sutton–Graves estimate</a> for convective heating at the nose.
 
 $$
 \dot{q}_{\text{stag}} = 1.83 \times 10^{-4} \times \left(\frac{\rho_0}{R_n}\right)^{0.5} \times v_0^3 = 1.83 \times 10^{-4} \times (0.089)^{0.5} \times (3000)^3 \approx 1.47 \text{ MW/m}^2
@@ -540,125 +509,88 @@ $$
 Q_{\text{total}} = \int_0^\infty \dot{q}_0 \, e^{-v_0 t / 2H} \, dt = \dot{q}_0 \cdot \frac{2H}{v_0} = 1.47 \times 10^6 \times \frac{2 \times 7500}{3000} \approx \mathbf{7.4 \text{ MJ/m}^2}
 $$
 
-**Comparison to known re-entry systems:**
-
-| Event | Peak heat flux | Duration | Total heat load |
-|---|---|---|---|
-| Cargo exit (3 km/s, 20 km) | 1.47 MW/m² | ~5 s effective | **7.4 MJ/m²** |
-| Shuttle re-entry (orbital) | ~500 kW/m² | ~1,200 s | ~600 MJ/m² |
-| Dragon re-entry (orbital, PICA-X) | ~3–5 MW/m² | ~300–500 s | ~1,500 MJ/m² |
-| Apollo lunar re-entry | ~50 MW/m² | ~200 s | ~10,000 MJ/m² |
-
-The cargo exit total heat load is **~200× less than Dragon's re-entry**. Dragon's PICA-X heat shield absorbs ~1,500 MJ/m². The cargo vehicle nose needs a few millimetres of ablator (graphite or PICA) to absorb 7.4 MJ/m². The rest of the vehicle surface sees roughly 10–30% of stagnation heating, reducing the average body heat load to ~0.7–2.2 MJ/m²—manageable with standard aerothermal coatings.
+**Why duration matters.** The heat flux falls half as fast as the force in the exponent. A five-second exposure at peak flux delivers as much heat as the whole idealised climb. A returning vehicle follows a different path. We would need its heating history to size the shield.
 
 #### 3. Structural Analysis
 
-**Wing root bending** (dominant structural load). Lift of 98.2 MN acts across half the span (~8 m average moment arm). Bending moment at wing root:
+**Bending at the wing root.** Put half the 98.2 MN of lift on each wing. With an assumed four-metre moment arm on each side, the bending moment is
 
 $$
 M_{\text{bend}} = \frac{98.2}{2} \times 4 \approx 196\ \text{MN}\cdot\text{m}
 $$
 
-For a realistic CFRP wing-root box beam (root chord 16 m, thickness ratio 7%, structural material 25% of cross-section, $c = 0.56$ m to neutral axis):
+Take a simplified carbon-fibre box section. The root chord is 16 m, the depth 7% of the chord and the assumed structural area 25% of the section. With the resisting material idealised at a distance $c = 0.56$ m from the neutral axis,
 
 $$
 A_{\text{struct}} \approx 16 \times 1.12 \times 0.25 \approx 4.5 \text{ m}^2, \quad \sigma = \frac{M_{\text{bend}}}{A_{\text{struct}} \cdot c} = \frac{196 \times 10^6}{4.5 \times 0.56} \approx \mathbf{78 \text{ MPa}}
 $$
 
-CFRP allowable in bending: **800–1,500 MPa**. Margin: **10–19×**. Even at 100 g for hardened cargo, bending stress remains below 380 MPa—still within standard CFRP allowable with margin.
+This gives the scale of the stress in an ideal section. Real joints, buckling, heating and repeated flights determine how much load a wing can carry.
 
-**Acoustic environment.** An attached turbulent boundary layer at Mach 10 generates surface pressure fluctuations of ~0.5–1% of dynamic pressure (RMS). At $q = 401$ kPa, RMS fluctuation ~2–4 kPa → **~160–166 dB OASPL** for ~3 seconds. This matches the acoustic environment at rocket Max Q (Falcon 9: ~160 dB; Shuttle: ~162 dB) and is within the qualification envelope of military-rated avionics. Duration is 3 seconds vs a rocket's sustained Max Q. Fatigue cycles are negligible.
+**Noise and vibration.** Suppose pressure fluctuations have a root mean square of 0.5–1% of the dynamic pressure. At $q = 401$ kPa that is 2–4 kPa, roughly 160–166 dB relative to 20 µPa. How that pulse reaches the cargo depends on the structure around it.
 
 #### 4. Integrated Stress Comparison: Exit vs Re-entry
 
-Compare peak loads separately from duration and integrated exposure:
+The freight vehicle faces its sharpest acceleration on the way out. On the return it has to shed nearly eight kilometres per second. The two journeys ask different things of the same structure.
 
-| Load | Cargo exit (3 km/s, 20 km) | Dragon orbital re-entry | Ratio |
-|---|---|---|---|
-| Peak g | ~23 g | ~4–6 g sustained (longer) |—|
-| Total aero impulse | ~570 m/s equivalent | ~7,800 m/s equivalent | **~14× less** |
-| Peak heat flux | 1.47 MW/m² | 3–5 MW/m² | 2–3× less |
-| Total heat load (stag) | 7.4 MJ/m² | ~1,500 MJ/m² | **200× less** |
-| Acoustic duration at ~160 dB | ~3 s | ~0 s (no acoustic pulse on re-entry) |—|
-| Wing root bending stress | ~78 MPa | Governed by landing | CFRP margin 10× |
-
-Exit has higher peak g than the capsule comparison, but about one-fourteenth its total impulse and one-two-hundredth its stagnation heat load. Those are different design demands.
+In the fixed-direction approximation, the exit pulse delivers about 506 m/s of lift impulse and 337 m/s of drag impulse per kilogram, about 608 m/s in combination. That much drag would change the climb itself. A constant-speed calculation cannot settle whether the vehicle reaches orbit.
 
 #### 5. Design Requirements Summary
 
-For a ruggedised cargo lifting body (≤30 g class, standard cargo):
-
-1. **Nose TPS:** Light ablative cap, ~5–10 mm PICA or graphite. Absorbs 7.4 MJ/m² at stagnation. Off-the-shelf aerospace ablatives (AVCOAT, PICA, SLA-561) all qualify with margin.
-2. **Wing structure:** CFRP box-beam root, sized by landing loads (not exit loads). Exit bending at 23 g peak produces ~78 MPa vs 800+ MPa allowable—**10× margin**.
-3. **Vehicle components:** Qualified to ~160 dB, 30 g for 3 seconds. Standard military-spec avionics envelope. The cargo payload itself (bulk metal, propellant, water) requires no special treatment.
-4. **Attitude control:** Must maintain bank angle ±5° through the aero pulse. At 3 km/s and high dynamic pressure, control authority from aerodynamic surfaces is large. Small deflections produce large moments. This is a flight dynamics problem with well-characterised solutions.
-5. **Hardened cargo (100 g class):** At 100 g, bending stress reaches ~380 MPa—still within CFRP limits but requiring careful layup optimisation. Heat load unchanged (same altitude, same duration). Acoustic environment unchanged. These vehicles are functionally ICBM re-entry bodies in reverse: a well-understood engineering class.<br/>
-
-The estimates point towards a short, intense load handled with aerospace structures and thermal protection. The vehicle still needs an integrated structural, aerothermal, and control design; the component comparisons set targets for that work.
+The test is a complete round trip. Can the vehicle hold its bank through the pressure pulse, protect its load, survive the return and fly again within the mass allowance? The 25 g estimate concerns the air at exit. The separate load in the curved tunnel reaches up to 100 g for hardened freight (E). Both count.
 
 
-### <span id="appendix-d" class="appendix-anchor"></span>D. Rocket Equation Mass Savings
+### <span id="d-rocket-equation-mass-savings"></span><span id="appendix-d" class="appendix-anchor"></span>D. How Much Propellant Stays on the Ground?
 
-*Compare propellant at a common post-burn mass.*
+Hold the final mass $m_f$ at 100 tonnes, including the empty vehicle and its payload. Let $m_0$ be the initial mass. The engine's specific impulse $I_{sp}$ times standard gravity $g_0$ gives the effective exhaust speed $v_e$.
 
-The Tsiolkovsky equation: $\Delta v = v_e \ln(m_0 / m_f)$, where $v_e = I_{sp} \cdot g_0$.
+Tsiolkovsky's equation $\Delta v = v_e \ln(m_0 / m_f)$ gives a mass ratio $m_0/m_f = e^{\Delta v / v_e}$ and a propellant fraction $1 - m_f/m_0 = 1 - e^{-\Delta v / v_e}$. <a class="xref" href="#appendix-k">Appendix K</a> counts only the cargo when pricing a delivery.
 
-Mass ratio $m_0/m_f = e^{\Delta v / v_e}$. Propellant fraction $= 1 - m_f/m_0 = 1 - e^{-\Delta v / v_e}$.
-
-For a 100 t post-burn mass: dry vehicle plus payload. All propellant figures in this appendix and the body table use that normalisation. The absolute mass sets the tonne figures; the savings percentages are ratios. <a class="xref" href="#appendix-k">Appendix K</a> models payload economics separately, using dry mass as a fraction of gross launch mass.
+Kerolox burns kerosene with oxygen. Hydrolox burns hydrogen with oxygen. Nuclear thermal propulsion (NTP) heats hydrogen in a reactor. The first two rows are optimistic assumptions at fixed specific impulse. Q uses different, trajectory-averaged values for launch from the ground.
 
 | Scenario | $\Delta v$ (km/s) | $I_{sp}$ (s) | $v_e$ (km/s) | Mass ratio | Propellant (t) | Savings |
 |---|---|---|---|---|---|---|
-| All-rocket, kerolox | 9.2 | 380 | 3.73 | 11.8 | 1,081 |—|
-| All-rocket, hydrolox | 9.2 | 465 | 4.56 | 7.5 | 653 |—|
-| **Launcher + aero (20 km human, 700 m/s) + hydrolox** | **7.8** | **465** | **4.56** | **5.5** | **453** | **58%** |
-| Launcher only + hydrolox | 7.7 | 465 | 4.56 | 5.4 | 441 | 59% |
-| Launcher + aero (25 km) + hydrolox | 7.5 | 465 | 4.56 | 5.2 | 418 | 61% |
-| Launcher + aero (20 km cargo) + hydrolox | 7.2 | 465 | 4.56 | 4.8 | 385 | 64% |
-| Launcher + aero (18 km) + hydrolox | 7.0 | 465 | 4.56 | 4.6 | 364 | 66% |
-| Launcher + aero (15 km) + hydrolox | 6.6 | 465 | 4.56 | 4.3 | 327 | 70% |
-| Launcher only + NTP | 7.7 | 900 | 8.83 | 2.4 | 140 | 87% |
-| Launcher + aero (20 km cargo) + NTP | 7.2 | 900 | 8.83 | 2.3 | 127 | 88% |
-| Launcher + aero (18 km) + NTP | 7.0 | 900 | 8.83 | 2.2 | 121 | 89% |
-| Launcher + aero (15 km) + NTP | 6.6 | 900 | 8.83 | 2.1 | 112 | 90% |
+| All-rocket, kerolox | 9.2 | 380 | 3.73 | 11.81 | 1,081 | — |
+| All-rocket, hydrolox | 9.2 | 465 | 4.56 | 7.52 | 652 | 40% |
+| **Launcher + aero (20 km human, 700 m/s) + hydrolox** | **7.8** | **465** | **4.56** | **5.53** | **453** | **58%** |
+| Launcher only + hydrolox | 7.7 | 465 | 4.56 | 5.41 | 441 | 59% |
+| Launcher + aero (25 km) + hydrolox | 7.5 | 465 | 4.56 | 5.18 | 418 | 61% |
+| Launcher + aero (20 km cargo) + hydrolox | 7.2 | 465 | 4.56 | 4.85 | 385 | 64% |
+| Launcher + aero (18 km) + hydrolox | 7.0 | 465 | 4.56 | 4.64 | 364 | 66% |
+| Launcher + aero (15 km) + hydrolox | 6.6 | 465 | 4.56 | 4.25 | 325 | 70% |
+| Launcher only + NTP | 7.7 | 900 | 8.83 | 2.39 | 139 | 87% |
+| Launcher + aero (20 km cargo) + NTP | 7.2 | 900 | 8.83 | 2.26 | 126 | 88% |
+| Launcher + aero (18 km) + NTP | 7.0 | 900 | 8.83 | 2.21 | 121 | 89% |
+| Launcher + aero (15 km) + NTP | 6.6 | 900 | 8.83 | 2.11 | 111 | 90% |
 
-Savings use the all-rocket kerolox baseline. Cargo rows take <a class="xref" href="#appendix-c2">Appendix C2</a>'s purpose-built bank at 3 km/s ($W_L\approx2{,}000$ N/m², $C_L=0.5$; about 490 m² planform for a 50 t payload). The human row uses 700 m/s at 20 km, about 105 m/s credit, and 1 g peak. C2 derives the mass cancellation and load limits.
+Savings use the all-rocket kerolox baseline. Cargo rows borrow <a class="xref" href="#appendix-c2">Appendix C2</a>'s turn allowances at 3 km/s ($W_L\approx2{,}000$ N/m², $C_L=0.5$; about 490 m² planform for a 50 t payload). The human row uses 700 m/s at 20 km, about 104 m/s credit, and 1 g peak. C2 derives the mass cancellation and load limits.
 
 <a class="xref" href="#appendix-d2">Appendix D2</a> separates the savings into engine choice, avoided losses, and aerodynamic credit.
 
 
 ### <span id="appendix-d2" class="appendix-anchor"></span>D2. Savings Decomposition
 
-*The rocket equation punishes brute force exponentially; it rewards layered optimisation just as exponentially.*
-
-The 64% cargo propellant saving versus all-rocket kerolox has three distinct sources. They compound through the rocket equation but can be separated:
+The cargo flight saves 696 tonnes in the comparison above. How much comes from the mountain, how much from the engine and how much from the wing? Change one assumption at a time. The shares depend on the order.
 
 | Step | Change | Isp (s) | Δv (km/s) | Propellant (t) | Incremental saving |
 |---|---|---|---|---|---|
 | Baseline: all-rocket kerolox |—| 380 | 9.2 | 1,081 |—|
-| 1. Switch to vacuum hydrolox | Isp 380→465 | 465 | 9.2 | 653 | 428 t (61% of total) |
-| 2. Eliminate losses | Δv 9.2→7.7 | 465 | 7.7 | 441 | 212 t (30% of total) |
+| 1. Switch to vacuum hydrolox | Isp 380→465 | 465 | 9.2 | 652 | 429 t (62% of total) |
+| 2. Reduce ascent losses | Δv 9.2→7.7 | 465 | 7.7 | 441 | 211 t (30% of total) |
 | 3. Aerodynamic turn | Δv 7.7→7.2 | 465 | 7.2 | 385 | 56 t (8% of total) |
 
-Vacuum hydrolox supplies 61% of the total saving in this sequence; avoided losses supply 30%, and the aerodynamic turn 8%. The shares depend on the order of decomposition.
+The largest saving in this order comes from the engine. The reason the gains compound is visible in $m_{propellant} = m_{final} \times (e^{\Delta v / v_e} - 1)$. The launcher reduces the speed the engine must supply. Hydrogen raises the exhaust speed. Together they bring the exponent from $9.2/3.73=2.47$ to $7.2/4.56=1.58$. The mass ratio falls 59% and the propellant mass 64%.
 
-**Why the layers compound.** The rocket equation is $m_{propellant} = m_{final} \times (e^{\Delta v / v_e} - 1)$. The exponent is $\Delta v / v_e$. The Bridge attacks both sides of that fraction simultaneously:
-
-- *Numerator* (reduce $\Delta v$): loss elimination removes ~1.5 km/s; the aerodynamic turn harvests another 100–500 m/s. Both are free, paid for by electricity and thin air.
-- *Denominator* (increase $v_e$): the Isp switch from sea-level kerolox ($v_e$ = 3,728 m/s) to vacuum hydrolox ($v_e$ = 4,562 m/s) raises exhaust velocity by 22%.
-
-The exponent falls from $9.2/3.73=2.47$ to $7.2/4.56=1.58$, a 36% reduction. Mass ratio falls from 11.8 to 4.85 (59%), while propellant falls by 64%. Changing both required velocity and exhaust velocity compounds through the same equation.
-
-**Comparison across propellants at the reference design (20 km exit, cargo):**
+**Other engines.** These comparisons use the same 7.2 km/s cargo budget and the same 100 t final mass. The 348 s kerolox example here differs from D's 380 s reference.
 
 | Propellant | Sea-level Isp (s) | Vacuum Isp (s) | Propellant at 7.2 km/s duty (t) | Savings vs kerolox baseline |
 |---|---|---|---|---|
-| Kerolox (RP-1/LOX) | ~282 | ~348 | 724 | 33% |
-| Methalox (CH₄/LOX) | ~327 | ~363 | 655 | 39% |
+| Kerolox (RP-1/LOX) | ~282 | ~348 | 725 | 33% |
+| Methalox (CH₄/LOX) | ~327 | ~363 | 656 | 39% |
 | Hydrolox (H₂/LOX) | ~366 | ~465 | 385 | 64% |
 | NTP (H₂ expander) |—| ~900 | 126 | 88% |
 
-The tabulated vacuum values for kerolox and methalox differ by about 4% (348 and 363 s). Hydrolox at 465 s is 28% above methalox, reducing the modelled propellant from 655 to 385 t. The lifting body offers volume for hydrogen's larger tanks.<sup><a href="#ref-6">[6]</a></sup> <sup><a href="#ref-19">[19]</a></sup>
+The tabulated vacuum values for kerolox and methalox differ by about 4% (348 and 363 s). Hydrolox at 465 s is 28% above methalox, reducing the modelled propellant from 656 to 385 t. The lifting body offers volume for hydrogen's larger tanks.<sup><a href="#ref-6">[6]</a></sup> <sup><a href="#ref-19">[19]</a></sup>
 
 
 ### <span id="appendix-e" class="appendix-anchor"></span>E. Launcher Acceleration and Path Length
@@ -672,92 +604,81 @@ Required acceleration track length: $s = v^2 / (2a)$
 | 1.5 km/s | 38.2 km | 22.9 km | 11.5 km | 5.7 km | 3.8 km |
 | 2.0 km/s | 68.0 km | 40.8 km | 20.4 km | 10.2 km | 6.8 km |
 | 2.5 km/s | 106.2 km | 63.7 km | 31.9 km | 15.9 km | 10.6 km |
-| 3.0 km/s | 153.0 km | 91.8 km | 45.9 km | 23.0 km | 15.3 km |
+| 3.0 km/s | 153.0 km | 91.8 km | 45.9 km | 22.9 km | 15.3 km |
 
-The reference bore is ~30 km: 12 km linear + 18 km curvilinear toward vertical. Both cargo and human flights use the same bore. Crew at 3 g sustained reach ~850 m/s summit velocity (700 m/s at pylon exit after gravity losses), navigating the curvilinear section at 5–7 g centripetal. Cargo at 20+ g sustained accelerates through both sections, reaching up to 3 km/s. The shared curve produces ~30–50 g centripetal at ruggedised-cargo speeds (~2 km/s) and ~85–90 g at the full 3 km/s, within the 100 g hardened-cargo rating (<a class="xref" href="#appendix-c2">Appendix C2</a>).
+The reference bore allows about 12 km in a straight line and 18 km in a curve. Net acceleration of 3 g for 12 km gives 840 m/s. The passenger ride uses 852 m/s, which needs 12.34 km at that rate. To reach 3,039 m/s over the full 30 km, freight needs an average net acceleration along the track of about 15.7 g. The push from the coils must also cover gravity.
 
-The 57 km Gotthard Base Tunnel establishes a length comparison for the 30 km bore. The launcher adds demanding vacuum, alignment, and pulsed-power requirements.
+The <a href="https://www.newsd.admin.ch/newsd/message/attachments/39644.pdf" target="_blank" rel="noopener noreferrer">57 km Gotthard Base Tunnel</a> puts the distance in perspective. The harder question is where a curve that tall would fit.
 
-**Vacuum loading.** Atmospheric pressure is about 101 kPa. At a rock density of 2,300 kg/m³, overburden adds roughly 23 kPa per metre, exceeding atmospheric pressure at five metres depth. Gotthard's 2,300 m maximum overburden imposed roughly 50 MPa and produced 0.5–0.7 m convergence in squeezing rock. Vacuum adds a small load by comparison; airtightness and movement tolerance remain separate requirements.
+**Vacuum loading.** At a rock density of 2,300 kg/m³, each metre of overburden adds about 23 kPa. Five metres already outweigh one atmosphere. Two kilometres would give 45 MPa. Local stresses, faulting and ground movement matter to the seal.
 
 The launcher needs millimetre coil alignment over tens of kilometres, tolerance of thermal cycling during multi-gigawatt pulses, and vacuum-tight joints and transitions.
 
-**Curvilinear section.** Near the summit, the tunnel curves from its bore angle toward near-vertical alignment with the pylon. In this section, the electromagnetic coils maintain velocity against gravity (~1 g of deceleration at near-vertical orientation) but do not add speed. The dominant force the payload experiences is centripetal, from the curved path. The turn radius scales as $r = v^2/a$, which makes exit velocity the dominant variable:
+**Curvilinear section.** The coils hold the passenger vehicle at constant speed against gravity in the turn. Freight keeps accelerating. For comparison, the table gives the radius $r=v^2/a$ and arc length at constant speed.
 
 | Vehicle | Summit velocity | Centripetal g | Turn radius | Arc for 70° turn | Arc for 10° turn |
 |---|---|---|---|---|---|
-| Cargo | 3,039 m/s | 20 g | 47 km | ~57 km | ~8 km |
+| Cargo | 3,039 m/s | 20 g | 47 km | ~58 km | ~8 km |
 | Cargo | 3,039 m/s | 30 g | 31 km | ~38 km | ~5 km |
 | Human | 852 m/s | 5 g | 15 km | ~18 km |—|
-| Human | 852 m/s | 7 g | 10 km | ~13 km |—|
+| Human | 852 m/s | 7 g | 11 km | ~13 km |—|
 
-The shared bore uses a graduated clothoid. Humans spend about 21 seconds in the curve at 852 m/s, reaching 7 g for under three seconds. Cargo reaches roughly 30–50 g at ruggedised speeds and 85–90 g at 3 km/s. Coils maintain human velocity in the curve while cargo continues accelerating.
+The passenger turn takes about 21 seconds. There is a difficulty hidden in that number. An 18 km circular arc from 20° to vertical has a radius of 14.7 km and rises nearly 14 km. Add the straight approach and the entrance would sit about ten kilometres below sea level for an 8 km summit. A gentler entry angle, a different curve or a different site would change the loads. The proposed 7 g passenger peak and 100 g freight limit still need a path that fits the mountain.
 
-**Load distribution in the curve.** The vehicle does not sit on rails. It rides inside a cylindrical electromagnetic cradle: a 360° magnetic suspension that distributes centripetal force omnidirectionally around the hull. At 50 g, a 500-tonne cargo vehicle has an apparent weight of ~25,000 tonnes. Concentrated on a chassis, that would require massive reinforcement. Distributed uniformly around a cylindrical shell, it becomes like the hoop stress of a deep-sea vessel.
+**Load distribution in the curve.** Turning a 500-tonne vehicle at 50 g takes about 245 MN. Uniform pressure all the way round a cylinder would give zero net force. A magnetic cradle must push harder on one side than the other.
 
-The cradle distributes the load around a CFRP shell; the tunnel lining transfers the reaction into bedrock. Shell stability under the resulting pressure is the relevant structural design problem.
+The hull has to carry that uneven load. The tunnel lining and bedrock carry the reaction.
 
-**Terminal pylon.** Vehicles coast through 10–15 km of added height. Cargo near 3 km/s loses about 39 m/s in four seconds; humans entering near 852 m/s lose about 152 m/s in sixteen seconds and exit near 700 m/s. The mountain carries launch reactions. The pylon carries its own structural, alignment, and vacuum duties.
+**Terminal pylon.** Vehicles coast through 12 km of added height. Cargo near 3 km/s loses about 39 m/s in four seconds; humans entering near 852 m/s lose about 152 m/s in sixteen seconds and exit near 700 m/s. The mountain carries launch reactions. The pylon carries its own structural, alignment, and vacuum duties.
 
-**Passenger seat orientation: phase-by-phase.** The human body's tolerance to acceleration is strongly axis-dependent. Longitudinal Gs acting head-to-toe (+G$_z$) drain blood from the brain; the onset of G-induced loss of consciousness (G-LOC) occurs around 5–6 g. Transverse Gs acting chest-to-back (+G$_x$, "eyeballs-in") keep blood at the same hydrostatic level as the heart and brain; humans remain conscious and functional up to 10–15 g in this orientation.<sup><a href="#ref-20">[20]</a></sup> Every crewed vehicle design—from Mercury to Dragon—exploits this by seating astronauts supine relative to the thrust axis, turning what would be a blackout into a heavy but survivable sensation.
+**What do the passengers feel?** The direction and duration of acceleration matter as much as the peak. NASA sets different exposure limits for forces acting along the spine and across the chest.<sup><a href="#ref-20">[20]</a></sup>
 
-The Bridge vehicle faces a complication standard rockets do not: the dominant force vector rotates through roughly 70° over the first two minutes, from longitudinal (linear bore) to centripetal (curvilinear section) and back. The solution is fully articulating seats that track the shifting vector continuously.
+In the opening ride, the seat turns with the curve. These are proposed accelerations and seat orientations. A passenger would feel the vector sum of the forces from the seat and restraints, which will differ from the net accelerations quoted for the track.
 
 | Phase | Duration | Peak g | Force axis | Seat position |
 |---|---|---|---|---|
 | Linear bore | ~29 s | 3 g | Longitudinal (forward) | Reclined ~15–20° from horizontal; force is +G$_x$ |
 | Curvilinear section | ~21 s | 7 g (3 s) | Centripetal (radially inward) | Seats pivot to flat; centripetal load acts chest-to-back, +G$_x$ |
 | Pylon coast | ~16 s | ~0 g | None | Seats return upright |
-| Aerodynamic bank | ~11 s | ~1 g | Lateral (banking) | Upright; barely perceptible roll, like a commercial turn |
+| Aerodynamic bank | ~11 s | ~1 g | Lateral (banking) | Upright |
 | Engine burn (0.9–5 g) | ~7 min | 5 g | Longitudinal (rearward) | Reclined again; seats tilt further as acceleration builds to 5 g at burnout |
-| Re-entry glide | ~30 min | ~1.5 g | Longitudinal (braking) | Standard seated posture; spaceplane deceleration well within comfort envelope |
+| Re-entry glide | ~30 min | ~1.5 g | Longitudinal (braking) | Seated |
 
-Entering the curve requires the seats to follow the local force vector. A 7 g pulse along the spine threatens loss of consciousness; reclining redirects it chest-to-back for the roughly three-second peak. The design therefore needs an articulating seat and restraint system qualified for the changing load.
+The critical interval includes the turn into the curve and the roughly three seconds near 7 g. The full acceleration history, seat motion and restraints would need to be tested together before drawing a conclusion about passenger safety.
 
 
-### <span id="appendix-f" class="appendix-anchor"></span>F. Terminal Structure Materials
+### <span id="f-terminal-structure-materials"></span><span id="appendix-f" class="appendix-anchor"></span>F. What Holds Up the Pylon?
 
 *The terminal pylon remains the weakest engineering link in the architecture.*
 
-Carbon nanotube composites are the enabling material for the terminal pylon. The key distinction is between tensile and compressive behaviour:
+It is much easier to pull on a carbon nanotube (CNT) fibre than to stand it on end. The distinction between tension and compression shapes the whole proposal.
 
-| Property | Value | Source |
+| Property | Value | Basis |
 |---|---|---|
-| CNT fibre tensile strength (macro-scale) | 4–7 GPa typical; up to 14 GPa demonstrated | Peng et al. (2008),<sup><a href="#ref-21">[21]</a></sup> recent macro-fibre results |
-| CNT fibre compressive strength | ~416 MPa (pure), ~573 MPa (epoxy-infiltrated) | Literature survey |
-| Specific tensile strength | ~46,000 kN·m/kg (theoretical individual tube) | |
-| Carbon fibre (T1000G) tensile strength | 6.4 GPa | Commercial reference |
-| High-strength steel tensile | 1.0–2.0 GPa | |
-| Kevlar 49 tensile | 3.0 GPa | |
+| CNT fibre in tension | 4–7 GPa assumed for comparison | The reported 14 GPa is a dynamic test result.<sup><a href="#ref-21">[21]</a></sup> |
+| CNT fibre in compression | 416 MPa pure, 573 MPa with epoxy | Tensile recoil measurements.<sup><a href="#ref-21">[21]</a></sup> |
+| Carbon fibre (T1000G) in tension | 6.4 GPa | Nominal comparison |
+| High-strength steel in tension | 1.0–2.0 GPa | Illustrative range |
+| Kevlar 49 in tension | 3.0 GPa | Nominal comparison |
 
-The order-of-magnitude disparity between CNT tensile and compressive strength drives the architecture toward a tension-stabilised stayed mast rather than a compression tower. In this design:
+Picture a guyed radio mast. The stays run out to bedrock and work in tension. The mast carries its own weight and the compression the stays put on it. The vehicle coasts through the pylon, leaving the main launch reaction in the mountain.
 
-- The central mast carries modest compression (its own weight only: payloads coast through at exit velocity with no acceleration forces transmitted to the structure)
-- A wide network of guy cables, anchored to bedrock kilometres from the base, carries the dominant structural loads in tension
-- The mast can be slender because the cables prevent buckling and there are no launch reaction forces
-
-This is the same structural principle as a guyed radio mast, which routinely reaches 600+ m with far weaker materials. Scaling to 10–20 km above a mountain summit requires centurial-grade CNT composites, but the *type* of structure is well understood.
-
-**The unresolved structure.** Multi-gigapascal fibres and a suitable structural principle do not establish a 10–20 km aligned, vacuum-integrated terminal with adequate dynamic margins. The essay treats it as a programme of materials and construction work across decades. A lower terminal could retain part of the atmospheric benefit.
-
-Wind loading at stratospheric altitude is far lower than at sea level. Dynamic pressure scales with density, and at 20–30 km altitude, air density is about 1.5–7.3% of surface values. The dominant concern shifts from wind to thermal cycling, alignment maintenance under differential solar heating, and vacuum seal integrity.
+There is an immense distance between a strong fibre and a twelve-kilometre vacuum tube that stays straight. Wind, uneven solar heating, vibration and the movement of joints all matter. Two questions go together. Can we build it? How useful is the mountain if we can't?
 
 
 ### <span id="appendix-f2" class="appendix-anchor"></span>F2. Phase Zero: Angled Exit Without Pylon
 
-The pylon is the hardest component in the architecture. It is also not required for first operations.
+For water, metals and shielding, a shorter route might suffice. Let the vehicle leave an 8 km summit at an angle, without a pylon. The air there is about 43% as dense as at sea level. At 3 km/s the dynamic pressure is roughly 2,400 kPa, six times the reference case.
 
-For ruggedised bulk cargo—raw materials, propellant feedstock, structural mass, water—a launcher can exit directly from the mountainside at a steep angle (45–60° from horizontal), skipping the pylon entirely. At the extreme end, expendable probes at 50–100 g need only 5–10 km of tunnel and can tolerate the full atmospheric exit pulse. The tunnel is the only major infrastructure: bored mostly horizontal through the mountain for the acceleration phase, curving to the exit angle in the final kilometres.
-
-**The air is denser and more useful.** At an 8 km summit exit with no pylon, air density is ~0.53 kg/m³ (43% of sea level). Dynamic pressure at 3 km/s is roughly 2,400 kPa, about 6× the 20 km reference case. The structural pulse is fierce but brief (~2.5 s time constant). For ruggedised cargo at 30 g peak tolerance, the aerodynamic turn harvests ~735 m/s of free horizontal delta-v, more than the 500 m/s available at 20 km with 20 g. At 100 g, the aero turn yields ~2,450 m/s. At that loading, though, the vehicle is closer to a ballistic shell than a lifting body. The aero delta-v formula starts to break down as the turn becomes a large fraction of total velocity.
+The denser air also offers more lift. The vertical approximation in C2 gives a reference scale at 30 g.
 
 $$
 \Delta v_{\text{aero}} = \frac{a_{\text{peak}} \cdot H}{v_0} = \frac{30 \times 9.81 \times 7500}{3000} \approx 735 \text{ m/s (at 30\,g)}
 $$
 
-**The angled exit adds a horizontal head start.** At 60° from horizontal, the vehicle exits with ~1,500 m/s horizontal and ~2,600 m/s vertical. At 45°, the split is ~2,120 / 2,120. The vehicle is already partway to orbit before the bank begins. Combined with the aero turn, the engine's residual duty drops further.
+At 60° above horizontal, a speed of 3 km/s already includes 1,500 m/s sideways. At 45° it includes about 2,120 m/s. A turn of comparable size violates the small-turn assumption. Treat the large values below as indications of where the approximation breaks down. They cannot simply be added to the horizontal speed.
 
-**Tunnel length scales inversely with g-tolerance.** This is the expendable-probe argument. At 100 g and 3 km/s, the tunnel is ~4.6 km, a fraction of the Gotthard. At 50 g: ~9.2 km. At 30 g: ~15.3 km. For disposable shells carrying bulk mass (water, metal stock, shielding aggregate), the vehicle cost is minimal and the tunnel is short. The economics resemble artillery logistics more than aerospace: cheap rounds, expensive gun, fire often.
+The shorter lengths refer to the acceleration run alone. The shared bore includes the curve.
 
 | Configuration | Tunnel g | Tunnel length | Exit altitude | Aero Δv | Vehicle type | Pylon |
 |---|---|---|---|---|---|---|
@@ -765,124 +686,100 @@ $$
 | Expendable probe (50 g) | 50 g | ~9.2 km | ~8 km | ~1,225 m/s | Disposable shell | No |
 | Ruggedised drone (30 g) | 30 g | ~15.3 km | ~8 km | ~735 m/s | Reusable drone-bus | No |
 | Reference cargo (20+ g, 3 km/s) | 20+ g | ~30 km (shared) | 20 km | ~500 m/s | Reusable lifting body | Yes (12 km) |
-| Reference human (3 g, 700 m/s) | 3 g | ~30 km (shared) | 20 km | ~105 m/s | Crewed space-plane | Yes (12 km) |
+| Reference human (3 g, 700 m/s) | 3 g | ~30 km (shared) | 20 km | ~104 m/s | Crewed space-plane | Yes (12 km) |
 
-**What the pylon adds.** Moving the exit from 8 to 20 km reduces peak dynamic pressure about sixfold. That broadens the payload range to electronics, optics, biological material, and precision instruments. The pylon-free case serves ruggedised bulk: water, metal, propellant, and shielding.
-
-**The bootstrap path.** The angled tunnel remains a bulk-freight route when a pylon is added. A vertical exit then serves sensitive cargo and people.
-
-The pylon unlocks the full system. The tunnel alone is enough to start.
+The angled route could carry bulk freight first and keep carrying it after a pylon opens a gentler route for instruments and people. The early case stands or falls on whether the cargo can survive that first encounter with the air.
 
 
-### <span id="appendix-g" class="appendix-anchor"></span>G. Throughput and Energy Economics
+### <span id="g-throughput-and-energy-economics"></span><span id="appendix-g" class="appendix-anchor"></span>G. From One Flight to a Timetable
 
-*The constraint on throughput is not energy. It is the mechanical, thermal, and logistical limits of the launcher and its orbital receiving infrastructure.*
+A daily service has a day to collect its electricity and seconds to spend it.
 
-**Energy per shot.** For total launched mass $M$ (post-burn mass plus propellant) at exit velocity $v$:
+**Energy per departure.** For a total launched mass $M$, including propellant, the kinetic energy at speed $v$ is
 
 $$
 E_{launch} = \frac{1}{2}Mv^2
 $$
 
-| Post-burn mass | Propellant | Total launched mass | $v$ = 3 km/s | Energy per shot |
+| Post-burn mass | Propellant | Total launched mass | Exit speed | Kinetic energy |
 |---|---|---|---|---|
 | 100 t | ~441 t (hydrolox, 7.7 km/s) | ~541 t | 3 km/s | 2.44 TJ (0.68 GWh) |
 | 100 t | ~139 t (NTP, 7.7 km/s) | ~239 t | 3 km/s | 1.08 TJ (0.30 GWh) |
 
-Real launcher efficiency includes magnetic coil losses, power conditioning, and thermal management. Assume 60–70% wall-plug-to-kinetic efficiency. The table uses the conservative 60% figure. At 70%, gross energy per shot falls by roughly one-seventh. Gross energy per shot:
+Allow for losses in the coils, electronics and cooling. The next table assumes 60% of the electricity becomes kinetic energy. At 70% the electricity bill falls by a seventh. M adds the energy of the climb.
 
 | Case | Gross energy per shot | At daily cadence | At 6-hour cadence |
 |---|---|---|---|
 | Hydrolox | ~1.13 GWh | ~47 MW avg | ~188 MW avg |
 | NTP | ~0.50 GWh | ~21 MW avg | ~83 MW avg |
 
-**Peak and average power.** A 20 g acceleration to 3 km/s takes about fifteen seconds. Delivering 2.44 TJ over that interval requires about 160 GW during the pulse. Flywheels, superconducting magnetic storage, or capacitors would charge over hours and discharge through the coils. Particle accelerators and electromagnetic launch research use the principle at smaller scales. EMALS combines stored kinetic energy, solid-state conversion, and a linear motor.<sup><a href="#ref-22">[22]</a></sup> <sup><a href="#ref-23">[23]</a></sup> <sup><a href="#ref-24">[24]</a></sup>
+**Power during launch.** Delivering 2.44 TJ in fifteen seconds takes about 160 GW on average during that pulse. The daily average is small by comparison. The engineering question is how to store energy over hours and release it in seconds. Smaller systems establish the principle.<sup><a href="#ref-22">[22]</a></sup><sup><a href="#ref-23">[23]</a></sup><sup><a href="#ref-24">[24]</a></sup>
 
-**Annual throughput comparison.**
+**Freight delivered.** The table illustrates a service with 100 t reaching orbit on each trip, half vehicle and half cargo, running every day. The fifty-tonne load is a round example close to the cargo case in Q. In 2024 the world launched 2,171 t of spacecraft.<sup><a href="#ref-8">[8]</a></sup>
 
-| Cadence | Annual upmass | Total energy (throw + propellant) | Context |
-|---|---|---|---|
-| Daily | 36,500 t/yr | ~0.01% of world electricity | ~17× 2024 world upmass |
-| 6-hourly | 146,000 t/yr | ~0.03% | ~67× 2024 world upmass |
-| Hourly | 876,000 t/yr | ~0.2% | ~403× 2024 world upmass |
+| Departures | Vehicle plus cargo per year | Cargo per year | Cargo compared with 2024 spacecraft mass | Share of world electricity |
+|---|---|---|---|---|
+| Daily | 36,500 t | 18,250 t | 8.4× | ~0.01% |
+| Every six hours | 146,000 t | 73,000 t | 34× | ~0.03% |
+| Hourly | 876,000 t | 438,000 t | 202× | ~0.2% |
 
-The hourly case approaches 0.2% of global electricity production, using the stated roughly $10^{20}$ J/year baseline.<sup><a href="#ref-25">[25]</a></sup>
+K allows 115–155 kWh per delivered kilogram, including propellant production. At hourly service that's 50–68 TWh a year, against world generation of roughly $10^{20}$ joules, or 28,000 TWh.<sup><a href="#ref-25">[25]</a></sup> L separately considers a larger service delivering 100 t of cargo per flight.
 
 
-### <span id="appendix-h" class="appendix-anchor"></span>H. Lunar Export Energetics
+### <span id="h-lunar-export-energetics"></span><span id="appendix-h" class="appendix-anchor"></span>H. Why the Moon Supplies the Bricks
 
-*The Moon supplies construction bulk; Earth supplies goods that still need its industry.*
-
-**Gravity well comparison.**
+Compare what it takes to lift the same mass clear of each world.
 
 | Body | Surface gravity | Escape velocity | Specific energy to escape (MJ/kg) |
 |---|---|---|---|
 | Earth | 9.81 m/s² | 11.2 km/s | 62.7 |
 | Moon | 1.62 m/s² | 2.38 km/s | 2.83 |
 
-Ratio: lunar escape energy is ~4.5% of Earth's. For transport to high Earth orbit (not full escape), the advantage is even larger because the Moon has no atmospheric drag penalty. The 1986 National Commission on Space estimated lunar-to-high-Earth-orbit transport at less than 1/20th the energy of Earth-to-HEO for the same mass.<sup><a href="#ref-10">[10]</a></sup>
+Escaping the Moon takes 4.5% of the energy per kilogram. For a different destination, high Earth orbit, the National Commission on Space estimated the lunar journey would take less than a twentieth of the energy from Earth.<sup><a href="#ref-10">[10]</a></sup>
 
-At 20 g, lunar escape speed needs about 14.4 km of track. J gives the acceleration and cost sensitivities. O'Neill proposed mass drivers for lunar export on similar scales.<sup><a href="#ref-26">[26]</a></sup>
+O'Neill proposed sending construction materials up from the Moon by mass driver.<sup><a href="#ref-26">[26]</a></sup> J estimates the cost.
 
-**Regolith composition** (Apollo sample averages):<sup><a href="#ref-12">[12]</a></sup>
+**What is in the soil?** The rounded composition below illustrates one mix. Apollo samples vary by site.<sup><a href="#ref-12">[12]</a></sup>
 
 | Element | Mass fraction | Primary use |
 |---|---|---|
 | Oxygen | ~45% | Propellant oxidiser, life support, water production |
 | Silicon | ~21% | Solar cells, glass, ceramics |
-| Aluminium | ~13% | Structural metal, conductors |
-| Iron | ~8% | Structural steel, magnetic materials |
-| Calcium | ~8% | Cement, ceramics |
+| Aluminium | ~11% | Structural metal, conductors |
+| Iron | ~6% | Structural steel, magnetic materials |
+| Calcium | ~11% | Cement, ceramics |
 | Magnesium | ~5% | Structural alloys |
-| Titanium | ~1% | High-performance structural alloys |
+| Other elements, including titanium | ~1% | Specialised alloys |
 
-P costs the processing needed to turn these feedstocks into construction material.
-
-
-### <span id="appendix-i" class="appendix-anchor"></span>I. Environmental Comparison
-
-**The problem with scaling chemical rocketry.** NOAA research (2022) found that a projected 10× increase in hydrocarbon-fuelled launches would cause meaningful damage to the stratospheric ozone layer, primarily through injection of black carbon (soot) and reactive nitrogen species directly into the stratosphere.<sup><a href="#ref-3">[3]</a></sup> NASA's 2024 review found that launch and reentry particulate emissions could, by 2040, become comparable to the natural meteoritic background flux if launch activity continues its growth trajectory.<sup><a href="#ref-27">[27]</a></sup>
-
-The environmental case for the bridge rests on those effects becoming a constraint as throughput rises.
-
-**Launcher-assisted architecture comparison.**
-
-| Architecture | Lower-atmosphere combustion | Stratospheric black carbon | Ozone impact | Propellant waste in atmosphere |
-|---|---|---|---|---|
-| Kerolox all-rocket | Full stack | High (soot from RP-1) | Significant at scale | ~1,081 t per 100 t payload |
-| Launcher + aero turn + hydrolox | Upper stage only, above ~25 km | Near zero (H₂/O₂ exhaust is water) | Low (water vapour, OH chemistry at scale) | ~385 t water vapour above ~25 km |
-| Launcher + aero turn + NTP | Upper stage only, above ~25 km | Zero (no combustion) | Minimal (H₂ exhaust) | ~126 t hydrogen above ~25 km |
-
-The launcher replaces first-stage combustion with electricity. A hydrolox orbital stage still emits high-altitude water vapour, with the following consequences.
-
-**High-altitude water vapour injection is not zero-impact.** Three mechanisms deserve acknowledgement:
-
-*Noctilucent cloud seeding.* Water injected above ~80 km (the mesosphere) can nucleate polar mesospheric clouds. NASA directly observed Space Shuttle exhaust creating artificial noctilucent clouds. This is primarily an optical effect, not a serious climate driver, but it is a real and observable atmospheric perturbation.
-
-*Hydroxyl (OH) chemistry.* Water vapour in the stratosphere photodissociates under UV to produce OH radicals, which participate in catalytic ozone destruction cycles. The effect is much smaller per molecule than halogen-based chemistry (HCl from solid rocket motors is far more damaging), but at high launch rates, stratospheric OH perturbation warrants quantitative modelling.
-
-*Residence time.* Stratospheric water vapour has a longer residence time than tropospheric, on the order of months to years rather than days. Injecting water above ~25 km means it stays aloft long enough for cumulative effects to matter at industrial throughput.
-
-The comparison assigns black carbon roughly 500× the per-mass warming potential of CO₂ at injection altitude. D's reference propellant savings are about 64% for hydrolox and 88% for NTP. Less propellant per payload reduces injection per launch; higher cadence can still increase annual totals.
-
-At hundreds of thousands to millions of tonnes a year, atmospheric chemistry needs measurement and modelling. N covers the additional industrial and orbital burdens.
+Most of that oxygen is bound up in minerals. P asks what it costs to get it out.
 
 
-### <span id="appendix-j" class="appendix-anchor"></span>J. Lunar Mass Driver Economics
+### <span id="i-environmental-comparison"></span><span id="appendix-i" class="appendix-anchor"></span>I. What Reaches the Stratosphere?
 
-*Earth's launcher solves the access problem for complexity cargo. The Moon's launcher solves the mass supply problem for bulk construction.*
+Maloney and colleagues modelled the effect of increasing the soot from rocket launches to ten times their baseline. The stratosphere warmed and ozone fell.<sup><a href="#ref-3">[3]</a></sup> A NASA review also calls for better measurements of what comes back down.<sup><a href="#ref-27">[27]</a></sup>
 
-H gives the Earth–Moon comparison: the lunar escape-energy requirement is roughly twenty-two times smaller, before Earth's atmospheric losses. The following calculation prices the lunar launch itself.<sup><a href="#ref-10">[10]</a></sup>
+Meridian removes combustion from the first stage. What happens higher up depends on the second. Here are three of D's cases, each ending with 100 t in orbit.
 
-**Marginal energy cost of lunar launch.**<sup><a href="#ref-11">[11]</a></sup>
+| Flight | Where the engine runs | Principal exhaust concern | Propellant used |
+|---|---|---|---|
+| Kerosene rocket | From the ground | Soot in the stratosphere | ~1,081 t |
+| Meridian and hydrolox | Above the bank | Water vapour | ~385 t |
+| Meridian and NTP | Above the bank | Hydrogen | ~126 t |
 
-For a mass driver delivering payloads at 2.38 km/s (lunar escape), kinetic energy per kilogram:
+Propellant mass tells us how much the engine consumes. The fraction deposited at each altitude depends on the trajectory. In the stratosphere, water can linger and affect ozone through hydroxyl chemistry. Higher still, water can contribute to the formation of polar mesospheric clouds.<sup><a href="#ref-27">[27]</a></sup>
+
+A smaller plume repeated often enough can add up to a larger annual burden. The test is what happens to the atmosphere over a year of flights, including returns. N considers the rest of the cost.
+
+
+### <span id="j-lunar-mass-driver-economics"></span><span id="appendix-j" class="appendix-anchor"></span>J. Four Cents to Leave the Moon
+
+What does it cost in electricity to launch a kilogram already mined, refined and loaded? Use lunar escape speed, 2.38 km/s, as the reference.<sup><a href="#ref-10">[10]</a></sup><sup><a href="#ref-11">[11]</a></sup>
 
 $$
 E_{kin} = \tfrac{1}{2}(2380)^2 = 2.83 \text{ MJ/kg} = 0.787 \text{ kWh/kg}
 $$
 
-Assuming 60–70% wall-plug-to-kinetic efficiency, wall-plug energy is ~1.12–1.31 kWh/kg. The table uses the 70% figure; at 60%, the costs below rise by roughly one-sixth. At industrial power prices:
+At 60–70% efficiency that takes 1.12–1.31 kWh from the power supply. At three cents per kilowatt-hour the range is 3.4–3.9 cents. The table uses 70% efficiency.
 
 | Power price | Energy cost per kg launched | Cost per tonne |
 |---|---|---|
@@ -890,7 +787,7 @@ Assuming 60–70% wall-plug-to-kinetic efficiency, wall-plug energy is ~1.12–1
 | \$0.03/kWh (cheap solar/nuclear) | \$0.034/kg | \$34/t |
 | \$0.01/kWh (future lunar solar) | \$0.011/kg | \$11/t |
 
-These are energy-only prices. Processing, operations, and infrastructure amortisation remain. High throughput spreads capital cost over more mass; inexpensive power does not make the complete lunar operation free.
+The price of lunar electricity is an assumption. These figures leave out extraction, processing, capture at the destination and the cost of the equipment.
 
 **Track length for lunar mass driver.**
 
@@ -898,7 +795,7 @@ Using $s = v^2/(2a)$ for $v = 2.38$ km/s:
 
 | Acceleration | Track length | Duration |
 |---|---|---|
-| 10 g | 28.8 km | 24.3 s |
+| 10 g | 28.9 km | 24.3 s |
 | 20 g | 14.4 km | 12.1 s |
 | 30 g | 9.6 km | 8.1 s |
 | 50 g (bulk raw ore) | 5.8 km | 4.9 s |
@@ -907,23 +804,23 @@ The lunar driver avoids a vacuum tube, terminal pylon, and atmospheric exit. Man
 
 **Polar solar power.**
 
-Candidate polar rims receive sunlight for roughly 70–90% of the lunar year, compared with alternating fourteen-day light and dark periods near the equator. That favours solar-powered operations near permanently shadowed water-ice deposits; scheduling and storage depend on the chosen site.<sup><a href="#ref-28">[28]</a></sup>
+One spot near the lunar south pole received sunlight about 86% of the time in a study using Kaguya topography.<sup><a href="#ref-28">[28]</a></sup> A solar plant there would still need a plan for the dark hours.
 
 **The two mass drivers compared.**
 
 | System | Exit velocity | Track length | Atmosphere | Power source | Energy cost/kg |
 |---|---|---|---|---|---|
-| Terrestrial launcher | 3.0 km/s (assist) | ~30 km (shared bore) | Dense—requires vacuum tube + terminal | Grid + pulsed storage | ~\$3–8/kg (electricity only) |
-| Lunar mass driver | 2.38 km/s (escape) | ~14 km (20g) | None | Polar solar (near-continuous) | ~\$0.03–0.06/kg |
+| Terrestrial launcher | 3.0 km/s (assist) | ~30 km (shared bore) | Dense—requires vacuum tube + terminal | Grid + pulsed storage | \$3.45–7.75/kg to orbit (K, including propellant) |
+| Lunar mass driver | 2.38 km/s (escape) | ~14 km (20g) | None | Polar solar (site-dependent) | ~\$0.03–0.07/kg to escape |
 
-The table's lunar launch energy costs are roughly 50–100× lower per kilogram. The two systems serve different jobs: Earth exports complexity, and the Moon supplies bulk.
+At the same electricity price, 115–155 kWh/kg from Earth is about 90–140 times the Moon's 1.12–1.31 kWh/kg. The Moon's figure starts with refined cargo and stops at escape. Neither figure prices delivery to the building site.
 
 
-### <span id="appendix-k" class="appendix-anchor"></span>K. Bridge Vehicle Economics and Cost per Kilogram
+### <span id="k-bridge-vehicle-economics-and-cost-per-kilogram"></span><span id="appendix-k" class="appendix-anchor"></span>K. What Would a Customer Pay?
 
-*Energy is a minority of delivered cost. Vehicle reuse sets the price.*
+*With few flights per vehicle, the cost of the ship can dwarf the electricity bill.*
 
-**Mass economics.** For a reusable hydrolox bridge vehicle doing ~7.7 km/s after launcher handoff, the rocket equation gives mass ratio $m_0/m_f = e^{7700/4560} \approx 5.4$. The ratio of total launched mass to delivered payload depends critically on the vehicle's dry-mass fraction $f_d$:
+**How much vehicle travels with a tonne of cargo?** Allow the hydrogen–oxygen engine 7.7 km/s. The mass ratio is $m_0/m_f = e^{7700/4560} \approx 5.4$. Let $f_d$ be the dry vehicle mass divided by the total at launch. As the vehicle gets heavier, the small fraction left for payload shrinks quickly. For a mass ratio $R$, each tonne of cargo requires $1/(1/R-f_d)$ tonnes at launch.
 
 | Dry fraction | Mass ratio | Launched mass per t delivered | Notes |
 |---|---|---|---|
@@ -932,39 +829,36 @@ The table's lunar launch energy costs are roughly 50–100× lower per kilogram.
 | 12% (robust drone-bus) | 5.4 | 15.4 t/t | Heavier TPS, wider margins |
 | 15% (human-rated shuttle) | 5.4 | 28.7 t/t | Life support, redundancy, runway landing gear |
 
-The human-rated variant pays a steep mass penalty. That is why the architecture separates crew and cargo vehicles. The drone-bus hauls tonnage. The crewed shuttle carries people and delicate cargo at lower cadence and higher per-flight cost.
+At 15% dry mass, delivering one tonne takes nearly 29 tonnes at launch. That is why the proposal separates crew and freight.
 
-**Energy cost floor.** Per delivered tonne to LEO:
+**Energy per delivered tonne.** Take the 10% row. Each kilogram of cargo needs 9.62 kg of propellant. At 5.5 parts oxygen to one of hydrogen, that means 1.48 kg of hydrogen and 8.14 kg of oxygen. Apply M's launch efficiencies, 55.2–57.5 kWh/kg for electrolysis, 10–13 for liquefying hydrogen and an assumed 0.25 for oxygen.<sup><a href="#ref-32">[32]</a></sup>
 
 | Component | Energy (MWh/t) | Cost at \$0.05/kWh | Cost at \$0.03/kWh |
 |---|---|---|---|
-| Launcher electricity | 15–19 | \$0.75–0.95/kg | \$0.45–0.57/kg |
-| H₂ electrolysis<sup><a href="#ref-29">[29]</a></sup> | 85–111 | \$4.25–5.55/kg | \$2.55–3.33/kg |
-| H₂ liquefaction<sup><a href="#ref-30">[30]</a></sup> | 15–25 | \$0.75–1.25/kg | \$0.45–0.75/kg |
-| **Total energy** | **115–155** | **\$5.75–7.75/kg** | **\$3.45–4.65/kg** |
+| Launcher electricity | 22.0–25.6 | \$1.10–1.28/kg | \$0.66–0.77/kg |
+| H₂ electrolysis<sup><a href="#ref-29">[29]</a></sup> | 81.7–85.1 | \$4.08–4.25/kg | \$2.45–2.55/kg |
+| H₂ and O₂ liquefaction<sup><a href="#ref-30">[30]</a></sup> | 16.8–21.3 | \$0.84–1.06/kg | \$0.50–0.64/kg |
+| **Calculated total** | **120.5–132.0** | **\$6.02–6.60/kg** | **\$3.61–3.96/kg** |
+| Wider planning range for G and L | 115–155 | \$5.75–7.75/kg | \$3.45–4.65/kg |
 
-**Infrastructure amortisation.** Using StarTram-class capex as an anchor (~\$20–50B for a cargo-only facility):<sup><a href="#ref-22">[22]</a></sup>
+**Infrastructure amortisation.** Start with two assumed prices for a freight facility and spread each over thirty years, before interest. StarTram is an earlier proposal with a different design.<sup><a href="#ref-22">[22]</a></sup>
 
 | Annual throughput | \$20B facility (30-yr) | \$50B facility (30-yr) |
 |---|---|---|
 | 100,000 t/yr | \$6.7/kg | \$16.7/kg |
 | 300,000 t/yr | \$2.2/kg | \$5.6/kg |
 
-At high throughput, launcher amortisation becomes a small fraction of total cost.
+**How many times can we use a vehicle?** Consider a larger vehicle delivering 100 t of cargo on every flight. Divide its purchase price by all the kilograms it delivers over its life, before financing or maintenance.
 
-**Vehicle and operations.** Capital recovery, thermal-protection inspection, engine overhaul, handling, cryogenic loading, range operations, and labour determine much of the delivered price.
-
-Reuse count is decisive. A simple amortisation sensitivity for a 100 t net payload vehicle, ignoring financing:
-
-| Vehicle build cost | 50 reuses | 100 reuses | 500 reuses | 2,000 reuses |
+| Vehicle build cost | 50 flights | 100 flights | 500 flights | 2,000 flights |
 |---|---|---|---|---|
 | \$200M | \$40/kg | \$20/kg | \$4/kg | \$1/kg |
 | \$500M | \$100/kg | \$50/kg | \$10/kg | \$2.50/kg |
 | \$1B | \$200/kg | \$100/kg | \$20/kg | \$5/kg |
 
-The estimated vehicle-and-operations band is \$50–250/kg. Reuse count, turnaround, and standardised maintenance determine where it lands.
+A real fare must also cover inspection of the heat shield, engine overhaul, handling, loading and labour. I allow \$50–250/kg for the vehicle and operations in the early years.
 
-**Total cost synthesis.**
+**A fare to orbit.** Adding the first three rows independently gives \$60–295/kg. I would budget roughly \$100–300/kg for the first generation. The later figures are targets for other fleets and reuse rates.
 
 | Component | Estimated range (\$/kg) |
 |---|---|
@@ -975,28 +869,26 @@ The estimated vehicle-and-operations band is \$50–250/kg. Reuse count, turnaro
 | **Mature operations (500+ reuses)** | **\$20–80** |
 | **Long-run asymptote (2,000+ reuses)** | **\$20–50** |
 
-The \$100–300/kg first-generation band assumes small fleets, conservative reuse, and immature operations.
-
-The \$20–50/kg long-run target requires 500–2,000+ flights, days between turnarounds, and standardised maintenance. Its cost assumptions include roughly \$2–10/kg vehicle amortisation and sub-\$1/kg launcher amortisation, leaving labour and consumables dominant.
-
-**Evidence boundary.** Energy and amortisation use cited inputs and accounting. Refurbishment and labour costs are analogies to high-cadence transport, not demonstrated bridge operations. The \$20–50/kg target remains less supported than the conservative \$100–300/kg planning band.
+The \$100–300/kg estimate assumes small fleets and few reuses. The \$20–50/kg target needs thousands of flights per vehicle, days between flights, vehicle capital costs around \$2–10/kg and launcher costs below a dollar per kilogram. Those last figures depend on the volume of paying freight. Our weakest evidence is what it will cost to get a vehicle ready to fly again.
 
 
-### <span id="appendix-l" class="appendix-anchor"></span>L. Population and Industrial Migration
+### <span id="l-population-and-industrial-migration"></span><span id="appendix-l" class="appendix-anchor"></span>L. How Fast Could a City Fill?
 
-*A scenario in which off-world industry gradually needs less material from Earth. Population follows the cited UN medium variant, peaking at approximately 10.4 billion in the 2080s and declining thereafter.<sup><a href="#ref-31">[31]</a></sup> The tables explore what the assumed launch and industrial growth rates would permit.*
+There are three separate journeys here. Lunar material becomes housing. Earth supplies the things the new workshops cannot yet make. People need passage. A room can be ready years before anyone can afford to live in it.
+
+The UN's 2022 medium projection, with world population near 10.4 billion in the 2080s, provides a sense of scale.<sup><a href="#ref-31">[31]</a></sup> The following settlement scenario is mine.
 
 **Inputs.**
 - Lunar escape velocity: 2,376 m/s; specific launch energy $\tfrac{1}{2}v_{esc}^2 = 2.82$ MJ/kg = 0.784 kWh/kg.<sup><a href="#ref-9">[9]</a></sup>
 - Earth solar intercept: ~173,000 TW continuously.
-- Hydrolox benchmark: RL10C-X at 460.9 s vacuum Isp, 5.5:1 O/F ratio.<sup><a href="#ref-19">[19]</a></sup>
-- DOE electrolysis: ~55.2 kWh/kg H₂; liquefaction: ~10–17.5 kWh/kg H₂.<sup><a href="#ref-29">[29]</a></sup><sup><a href="#ref-30">[30]</a></sup>
-- Bridge energy floor: ~115–155 kWh/kg delivered to LEO (launcher electricity + electrolysis + liquefaction).
+- Hydrolox model using a 465 s vacuum specific impulse<sup><a href="#ref-6">[6]</a></sup> and an assumed 5.5 parts oxygen per part hydrogen by mass. See also the RL10.<sup><a href="#ref-19">[19]</a></sup>
+- DOE electrolysis: 55.2–57.5 kWh/kg H₂; liquefaction: 10–13 kWh/kg H₂.<sup><a href="#ref-29">[29]</a></sup><sup><a href="#ref-30">[30]</a></sup><sup><a href="#ref-32">[32]</a></sup>
+- Bridge planning range: ~115–155 kWh/kg delivered to LEO (launcher electricity + electrolysis + liquefaction).
 - NREL 2024 utility PV capacity factor: 21.4–34.0%.
 
-**Industrial pipeline (housing capacity at fixed 1.5 t/person).**
+**Housing.** A building in the essay uses 135,000 t of lunar material for ten thousand people. Here I allow 225,000 t for the same number, or 22.5 t per place. That heavier assumption gives the construction rates below. Start by holding imports from Earth at 1.5 t per person.
 
-| Year | Lunar export | Habitats/yr | New capacity/yr | Earth complexity (fixed 1.5 t/p) |
+| Year | Lunar exports | Habitats/yr | New places/yr | Cargo from Earth at 1.5 t per place |
 |---|---|---|---|---|
 | 2070 | 0.5 Mt/yr | 2.2 | 22,000 | 33,000 t/yr |
 | 2090 | 10 Mt/yr | 44 | 444,000 | 667,000 t/yr |
@@ -1004,11 +896,9 @@ The \$20–50/kg long-run target requires 500–2,000+ flights, days between tur
 | 2120 | 200 Mt/yr | 889 | 8.89 M | 13.3 Mt/yr |
 | 2150 | 500 Mt/yr | 2,222 | 22.2 M | 33.3 Mt/yr |
 
-At a fixed 1.5 t/person, Earth's assumed launch ramp falls 1.67–3.33× short in 2100–2150. The next scenario lets orbital industry reduce that imported burden.
+At that rate the spacecraft leaving Earth would have to carry 33.3 million tonnes in 2150. The assumed service can carry ten million.
 
-**Two-stage decay: Earth-exported complexity per new resident.**
-
-The 1.5 t/person figure is a bootstrap-era number. As lunar and orbital industry matures, Earth's per-capita export burden falls toward an irreducible floor of genuinely Earth-origin goods. Modelled as:
+**What can the city make for itself?** Suppose the amount imported per new resident, $c_E$, falls as annual lunar exports $L$ rise. I use $c_0$ for the starting cargo per person, $c_{\min}$ for the floor, $L^*$ for the halfway point and $\alpha$ for the steepness of the decline.
 
 $$
 c_E(L) = c_{\min} + \frac{c_0 - c_{\min}}{1 + (L/L^*)^\alpha}
@@ -1016,47 +906,41 @@ $$
 
 with $c_0 = 1.5$ t/person, $c_{\min} = 0.25$ t/person, $L^* = 100$ Mt/yr, $\alpha = 1.5$:
 
-| Lunar export | Earth complexity per new resident |
+| Lunar exports | Cargo from Earth per new resident |
 |---|---|
 | 10 Mt/yr | 1.46 t |
 | 50 Mt/yr | 1.17 t |
 | 200 Mt/yr | 0.58 t |
 | 500 Mt/yr | 0.35 t |
 
-**Corrected Earth-export burden and match to the reference ramp.**
+**Can the ships keep up?** Multiply that cargo by the number of new places. A ratio of one means the service can just meet demand.
 
-Applying the decay curve to the housing completion rate:
-
-| Year | Decayed Earth export needed | Reference launch ramp | Match ratio |
+| Year | Cargo needed from Earth | Assumed carrying capacity | Capacity / demand |
 |---|---|---|---|
 | 2090 | 0.65 Mt/yr | 0.75 Mt/yr | 1.15× (over) |
 | 2100 | 2.61 Mt/yr | 2.0 Mt/yr | 0.77× |
-| 2120 | 5.16 Mt/yr | 5.0 Mt/yr | **0.97×** (near match) |
+| 2120 | 5.12 Mt/yr | 5.0 Mt/yr | **0.98×** (near match) |
 | 2150 | 7.84 Mt/yr | 10.0 Mt/yr | 1.28× (over) |
 
-The assumed decay brings the streams close to balance by 2120 and leaves surplus Earth capacity by 2150. That result depends on the reduction in imported complexity.
+By 2120 the two flows nearly balance. In 2150 there is room to spare for goods, provided the workshops have learned to make as much as assumed.
 
-**Required launch lanes (decayed model).**
+**How many launchers?** Here a flight carries 100 t of *net cargo*, twice the illustration in G. A departure every hour for a year means 876,000 t delivered at full availability.
 
-At 876,000 t/yr per hourly-equivalent 100 t tube:
-
-| Year | Earth export (decayed) | Hourly tubes needed |
+| Year | Cargo from Earth | Launchers at one flight per hour |
 |---|---|---|
 | 2100 | 2.61 Mt/yr | ~3 |
-| 2120 | 5.16 Mt/yr | ~6 |
+| 2120 | 5.12 Mt/yr | ~6 |
 | 2150 | 7.84 Mt/yr | ~9 |
 
-Distributed across 10–20 sites, these complexity-only flows average fewer than one hourly tube per site. Passenger transport is additional.
+These flights carry goods. Passenger flights come later in the calculation.
 
-**Earth-side energy budget (decayed model).**
-
-At 115–155 kWh/kg delivered and decayed Earth export:
+**Power on Earth.** Use K's 115–155 kWh/kg delivered. The last column compares that electricity with the sunlight reaching the whole planet.
 
 | Year | Earth export | Average power | Share of Earth's intercepted solar |
 |---|---|---|---|
 | 2100 | 2.61 Mt/yr | 34–46 GW | 0.000020–0.000027% |
-| 2120 | 5.16 Mt/yr | 67–91 GW | 0.000039–0.000053% |
-| 2150 | 7.84 Mt/yr | 103–139 GW | 0.000060–0.000080% |
+| 2120 | 5.12 Mt/yr | 67–91 GW | 0.000039–0.000052% |
+| 2150 | 7.84 Mt/yr | 103–139 GW | 0.000059–0.000080% |
 
 O translates average power into installed PV capacity using site capacity factors. Conversion efficiency instead determines the collector area; the two quantities should remain separate.
 
@@ -1068,15 +952,13 @@ Using $E_{launch} = \tfrac{1}{2}v_{esc}^2 / \eta_{launcher}$ at $\eta = 70\%$:
 |---|---|---|
 | 50 Mt/yr | 6.4 GW | 0.000050% |
 | 200 Mt/yr | 25.6 GW | 0.000198% |
-| 500 Mt/yr | 63.9 GW | 0.000495% |
+| 500 Mt/yr | 63.9 GW | 0.000496% |
 
-Processing—excavation, oxygen extraction, refining, and casting—dominates the lunar budget. At $10^8$–$10^9$ t/yr, prototype-era intensities imply hundreds of gigawatts. P separates those uncertain requirements from launch energy.
+The launch costs less energy than making the material. <a class="xref" href="#appendix-p">P</a> gives the processing estimates.
 
-**Illustrative population trajectory (two-stage model).**
+**How many people might want a home?** Take the following population targets as a test of the building programme. Natural growth of 1.5% a year alone would turn 16 million people in 2100 into about 71 million by 2200. The larger numbers require migration as well.
 
-Using decayed Earth-export burden, the reference launch ramp, 1.5%/yr natural off-world growth, and the habitat completion schedule. These are scenario outputs, not forecasts: they show what the logistics architecture *permits* given the assumed ramp rates, not what will happen.
-
-| Year | Off-world population (scenario) |
+| Year | Illustrative population off Earth |
 |---|---|
 | 2100 | ~16 million |
 | 2120 | ~132 million |
@@ -1084,69 +966,57 @@ Using decayed Earth-export burden, the reference launch ramp, 1.5%/yr natural of
 | ~2157 | ~1 billion |
 | 2200 | ~3.3 billion |
 
-The 2200 result assumes lunar exports remain at 500 Mt/yr and natural off-world population growth compounds at 1.5%/yr. Demography, priorities, and industrial commitment are scenario choices.
+Start with no homes in 2070 and let annual exports rise in straight lines between the dates above. Even with enough parts from Earth, that gives room for 18 million people by 2100, 129 million by 2120 and 596 million by 2150. Already we are short.
 
-**Passenger transport at maximum habitat fill rate (2150 upper bound).**
+Hold exports at 500 Mt/yr for the next fifty years and we can house another 1.11 billion. That brings us to 1.71 billion by 2200. The larger population needs more exports, lighter homes or other sources of material. Births save a fare. They still require a room.
 
-If all 22.2 M new residents/yr are actively transported in the same year (the theoretical ceiling, not a forecast), the binding variable is *passenger inserted mass* ($m_{pax}$)—the per-person mass of vehicle, life support, consumables, and personal cargo that the launcher must deliver. This is distinct from complexity export ($c_E$), which covers industrial goods.
+**What if every new resident had to travel?** Take the 22.2 million places added in 2150. Let $m_{pax}$ be the mass needed for each passenger, including a share of the vehicle, life support, supplies and luggage. Add the industrial cargo $c_E$ separately. The last column assumes 100 t per flight and 90% availability. I use unrounded masses and round the number of launchers up. Each can carry 0.7884 Mt/yr.
 
-| $m_{pax}$ (t/person) | Passenger mass (Mt/yr) | Complexity (Mt/yr) | Total Earth export (Mt/yr) | Lanes @90% uptime |
+| $m_{pax}$ (t/person) | Passenger mass (Mt/yr) | Goods (Mt/yr) | Total from Earth (Mt/yr) | Launchers required |
 |---|---|---|---|---|
-| 0.2 (minimal ferry) | 4.4 | 7.8 | 12.2 | ~15 |
-| 0.5 | 11.1 | 7.8 | 18.9 | ~24 |
-| 1.0 | 22.2 | 7.8 | 30.0 | ~38 |
-| 2.0 (full shuttle overhead) | 44.4 | 7.8 | 52.2 | ~66 |
+| 0.2 (minimal ferry) | 4.44 | 7.84 | 12.28 | 16 |
+| 0.5 | 11.11 | 7.84 | 18.95 | 25 |
+| 1.0 | 22.22 | 7.84 | 30.06 | 39 |
+| 2.0 (full shuttle overhead) | 44.44 | 7.84 | 52.28 | 67 |
 
-At 0.2 t/person, ferry mass adds modestly to industrial cargo. At 2.0 t/person, it requires roughly 5–7 times as many lanes as complexity alone. Faster housing construction need not mean equally rapid settlement: ferry mass, births, and operational readiness determine occupancy.
-
-The heavy case averages roughly three tubes at each of twenty sites. Habitats must also be outfitted and ready to receive their occupants.
-
-The scenario joins three rates: lunar construction, Earth's supply of complexity, and passenger transport. The slowest limits settlement. More local manufacturing can reduce Earth's contribution; the tables specify the reduction assumed here.
+At the high end, passenger transport alone needs nearly six times as much lift as the workshops. Spread the total over twenty sites and each needs three to four launchers flying hourly. Even the lightest case exceeds the assumed capacity of ten million tonnes a year. Filling every new home immediately would take more flights or more residents born there.
 
 
-### <span id="appendix-m" class="appendix-anchor"></span>M. Dry Fraction Sensitivity and Energy Budget Decomposition
+### <span id="m-dry-fraction-sensitivity-and-energy-budget-decomposition"></span><span id="appendix-m" class="appendix-anchor"></span>M. The Weight of an Empty Ship
 
 *A heavier reusable vehicle needs more propellant, which adds weight of its own. This appendix follows that compounding cost through the energy budget.*
 
-**Where the energy goes.** For each kilogram of net payload delivered to LEO via the launcher-assisted hydrolox architecture, the energy budget breaks down into three terms:
+**Where does the electricity go?** Work per kilogram launched and work per kilogram of cargo are different. The figures in the table below are per kilogram of cargo.
 
-1. **Electric throw** (launcher kinetic energy + potential energy): $E_{throw} = \tfrac{1}{2}v^2 + gh$. At $v$ = 3 km/s, $h$ = 20 km, $\eta$ = 60–70%: ~1.9–2.2 kWh/kg launched. This is a *minority share* of total energy.
-2. **Propellant synthesis** (hydrogen electrolysis): ~57.5 kWh/kg H₂ at DOE-vetted PEM system averages.<sup><a href="#ref-29">[29]</a></sup><sup><a href="#ref-32">[32]</a></sup> At O/F = 5.5 and the mass ratios below, this dominates.
-3. **Propellant liquefaction** (LH₂ + LOX): ~13 kWh/kg LH₂,<sup><a href="#ref-30">[30]</a></sup> ~0.2 kWh/kg LOX.
+1. **Launch.** Kinetic energy plus the energy of the climb give $E_{throw} = \tfrac{1}{2}v^2 + gh$. At 3 km/s and 20 km, with 60–70% efficiency, the launcher draws 1.9–2.2 kWh for every kilogram it accelerates.
+2. **Making hydrogen.** Electrolysis takes about 57.5 kWh per kilogram of hydrogen.<sup><a href="#ref-29">[29]</a></sup><sup><a href="#ref-32">[32]</a></sup>
+3. **Liquefying the propellants.** Allow 13 kWh per kilogram of hydrogen<sup><a href="#ref-30">[30]</a></sup> and 0.25 kWh per kilogram of oxygen.
 
-**Dry fraction sensitivity table.** Assumptions: insertion $\Delta v$ = 7.3 km/s (including ~400 m/s aerodynamic turn credit); hydrolox $I_{sp}$ = 465 s; launcher $v$ = 3 km/s; $h$ = 20 km; wall-plug-to-kinetic efficiency assumed 60–70%, tabulated at $\eta$ = 0.70 (at $\eta$ = 0.60 the launcher-energy column rises ~17% and totals by ~3–4%); electrolysis = 57.5 kWh/kg H₂; LH₂ liquefaction = 13 kWh/kg; LOX liquefaction = 0.25 kWh/kg; O/F = 5.5.
+**Sensitivity to dry mass.** Here the engine supplies 7.3 km/s after a 400 m/s turn allowance. Assume a specific impulse of 465 s and 5.5 kg of oxygen per kilogram of hydrogen. The launcher runs at 70% efficiency. At 60% its column rises by a sixth and the totals by about 3%.
 
 | Reusable stage dry fraction | Launched mass per kg payload | Propellant per kg payload | Launcher energy (kWh/kg) | Propellant energy (kWh/kg) | **Total (kWh/kg)** |
 |---|---|---|---|---|---|
-| 0.08 (aggressive drone-bus) | 8.22 | 6.56 | ~15.5 | ~71.6 | **~87.1** |
-| 0.10 (lean drone-bus) | 9.83 | 7.85 | ~18.5 | ~85.7 | **~104.2** |
-| 0.12 (robust drone-bus) | 12.23 | 9.77 | ~23.0 | ~106.7 | **~129.7** |
-| 0.15 (human-rated shuttle) | 19.33 | 15.43 | ~36.4 | ~168.5 | **~204.9** |
+| 0.08 (aggressive drone-bus) | 8.22 | 6.56 | 15.3 | 72.5 | **87.8** |
+| 0.10 (lean drone-bus) | 9.83 | 7.85 | 18.3 | 86.8 | **105.1** |
+| 0.12 (robust drone-bus) | 12.24 | 9.77 | 22.8 | 108.0 | **130.8** |
+| 0.15 (human-rated shuttle) | 19.33 | 15.43 | 36.0 | 170.7 | **206.7** |
 
-Two consequences:
-
-*Dry fraction creates a cliff.* Near 20% gross dry mass, the 7.3 km/s hydrolox case loses its payload margin. Increasing dry fraction from 10% to 15% nearly doubles energy per delivered kilogram. Structure, thermal protection, and reuse must fit together within that budget.
-
-*Propellant dominates energy.* At 10% dry fraction, the launcher uses about 18.5 kWh/kg and propellant production 85.7. Pulsed power remains a separate engineering challenge.
+Near 20% dry mass the vehicle runs out of payload. Even the move from 10% to 15% nearly doubles the electricity per kilogram delivered. Most of it goes into propellant.
 
 **NTP comparison.** For NTP ($I_{sp}$ = 900 s, hydrogen monopropellant) at 7.3 km/s insertion, mass ratios fall sharply but hydrogen production remains large:
 
 | NTP dry fraction | Launched mass per kg payload | H₂ propellant per kg payload | Total energy (kWh/kg) |
 |---|---|---|---|
-| 0.10 | 2.68 | 1.50 | ~113 |
-| 0.15 | 2.97 | 1.67 | ~125 |
-| 0.20 | 3.39 | 1.90 | ~143 |
+| 0.10 | 2.67 | 1.50 | 110.8 |
+| 0.15 | 2.96 | 1.66 | 122.9 |
+| 0.20 | 3.37 | 1.90 | 140.0 |
 
 The NTP table uses stage-based dry fraction (structure divided by structure plus propellant); hydrolox uses gross-based dry fraction (structure divided by total launched mass). Do not compare equal-numbered rows directly. NTP reduces propellant mass, but producing hydrogen still costs energy. Its stated benefits concern mass and trip time.<sup><a href="#ref-7">[7]</a></sup>
 
 
-### <span id="appendix-n" class="appendix-anchor"></span>N. Environmental Externalities at Scale
+### <span id="n-environmental-externalities-at-scale"></span><span id="appendix-n" class="appendix-anchor"></span>N. What Would Earth Still Carry?
 
-*Hydrogen replaces soot with water vapour. Higher throughput brings new demands on land, water, and orbital traffic. This appendix follows those costs.*
-
-**Atmospheric baseline.** <a class="xref" href="#appendix-i">Appendix I</a> compares exhaust and its chemistry. This design aims to avoid measurable regression from the cited Montreal recovery trajectory, which extends to about 2066. The ozone constraint remains alongside the new burdens below.<sup><a href="#ref-3">[3]</a></sup> <sup><a href="#ref-33">[33]</a></sup>
-
-**What the bridge introduces or shifts.**
+**The sky.** <a class="xref" href="#appendix-i">Appendix I</a> compares the exhaust. The test is whether launches delay ozone recovery. The 2022 assessment projects a return to 1980 levels around 2040 for the near-global average, 2045 in the Arctic and 2066 in the Antarctic.<sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-33">[33]</a></sup>
 
 *Re-entry metals.* Measurements find spacecraft metals in stratospheric aerosols. Thousands of annual returns require atmospheric monitoring, materials selection, ablation management, and planned re-entry corridors.<sup><a href="#ref-4">[4]</a></sup>
 
@@ -1156,51 +1026,51 @@ The NTP table uses stage-based dry fraction (structure divided by structure plus
 
 *Nuclear propulsion.* Earth-adjacent fission operations require launch approval, operational safeguards, and an end-state disposal plan. The IAEA/UNCOPUOS framework provides the international baseline.<sup><a href="#ref-7">[7]</a></sup> <sup><a href="#ref-34">[34]</a></sup>
 
-**Net assessment.** The proposal reduces soot and propellant use while adding power infrastructure and more orbital operations. Its advantage must survive the costs of land, water, re-entry aerosols, debris control, and any nuclear stage.
+The comparison has to include the industry that would otherwise have been built here. Cleaner launches alone cannot establish the case for conservation.
 
 
 ### <span id="appendix-o" class="appendix-anchor"></span>O. Earth-Side PV Sizing at Industrial Peak
 
 *How much solar generation does Earth actually need to power the bridge at full scale?*
 
-Using a baseline of ~116 kWh/kg delivered to LEO (hydrolox, 10% dry fraction) and the essay's decay-model Earth export schedule:<sup><a href="#ref-32">[32]</a></sup>
+For the solar illustration, choose 116 kWh per kilogram delivered to low Earth orbit, near the low end of K's planning range. Use L's unrounded goods flows. Passenger flights and storage losses would add to this bill.<sup><a href="#ref-32">[32]</a></sup>
 
 | Year | Earth export (Mt/yr) | Energy (TWh/yr) | Avg power (GW) | PV nameplate at CF=21.4% (GW) | PV nameplate at CF=34.0% (GW) |
 |---|---|---|---|---|---|
-| 2100 | 2.61 | ~303 | ~35 | ~162 | ~102 |
-| 2120 | 5.16 | ~599 | ~68 | ~319 | ~201 |
-| 2150 | 7.84 | ~910 | ~104 | ~485 | ~305 |
+| 2100 | 2.61 | ~303 | ~35 | ~161 | ~102 |
+| 2120 | 5.12 | ~594 | ~68 | ~317 | ~200 |
+| 2150 | 7.84 | ~909 | ~104 | ~485 | ~305 |
 
-**Scale.** Earth intercepts about $1.74\times10^{17}$ W of sunlight. The 2150 case uses 104 GW on average, roughly $6\times10^{-5}$ per cent of that input. At the table's capacity factors it requires 305–485 GW of installed PV. For scale, global installed PV exceeded 1.6 TW in 2023.<sup><a href="#ref-35">[35]</a></sup> <sup><a href="#ref-36">[36]</a></sup>
+**Scale.** Earth intercepts about $1.74\times10^{17}$ W of sunlight. The 2150 case uses 104 GW on average, roughly $6\times10^{-5}$ per cent of that input. At the table's capacity factors it requires 305–485 GW of installed PV. For scale, global installed PV reached about 1.6 TW by the end of 2023<sup><a href="#ref-37">[37]</a></sup>.<sup><a href="#ref-35">[35]</a></sup> <sup><a href="#ref-36">[36]</a></sup>
 
 NREL ATB 2024 utility-scale PV capacity factors range from 21.4% (resource class 10) to 34.0% (resource class 1), used as bounding cases above.<sup><a href="#ref-37">[37]</a></sup>
 
 
 ### <span id="appendix-p" class="appendix-anchor"></span>P. Lunar ISRU Energy Intensity
 
-*The Moon's mass driver is energy-cheap. Processing the regolith is not.*
+*How much electricity does it take to get oxygen out of a rock?*
 
 Lunar launch uses about 0.78 kWh/kg kinetically, or 1.12–1.31 kWh/kg at 60–70% efficiency. The more demanding task is producing metals, glass, and oxygen from regolith. See <a class="xref" href="#appendix-h">Appendix H</a>.
 
-NASA's ISRU requirements documents note prototype oxygen extraction systems operating at approximately **400 kWh/kg O₂** (annualised, including all system overhead).<sup><a href="#ref-38">[38]</a></sup> That is two orders of magnitude larger than the launch energy itself. At 500 Mt/yr of processed export, even if only 20% of the mass requires full extraction-grade processing, the power demand reaches hundreds of GW—still a tiny fraction of the Moon's ~12.9 PW intercepted sunlight, but the dominant term in the lunar energy budget.
+W. E. Larson reports a figure of about 400 kWh per kilogram of oxygen for early NASA prototypes.<sup><a href="#ref-38">[38]</a></sup> If 100 million tonnes of oxygen a year were produced at that intensity, the average power would be about 4.6 TW. That one process would use more than seventy times the power needed to launch the full 500 million tonnes in L.
 
-**Processing sets the industrial scale.** Beneficiation, thermal recuperation, reactor design, and electrolysis must lower energy intensity. NASA's GaLORE work addresses the chemistry; mature efficiency remains to be demonstrated.<sup><a href="#ref-39">[39]</a></sup>
+The outcome turns on the chemistry, how well the minerals can be separated and how much heat can be recovered. NASA's GaLORE work explores one route.<sup><a href="#ref-39">[39]</a></sup>
 
 | Lunar process | Energy intensity | Notes |
 |---|---|---|
 | Mass driver launch | ~1.1 kWh/kg | Kinetic + efficiency losses; the easy part |
-| Oxygen extraction (prototype) | ~400 kWh/kg O₂ | NASA ISRU annualised; target is orders of magnitude lower |
+| Oxygen extraction (early prototypes) | ~400 kWh/kg O₂ | Larson's annualised estimate |
 | Metal smelting (analogous) | ~15–25 kWh/kg | Terrestrial aluminium smelting analogue |
 | Total processing (speculative mature) | ~30–100 kWh/kg | High uncertainty; depends on beneficiation breakthroughs |
 
-The uncertain processing intensity, rather than the known escape energy, dominates this comparison.
+At the speculative 30–100 kWh/kg for a mature mix of products, processing 500 million tonnes a year would still take about 1.7–5.7 TW on average.
 
 
 ### <span id="appendix-q" class="appendix-anchor"></span>Q. How the Bridge Changes the SSTO Mass Budget
 
 *The launcher is the first stage—made of bedrock and electricity instead of aluminium and kerosene, used thousands of times, never discarded.*
 
-*The single-stage-to-orbit spaceplane has been pursued since the 1960s (X-20 Dyna-Soar, X-33/VentureStar, Skylon). It has never closed. The mass budget explains why—and why the Bridge changes the arithmetic.*
+What remains for cargo after we have paid for the structure? This is the single-stage-to-orbit (SSTO) question.
 
 **The SSTO mass budget.** For a reusable vehicle with dry fraction $f_d$ (structure as a fraction of gross liftoff mass), the payload fraction is:
 
@@ -1212,49 +1082,31 @@ where $R = e^{\Delta v / v_e}$ is the mass ratio. If $f_{payload} \leq 0$, the v
 
 | Scenario | $\Delta v$ | $I_{sp}$ | $v_e$ | $R$ | $1/R$ | Payload at 8% dry | Payload at 10% dry | Payload at 12% dry |
 |---|---|---|---|---|---|---|---|---|
-| Ground SSTO, kerolox avg | 9.2 km/s | 330 s | 3.24 km/s | 17.1 | 5.8% | **−2.2%** | **−4.2%** | **−6.2%** |
+| Ground SSTO, kerolox avg | 9.2 km/s | 330 s | 3.24 km/s | 17.2 | 5.8% | **−2.2%** | **−4.2%** | **−6.2%** |
 | Ground SSTO, hydrolox avg | 9.2 km/s | 420 s | 4.12 km/s | 9.3 | 10.7% | 2.7% | 0.7% | **−1.3%** |
 | **Bridge cargo, vacuum hydrolox** | **7.2 km/s** | **465 s** | **4.56 km/s** | **4.85** | **20.6%** | **12.6%** | **10.6%** | **8.6%** |
 | Bridge human, vacuum hydrolox | 7.8 km/s | 465 s | 4.56 km/s | 5.53 | 18.1% | 10.1% | 8.1% | 6.1% |
 
-**Ground kerolox.** Payload is negative throughout the table's dry-fraction range.
+With a 10% dry vehicle, the ground hydrogen case leaves seven kilograms of cargo per tonne at launch. The assisted cargo case leaves 106. Some of that gain comes from the shorter burn and some from assuming a more efficient engine (D2). The ground cases here use performance averaged over the climb.
 
-**Ground hydrolox.** At 8% dry fraction, the assumed trajectory-average 420 s engine leaves 2.7% payload: 2.7 t from a 100 t vehicle. A reusable crewed design needs a demanding mass allowance. X-33's composite hydrogen-tank difficulties illustrate that constraint.
+The challenge is fitting a reusable vehicle into the remaining 10%. The X-33 programme's composite hydrogen tank shows how unforgiving that allowance can be.<sup><a href="#ref-5">[5]</a></sup> Halcyon also has to survive the cargo exit in C3.
 
-**Bridge-assisted SSTO has more margin in this model.** At the assumed 10% dry fraction, cargo payload is 10.6% and human payload is 8.1%. A 485 t vehicle delivers 50 t of cargo. Structure, thermal protection, and reserves must fit within that dry-mass allowance.
-
-**What changed.** D2 separates engine performance from reduced velocity duty. Here those changes enlarge the mass remaining for structure and payload:
-
-1. **Velocity duty:** the cargo budget falls from 9.2 to 7.2 km/s through electromagnetic climb and aerodynamic credit.
-
-2. **Engine performance:** the comparison rises from a 420 s trajectory average to 465 s in vacuum, an 11% increase.
-
-3. **Vehicle design:** the stage avoids a conventional powered ascent through dense air. Its lifting body must instead survive C3's high-pressure cargo exit, perform the bank, and return to a runway within the dry-mass allowance.
-
-From ground kerolox to bridge hydrolox, the exponent falls from $9.2/3.24=2.84$ to $7.2/4.56=1.58$ (44%). Mass ratio falls from 17.1 to 4.85 (72%). At 10% dry fraction, the latter leaves 10.6% for cargo.
-
-**Other assists.** Air launch supplies roughly 250 m/s at 10 km—about 3% of orbital speed. The bridge proposes a larger change in starting conditions and engine duty.
-
-Faster sea-level assists face much higher dynamic pressure. Elevation reduces that exposure while changing the bank and burn conditions. The proposed gain depends on all three stages working together.
-
-The model creates payload margin by moving the starting conditions. Demonstrating a reusable vehicle inside that margin is the remaining design task.
+**Other starting points.** A release from an aircraft at 250 m/s and 10 km already buys about 3% of orbital speed. A much faster release into dense air raises the pressure on the vehicle. Meridian's wager is that we can move both the starting height and the speed.
 
 
-### <span id="appendix-r" class="appendix-anchor"></span>R. The Falsifier Register
+### <span id="r-the-falsifier-register"></span><span id="appendix-r" class="appendix-anchor"></span>R. What Would Change My Mind?
 
-*What would change the case for the bridge?*
+Recorded July 2026. Some of these questions have dates. Others can be checked today.
 
-Recorded July 2026. The essay is a centurial project, so the register separates what can fail by a date, what can fail only by recomputation, and what is declared as modelling.
+**R.1. Is the sky a limit? By 2035.** If hydrocarbon launch activity grows tenfold from the study baseline and measurements show no detectable setback to ozone recovery attributable to launches, the environmental case weakens. Track the fuel mix and soot as well as the flight count (I, N). The bridge would still be the railroad. The horse would be healthier than claimed.
 
-**R.1 — The necessity claim, by 2035.** §I rests on published modelling that ozone and climate damage from chemical launch rise non-linearly at roughly ten times today's cadence, while moving civilisation off-Earth needs hundreds of times (<a class="xref" href="#appendix-i">Appendix I</a>, <a class="xref" href="#appendix-n">Appendix N</a>). Launch cadence is public and stratospheric monitoring is continuous. If cadence grows by an order of magnitude by 2035 and measurement shows no regression against the Montreal recovery trajectory, the ceiling sits higher than modelled and the bridge's necessity argument weakens to an economics argument. The bridge would still be the railroad. The horse would be healthier than claimed.
+**R.2. The fare, by 2040.** If sustained commercial prices have yet to reach roughly \$200/kg, the first lunar works fall behind schedule. If they fall well below \$50/kg and the sky can bear the traffic, Meridian may have to wait until the world wants 400–1,000 times the spacecraft mass it launched in 2024. The case then rests on the volume of freight.
 
-**R.2 — The rocket floor, both directions, by 2040.** The essay puts reusable rockets at \$50–200/kg and hands them the bootstrap: they seed the lunar industry that justifies Meridian. The claim can fail both ways, so the register watches both. If sustained commercial pricing has not reached ~\$200/kg by 2040, the bootstrap stalls and the cathedral chain slips a phase. If pricing instead falls well below \$50/kg while cadence scales without R.1's limit binding, Meridian's window narrows to the bulk-throughput regime no rocket fleet reaches—the 400–1,000× of §I and <a class="xref" href="#appendix-g">Appendix G</a>—and the bridge becomes a later, larger project than the essay implies.
+**R.3. The pylon, by 2045.** If commercial volumes of carbon nanotube fibre have yet to pass about 10 GPa in sustained tension, I would put the twenty-kilometre exit back a generation and look to the <a class="xref" href="#appendix-f2">angled freight route in F2</a>. A dynamic laboratory result at 14 GPa answers a different question (<a class="xref" href="#appendix-f">F</a>).
 
-**R.3 — The materials gate, by 2045.** <a class="xref" href="#appendix-f">Appendix F</a> names the pylon the weakest link. Macro-scale CNT fibres run 4–7 GPa today, with 14 GPa demonstrated, and the tension-stabilised mast is a known structural type. The gap is production. If commercial-volume CNT fibre has not passed ~10 GPa by 2045, the 20 km terminal recedes a generation and the architecture falls back to what <a class="xref" href="#appendix-f2">Appendix F2</a> already prices: angled exits at 8 km serving ruggedised bulk cargo, where most early tonnage lives anyway. The timetable dies. The physics does not.
+**R.4. The arithmetic, today.** Check the 9.2 km/s launch budget against 7.8 km/s in orbit (<a class="xref" href="#appendix-b">B</a>), the air below twenty kilometres (A) and the two right triangles in C2. The passenger flight trades 7 m/s of climb for 100 m/s sideways. Freight trades 42 for 500. A reader with a spreadsheet can attack every number in this entry this afternoon. That is the point.
 
-**R.4 — The arithmetic, checkable today.** Some claims wait on no event; they fail by recomputation. The atmosphere tax: 9.2 km/s from the ground against 7.8 km/s in orbit (<a class="xref" href="#appendix-b">Appendix B</a>). The 95% line: that share of atmospheric mass below 25 km (<a class="xref" href="#appendix-a">Appendix A</a>). And the Pythagorean Dividend carries two design points that must not be conflated: the crewed vehicle exits at 700 m/s and banks for ~100 m/s of horizontal gain at a 7 m/s vertical tax—one per cent—while the 3 km/s cargo shot gains 500 m/s at a 42 m/s tax—1.4 per cent (<a class="xref" href="#appendix-c2">Appendix C2</a>). The body quotes the crewed case, because that is the flight the reader takes. A reader with a spreadsheet can attack every number in this entry this afternoon. That is the point.
-
-**R.5 — Declared modelling, no honest date.** The lunar arithmetic is modelling on published constants, not measurement: \$0.04/kg is launch energy at lunar solar prices (<a class="xref" href="#appendix-j">Appendix J</a>), and the honest dominant term is processing—prototype oxygen extraction runs near 400 kWh/kg, two orders of magnitude above launch energy (<a class="xref" href="#appendix-p">Appendix P</a>). If ISRU processing energy does not fall by at least an order of magnitude from the prototype figure, the Moon stays a laboratory, §V's asymmetry weakens, and the habitats of §VI wait on Earth exports the launcher alone cannot supply. No date is honest here. The number to watch is NASA-published ISRU energy intensity, and the register names it so the claim cannot drift into folklore.
+**R.5. The price of the bricks.** Four cents a kilogram pays for launch electricity at the assumed price (J). Watch the energy needed to extract oxygen from lunar soil (P). If that fails to fall by at least an order of magnitude from the early 400 kWh/kg figure, I expect the Moon to remain a laboratory and the cities to wait. I have no honest date for that test.
 
 **Declared interest, July 2026.** The author holds no commercial stake in this architecture. He intends to build an Age of Wonders infrastructure group making access bets across the sectors this canon names. The register exists so that intention can never quietly grade its own homework.
 
@@ -1270,28 +1122,28 @@ Recorded July 2026. The essay is a centurial project, so the register separates 
 
 <span id="ref-2">[2]</span> Tsiolkovsky, K.E. (1903). "Exploration of Outer Space by Means of Rocket Devices." *Nauchnoye Obozreniye.* The exponential mass-ratio relation $\Delta v = v_e \ln(m_0/m_f)$.
 
-<span id="ref-3">[3]</span> Ross, M.N. & Shearer, D. (2022). <a href="https://doi.org/10.1029/2021EF002612" target="_blank" rel="noopener noreferrer">"Radiative Forcing Caused by Rocket Engine Emissions."</a> *Earth's Future* 10(6). NOAA-affiliated analysis of stratospheric ozone and climate impacts from scaled launch activity.
+<span id="ref-3">[3]</span> Maloney, C.M., Portmann, R.W., Ross, M.N. & Rosenlof, K.H. (2022). <a href="https://doi.org/10.1029/2021JD036373" target="_blank" rel="noopener noreferrer">"The Climate and Ozone Impacts of Black Carbon Emissions From Global Rocket Launches."</a> *Journal of Geophysical Research: Atmospheres* 127(12). The tenfold comparison concerns black carbon emissions relative to the study baseline.
 
 <span id="ref-4">[4]</span> Murphy, D.M. et al. (2023). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10614211/" target="_blank" rel="noopener noreferrer">"Metals from spacecraft reentry in stratospheric aerosol particles."</a> *Proceedings of the National Academy of Sciences* 120(43), e2313374120. Direct measurement of spacecraft-origin metals in stratospheric aerosol; ~10% of sampled particles carried aerospace alloy signatures.
 
-<span id="ref-5">[5]</span> Sierra Space. <a href="https://www.sierraspace.com/dream-chaser/" target="_blank" rel="noopener noreferrer">"Dream Chaser."</a> Reusable lifting-body orbital vehicle; runway landing at 1.5 g; designed for 15+ missions per system.
+<span id="ref-5">[5]</span> Sierra Space. <a href="https://www.sierraspace.com/dream-chaser/" target="_blank" rel="noopener noreferrer">"Dream Chaser."</a> A lifting body designed for runway return. For the X-33 tank failure see NASA, <a href="https://www.nasa.gov/wp-content/uploads/2023/10/fy-2000-performance-report.pdf#page=153" target="_blank" rel="noopener noreferrer">*FY 2000 Performance Report*</a>, X-33 section.
 
-<span id="ref-6">[6]</span> ArianeGroup. <a href="https://www.ariane.group/en/equipment/vinci-engine/" target="_blank" rel="noopener noreferrer">"Vinci Engine."</a> Restartable cryogenic upper-stage engine, vacuum $I_{sp}$ = 465 s, thrust 180 kN.
+<span id="ref-6">[6]</span> European Space Agency (2005). <a href="https://www.esa.int/Enabling_Support/Space_Transportation/Testing_the_new_Vinci_engine" target="_blank" rel="noopener noreferrer">"Testing the new Vinci engine."</a> A design specific impulse of 465 s in vacuum for a cryogenic upper stage.
 
 <span id="ref-7">[7]</span> NASA Technical Reports Server. Houts, M.G., Mitchell, D.P. & Kim, T. (2015). <a href="https://ntrs.nasa.gov/api/citations/20150006879/downloads/20150006879.pdf" target="_blank" rel="noopener noreferrer">"Guidance, Navigation, and Control Considerations for Nuclear Thermal Propulsion."</a>
-First-generation NTP systems can provide high thrust at specific impulse above / on the order of 900 s using hydrogen propellant heated by a fission reactor.
+First-generation NTP systems could provide high thrust at specific impulse above / on the order of 900 s using hydrogen propellant heated by a fission reactor.
 
-<span id="ref-8">[8]</span> BryceTech (2025). <a href="https://brycetech.com/reports" target="_blank" rel="noopener noreferrer">*State of the Satellite Industry Report.*</a> Total spacecraft upmass to orbit in 2024: approximately 2,171 tonnes across all global launches.
+<span id="ref-8">[8]</span> BryceTech. <a href="https://brycetech.com/reports/report-documents/global-space-launch-activity-2024/Bryce_Global_Space_Launch_Activity_2024.pdf" target="_blank" rel="noopener noreferrer">*Global Space Launch Activity, 2024.*</a> The breakdown by spacecraft mass class gives 2,171,391 kg for the year.
 
 <span id="ref-9">[9]</span> NASA Science. <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener noreferrer">"Moon Facts."</a>
 See also JPL Solar System Dynamics: <a href="https://ssd.jpl.nasa.gov/sats/phys_par/" target="_blank" rel="noopener noreferrer">"Planetary Satellite Physical Parameters."</a>
 Lunar surface gravity ≈ 1.62 m/s²; lunar escape velocity ≈ 2.38 km/s.
 
-<span id="ref-10">[10]</span> National Commission on Space (1986). *Pioneering the Space Frontier.* Report to the President. Bantam Books. Lunar-to-high-Earth-orbit energy cost estimated at less than 1/20th of Earth-to-HEO for equivalent mass.
+<span id="ref-10">[10]</span> National Commission on Space (1986). <a href="https://www.nasa.gov/wp-content/uploads/2023/03/383341main_6020-2020090814.5.The20Report20of20the20National20Commission20on20Space.pdf#page=17" target="_blank" rel="noopener noreferrer">*Pioneering the Space Frontier.*</a> Introduction, “Lunar distance”. Compares the energy of moving equal masses from Earth and the Moon to high Earth orbit.
 
 <span id="ref-11">[11]</span> Lunar mass driver energy cost is original modelling: kinetic energy $E = \tfrac{1}{2}v_{esc}^2$ at lunar escape velocity 2.38 km/s (NASA NSSDCA), 60–70% launcher efficiency, IEA/EIA industrial power price ranges. Polar solar illumination data: Noda, H. et al. (2008). <a href="https://doi.org/10.1029/2008GL035692" target="_blank" rel="noopener noreferrer">"Illumination Conditions at the Lunar Polar Regions by KAGUYA (SELENE) Laser Altimeter."</a> *Geophysical Research Letters* 35(24).
 
-<span id="ref-12">[12]</span> Heiken, G.H., Vaniman, D.T. & French, B.M. (1991). *Lunar Sourcebook: A User's Guide to the Moon.* Cambridge University Press. Comprehensive regolith composition data from Apollo and Luna samples.
+<span id="ref-12">[12]</span> Heiken, G.H., Vaniman, D.T. & French, B.M. (1991). *Lunar Sourcebook: A User's Guide to the Moon.* Cambridge University Press. For the composition in H, see Fox, E.T. et al. (2018), <a href="https://ntrs.nasa.gov/api/citations/20180006404/downloads/20180006404.pdf#page=2" target="_blank" rel="noopener noreferrer">"Ionic Liquid Facilitated Recovery of Metals and Oxygen from Regolith,"</a> NASA Marshall Space Flight Center, slide 2.
 
 <span id="ref-13">[13]</span> Lester, D.F. & Thronson, H. (2011). <a href="https://doi.org/10.1016/j.spacepol.2011.02.002" target="_blank" rel="noopener noreferrer">"Human Space Exploration and Human Spaceflight: Latency and the Cognitive Scale of the Universe."</a> *Space Policy* 27(2), 89–93. Teleoperation viability as a function of communication latency; Earth-Moon round-trip latency ~2.6 s.
 
@@ -1301,35 +1153,32 @@ Lunar surface gravity ≈ 1.62 m/s²; lunar escape velocity ≈ 2.38 km/s.
 
 <span id="ref-16">[16]</span> U.S. Government (2019). <a href="https://orbitaldebris.jsc.nasa.gov/library/usg_orbital_debris_mitigation_standard_practices_november_2019.pdf" target="_blank" rel="noopener noreferrer">*U.S. Government Orbital Debris Mitigation Standard Practices (ODMSP), November 2019 Update.*</a> See also <a href="https://standards.nasa.gov/standard/NASA/NASA-STD-871914" target="_blank" rel="noopener noreferrer">NASA-STD-8719.14, *Process for Limiting Orbital Debris.*</a>
 
-<span id="ref-17">[17]</span> Ong, S. et al. (2013). <a href="https://www.osti.gov/biblio/1086349" target="_blank" rel="noopener noreferrer">"A Comparison of Ground-Mounted and Rooftop-Mounted Utility-Scale Solar Photovoltaic (PV) System Impacts."</a> NREL/TP-6A20-56290. Empirical land-use benchmarks for utility-scale solar.
+<span id="ref-17">[17]</span> Ong, S. et al. (2013). <a href="https://doi.org/10.2172/1086349" target="_blank" rel="noopener noreferrer">*Land-Use Requirements for Solar Power Plants in the United States.*</a> NREL/TP-6A20-56290.
 
 <span id="ref-18">[18]</span> NOAA/NASA/USAF (1976). <a href="https://ntrs.nasa.gov/citations/19770009539" target="_blank" rel="noopener noreferrer">*U.S. Standard Atmosphere, 1976.*</a> Atmospheric density, pressure, and temperature as functions of altitude.
 
-<span id="ref-19">[19]</span> L3Harris Technologies. <a href="https://www.l3harris.com/all-capabilities/rl10-engine" target="_blank" rel="noopener noreferrer">"RL10 Engine."</a> RL10C-X vacuum $I_{sp}$ = 460.9 s; O/F ≈ 5.5.
+<span id="ref-19">[19]</span> L3Harris Technologies. <a href="https://www.l3harris.com/all-capabilities/rl10-engine" target="_blank" rel="noopener noreferrer">"RL10 Engine."</a> A family of hydrogen–oxygen upper-stage engines.
 
-<span id="ref-20">[20]</span> NASA (2024). <a href="https://standards.nasa.gov/standard/NASA/NASA-STD-3001-VOL-2" target="_blank" rel="noopener noreferrer">*NASA Space Flight Human-System Standard Volume 2: Human Factors, Habitability, and Environmental Health.*</a> NASA-STD-3001, Rev. C. Sustained translational acceleration limits and human-system integration requirements for crewed spacecraft.
+<span id="ref-20">[20]</span> NASA. <a href="https://standards.nasa.gov/standard/NASA/NASA-STD-3001-VOL-2" target="_blank" rel="noopener noreferrer">*NASA Space Flight Human-System Standard, Volume 2.*</a> NASA-STD-3001, section 6.5.1, sustained translational acceleration limits.
 
-<span id="ref-21">[21]</span> Peng, B. et al. (2008). <a href="https://doi.org/10.1038/nnano.2008.211" target="_blank" rel="noopener noreferrer">"Measurements of Near-Ultimate Strength for Multiwalled Carbon Nanotubes and Irradiation-Induced Crosslinking Improvements."</a> *Nature Nanotechnology* 3, 626–631. See also Bai, Y. et al. (2018), "Carbon nanotube bundles with tensile strength over 80 GPa," *Nature Nanotechnology* 13, 589–595; Wang, S. et al. (2024), "Dynamic strength of carbon nanotube fibres exceeding 14 GPa," *Science* 383, 185–190.
+<span id="ref-21">[21]</span> For the distinction between tubes, bundles and fibres see Peng, B. et al. (2008), <a href="https://doi.org/10.1038/nnano.2008.211" target="_blank" rel="noopener noreferrer">"Measurements of near-ultimate strength for multiwalled carbon nanotubes and irradiation-induced crosslinking improvements,"</a> and Bai, Y. et al. (2018), <a href="https://doi.org/10.1038/s41565-018-0141-z" target="_blank" rel="noopener noreferrer">"Carbon nanotube bundles with tensile strength over 80 GPa."</a> Both in *Nature Nanotechnology*. For compression see Zu, M. et al. (2012), <a href="https://doi.org/10.1021/nn300857d" target="_blank" rel="noopener noreferrer">"Characterization of carbon nanotube fiber compressive properties using tensile recoil measurement,"</a> *ACS Nano* 6(5). For dynamic tension see Zhang, X. et al. (2024), <a href="https://doi.org/10.1126/science.adj1082" target="_blank" rel="noopener noreferrer">"Carbon nanotube fibers with dynamic strength up to 14 GPa,"</a> *Science*.
 
-<span id="ref-22">[22]</span> McNab, I.R. (2003). <a href="https://doi.org/10.1109/TMAG.2002.805923" target="_blank" rel="noopener noreferrer">"Launch to Space with an Electromagnetic Railgun."</a> *IEEE Transactions on Magnetics* 39(1), 295–304. Pulsed-power requirements for electromagnetic launch to orbit. See also Powell, J. et al. (2010). <a href="https://doi.org/10.2514/6.2010-8764" target="_blank" rel="noopener noreferrer">"StarTram: A New Approach for Low-Cost Earth-to-Orbit Transport."</a> *AIAA Space Conference.* Gen-1 reference: ~110 km evacuated tunnel, ~8 km/s exit, ~35 t payloads, projected \$43/kg.
+<span id="ref-22">[22]</span> McNab, I.R. (2003). <a href="https://doi.org/10.1109/TMAG.2002.805923" target="_blank" rel="noopener noreferrer">"Launch to Space with an Electromagnetic Railgun."</a> *IEEE Transactions on Magnetics* 39(1), 295–304. Pulsed-power requirements for electromagnetic launch to orbit. See also Powell, J., Maise, G. & Rather, J., <a href="https://startram.com/wp-content/uploads/2020/12/StarTram2010.pdf" target="_blank" rel="noopener noreferrer">StarTram proposal for SPESIF 2010</a>. Its Gen-1 concept uses a 110 km tunnel.
 
-<span id="ref-23">[23]</span> NASA Technical Reports Server. <a href="https://ntrs.nasa.gov/citations/20010071139" target="_blank" rel="noopener noreferrer">"Magnetic Launch Assist."</a>
-See also: <a href="https://ntrs.nasa.gov/citations/20000068443" target="_blank" rel="noopener noreferrer">"Magnetic Launch Assist."</a>
-NASA studies on electromagnetic launch-assist concepts for reducing vehicle propellant and increasing payload fraction.
+<span id="ref-23">[23]</span> NASA Technical Reports Server. Two early accounts of magnetic launch assist by <a href="https://ntrs.nasa.gov/citations/20010071139" target="_blank" rel="noopener noreferrer">J. Perez</a> and <a href="https://ntrs.nasa.gov/citations/20000068443" target="_blank" rel="noopener noreferrer">W. A. Jacobs</a>.
 
 <span id="ref-24">[24]</span> General Atomics. <a href="https://www.ga.com/alre" target="_blank" rel="noopener noreferrer">"EMALS & AAG."</a>
-Electromagnetic Aircraft Launch System: linear induction motor, adjustable thrust, smooth controlled acceleration, rapid recharge, and operational deployment on Ford-class aircraft carriers. Validates the industrial architecture class: pulsed power → power electronics → linear motor → controlled acceleration of reusable vehicles.
+An existing use of electromagnetic acceleration at a much smaller scale.
 
 <span id="ref-25">[25]</span> International Energy Agency. <a href="https://www.iea.org/reports/world-energy-outlook-2023" target="_blank" rel="noopener noreferrer">*World Energy Outlook.*</a> Global electricity production ~$10^{20}$ J/year.
 
 <span id="ref-26">[26]</span> O'Neill, G.K. (1977). *The High Frontier: Human Colonies in Space.* William Morrow. Lunar mass drivers for export of processed materials to L5 construction sites.
 
-<span id="ref-27">[27]</span> Sharma, S.P. et al. (2024). NASA Technical Memorandum. <a href="https://ntrs.nasa.gov/api/citations/20240013276/downloads/NASA-TM-20240013276-V6.pdf" target="_blank" rel="noopener noreferrer">"Impact of Spaceflight on Earth's Atmosphere."</a>
-Review of launch and re-entry particulate emissions, including comparison of future launch/re-entry emissions to meteoritic background flux.
+<span id="ref-27">[27]</span> Sharma, S.P. (2024). <a href="https://ntrs.nasa.gov/citations/20240013276" target="_blank" rel="noopener noreferrer">*Impact of Spaceflight on Earth's Atmosphere: Climate, Ozone, and the Upper Atmosphere.*</a> NASA/TM-20240013276. Research needed to quantify launch and re-entry emissions.
 
-<span id="ref-28">[28]</span> Bussey, D.B.J. et al. (2010). <a href="https://doi.org/10.1016/j.icarus.2010.03.028" target="_blank" rel="noopener noreferrer">"Illumination Conditions of the South Pole of the Moon Derived Using Kaguya Topography."</a> *Icarus* 208(2), 558–564. South polar crater rims receive illumination for 70–90% of the lunar year.
+<span id="ref-28">[28]</span> Bussey, D.B.J. et al. (2010). <a href="https://doi.org/10.1016/j.icarus.2010.03.028" target="_blank" rel="noopener noreferrer">"Illumination Conditions of the South Pole of the Moon Derived Using Kaguya Topography."</a> *Icarus* 208(2), 558–564. See the <a href="https://spudislunarresources.nss.org/Bibliography/p/98.pdf" target="_blank" rel="noopener noreferrer">illumination map and site estimates</a>.
 
-<span id="ref-29">[29]</span> U.S. Department of Energy (2024). <a href="https://www.energy.gov/eere/fuelcells/hydrogen-production-electrolysis" target="_blank" rel="noopener noreferrer">"PEM Electrolysis for Hydrogen Production."</a> DOE Hydrogen Program. Average system electricity consumption ~55–58 kWh/kg H₂.
+<span id="ref-29">[29]</span> U.S. Department of Energy <a href="https://www.energy.gov/eere/fuelcells/hydrogen-production-electrolysis" target="_blank" rel="noopener noreferrer">"Hydrogen Production: Electrolysis."</a> See [32] for the electricity assumptions.
 
 <span id="ref-30">[30]</span> U.S. Department of Energy. <a href="https://www.hydrogen.energy.gov/pdfs/9013_energy_requirements_for_hydrogen_gas_compression.pdf" target="_blank" rel="noopener noreferrer">"Energy Requirements for Hydrogen Gas Compression and Liquefaction."</a> DOE Hydrogen Program Record 9013. Liquefaction typically 10–13 kWh/kg LH₂; theoretical minimum 3.3–3.9 kWh/kg.
 
@@ -1337,7 +1186,7 @@ Review of launch and re-entry particulate emissions, including comparison of fut
 
 <span id="ref-32">[32]</span> U.S. Department of Energy (2024). <a href="https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/24005-clean-hydrogen-production-cost-pem-electrolyzer.pdf" target="_blank" rel="noopener noreferrer">"Clean Hydrogen Production Cost—PEM Electrolyzer."</a> DOE Hydrogen Program Record 24005. Beginning-of-life system electricity ~55.2 kWh/kg H₂; lifetime average ~57.5 kWh/kg H₂.
 
-<span id="ref-33">[33]</span> WMO/UNEP (2022). <a href="https://csl.noaa.gov/assessments/ozone/2022/" target="_blank" rel="noopener noreferrer">*Scientific Assessment of Ozone Depletion: 2022.*</a> WMO Global Ozone Research and Monitoring Project, Report No. 58. Full recovery of stratospheric ozone to 1980 levels projected globally by approximately 2066.
+<span id="ref-33">[33]</span> WMO/UNEP (2022). <a href="https://csl.noaa.gov/assessments/ozone/2022/executivesummary/" target="_blank" rel="noopener noreferrer">*Scientific Assessment of Ozone Depletion: 2022.*</a> Executive summary. The projections distinguish polar recovery from the average between 60° S and 60° N.
 
 <span id="ref-34">[34]</span> IAEA/UNCOPUOS (2009). <a href="https://www.iaea.org/sites/default/files/safetyframework1009.pdf" target="_blank" rel="noopener noreferrer">*Safety Framework for Nuclear Power Source Applications in Outer Space.*</a> International governance baseline for nuclear systems in space, including NTP launch approval and disposal.
 
@@ -1346,12 +1195,12 @@ Total solar irradiance ≈ 1361 W/m²; global average incident solar input ≈ 3
 
 <span id="ref-36">[36]</span> NASA Earth Observatory. <a href="https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget" target="_blank" rel="noopener noreferrer">"Climate and Earth's Energy Budget."</a> Absorbed solar ~240 W/m² global average; reflected ~100 W/m².
 
-<span id="ref-37">[37]</span> NREL (2024). <a href="https://atb.nrel.gov/electricity/2024/utility-scale_pv" target="_blank" rel="noopener noreferrer">*Annual Technology Baseline—Utility-Scale PV.*</a> Capacity factor resource classes: 21.4% (class 10) to 34.0% (class 1).
+<span id="ref-37">[37]</span> NREL (2024). <a href="https://atb.nlr.gov/electricity/2024/2023/utility-scale_pv" target="_blank" rel="noopener noreferrer">*Annual Technology Baseline—Utility-Scale PV.*</a> Capacity factor resource classes: 21.4% (class 10) to 34.0% (class 1). For 2023 worldwide capacity see IEA PVPS, <a href="https://iea-pvps.org/wp-content/uploads/2024/04/Snapshot-of-Global-PV-Markets_2024.pdf#page=12" target="_blank" rel="noopener noreferrer">*Snapshot of Global PV Markets 2024*</a>.
 
-<span id="ref-38">[38]</span> Larson, W.E. et al. (2019). <a href="https://www.nasa.gov/wp-content/uploads/2019/04/larson_isru_expreq.pdf" target="_blank" rel="noopener noreferrer">"ISRU Experiment Requirements and Concepts for Lunar and Mars Exploration."</a> NASA/KSC. Prototype oxygen extraction: ~400 kWh/kg O₂ (annualised system energy).
+<span id="ref-38">[38]</span> Larson, W.E. <a href="https://www.nasa.gov/wp-content/uploads/2019/04/larson_isru_expreq.pdf" target="_blank" rel="noopener noreferrer">"In-Situ Resource Utilization Human Exploration Requirements."</a> NASA Kennedy Space Center, “Extracting Resources of Interest”. The 400 kWh/kg figure is for oxygen produced by prototype systems.
 
 <span id="ref-39">[39]</span> NASA Kennedy Space Center. <a href="https://www.nasa.gov/centers-and-facilities/kennedy/nasa-kennedy-breathes-life-into-moon-soil-testing/" target="_blank" rel="noopener noreferrer">"NASA Kennedy Breathes Life into Moon Soil Testing."</a>
-Technology development for molten regolith electrolysis and oxygen extraction from simulated lunar regolith. See also: Kleinhenz, J.E. et al. (2021). <a href="https://arc.aiaa.org/doi/10.2514/6.2021-4019" target="_blank" rel="noopener noreferrer">"GaLORE: Gaseous Lunar Oxygen from Regolith Electrolysis."</a>
+Technology development for molten regolith electrolysis and oxygen extraction from simulated lunar regolith. See also: Grossman, K.D. et al. (2021). <a href="https://arc.aiaa.org/doi/10.2514/6.2021-4019" target="_blank" rel="noopener noreferrer">"GaLORE (Gaseous Lunar Oxygen from Regolith Electrolysis): Technology Advances for a Cold-Walled Molten Regolith Electrolysis Reactor."</a>
 
 ### Background References
 
@@ -1367,9 +1216,11 @@ National Research Council (2012). *NASA Space Technology Roadmaps and Priorities
 
 Smil, V. (2017). *Energy and Civilization: A History.* MIT Press.
 
+NASA (2026). <a href="https://www.nasa.gov/image-article/earthset/" target="_blank" rel="noopener noreferrer">"Earthset."</a> Photograph taken by the Artemis II crew on 6 April.
+
 NASA In-Situ Resource Utilisation (ISRU) Strategy. https://www.nasa.gov/isru
 
-Jenett, B. et al. (2020). "Digital Morphing Wing: Active Wing Shaping Concept Using Composite Lattice-Based Cellular Structures." *Soft Robotics* 4(1). Architected lattice materials for ultra-light aerospace structures.
+Jenett, B. et al. (2017). "Digital Morphing Wing: Active Wing Shaping Concept Using Composite Lattice-Based Cellular Structures." *Soft Robotics* 4(1). Architected lattice materials for ultra-light aerospace structures.
 
 </CollapsibleAppendix>
 

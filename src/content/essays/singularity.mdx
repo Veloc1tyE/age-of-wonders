@@ -15,13 +15,13 @@ import Figure from '../../components/Figure.astro';
 import m87Jet from '../../../public/images/m87-jet.jpg';
 import quantumComputer from '../../../public/images/quantum-computer.jpg';
 
-Einstein finished general relativity in 1915. He built it from pure geometry, reasoning about how mass curves space, with no application in mind. Half a century later the satellites of the Global Positioning System could not work without it.<sup><a href="#ref-1">[1]</a></sup>
+Einstein finished general relativity in 1915. Half a century later we began putting clocks in orbit. Up there, further from Earth's gravity, a clock runs faster. Its motion slows it a little. For a GPS satellite the difference comes to thirty-eight millionths of a second a day. We have to account for those millionths to find our way along a street.<sup><a href="#ref-1">[1]</a></sup>
 
-Within months of the field equations, Karl Schwarzschild found a solution describing a region from which nothing escapes.<sup><a href="#ref-2">[2]</a></sup> For decades, physicists treated it as a mathematical artefact, too strange to be real. Then nuclear physics explained how stars burn. That explained how they die. And that forced the question of what a dying star becomes.<sup><a href="#ref-3">[3]</a></sup>
+Within months of Einstein's field equations, Karl Schwarzschild had found the geometry we would come to associate with a black hole.<sup><a href="#ref-2">[2]</a></sup> For decades it was possible to wonder whether nature ever made such a thing. Then nuclear physics explained how stars burn. That explained how they die. And that forced the question of what a dying star becomes.<sup><a href="#ref-3">[3]</a></sup>
 
-In 1965 Roger Penrose proved the answer. Sufficient collapse does not produce a dense star. It produces a singularity, and the geometry of spacetime leaves no other option.<sup><a href="#ref-4">[4]</a></sup>
+In 1965 Roger Penrose asked us to follow the light. Imagine a surface so deep in a collapsing star that even the light sent *outwards* begins to converge. Under the conditions Penrose set out, spacetime itself must be incomplete. Somewhere, a path taken by light comes to an end.<sup><a href="#ref-4">[4]</a></sup>
 
-The path narrowed to Singularity. This essay is about where it leads.
+A singularity.
 
 <span id="i-the-pattern"></span>
 
@@ -29,15 +29,19 @@ The path narrowed to Singularity. This essay is about where it leads.
 
 The universe keeps handing civilisations the next tool as the last one reaches its limit.
 
-It is visible in the order of discovery. Fire made metallurgy possible. Metallurgy made chemistry legible. Chemistry exposed thermodynamics. Thermodynamics opened electromagnetism. Electromagnetism led into the atom. The atom split into nuclear physics and quantum mechanics. Quantum mechanics produced the transistor. The transistor produced the machine now reading the universe back to us.
+Fire made metallurgy possible. The struggle to get more work out of fire gave us thermodynamics. The study of electricity and magnetism led us to light. The colours in starlight helped us read the atom. Quantum mechanics gave us the transistor. The transistor gave us the machine now reading the universe back to us.
 
-Each threshold was the precondition for the next.
+Follow four of those journeys far enough. How does a star collapse? How fast can matter compute? How much information can a region of space hold? How might a universe begin?
 
-General relativity describes how a singularity forms. Quantum mechanics describes the limits of how matter can compute. Thermodynamics describes how much information a region can hold. Cosmology describes how universes might begin. Pursued independently by people chasing unrelated problems, these four converge on the black hole.
+People pursuing these questions independently, often with no interest in one another's problems, keep arriving at the same object.
 
-Age of Wonders is a record of this convergence. [*Perceptual Abundance*](/essays/perceptual-abundance) showed the universe becoming retrievable, instrument by instrument. [*The Solar Gravitational Lens*](/essays/the-solar-gravitational-lens) uses a focus the Sun has projected since it formed, untouched for four and a half billion years until an instrument could reach it. [*The Free Starship*](/essays/the-free-starship) runs on fuel in every gas giant in star systems across the galaxy. [*Computational Abundance*](/essays/computational-abundance) traces silicon becoming intelligence.
+A black hole.
 
-Across domain after domain, the universe is richer than we imagined. The gap between what exists and what we can reach is closable.
+I have watched something like this happen across *Age of Wonders*. In [*Perceptual Abundance*](/essays/perceptual-abundance) we learnt to see the universe. Then we found [a telescope in the gravity of our own star](/essays/the-solar-gravitational-lens). The Sun has been bringing light from other worlds to a focus since long before there were eyes on Earth to see it.
+
+We found [fuel for a starship](/essays/the-free-starship) in the atmospheres of other worlds and [intelligence](/essays/computational-abundance) waiting in ordinary silicon.
+
+What else is waiting?
 
 <span id="ii-the-limits-of-computation"></span>
 
@@ -45,39 +49,39 @@ Across domain after domain, the universe is richer than we imagined. The gap bet
 
 ## II. The Ends of Computation
 
-Computation has a ceiling: physics.
+How fast could you make a computer if you had one kilogram to make it from?
 
-Hans Bremermann fixed the speed in 1962. The rate at which anything can process information is bounded by its mass-energy. Every bit must be registered by a physical state, and energy constrains how fast those states can change. The bound is roughly $1.36 \times 10^{50}$ bits per second for every kilogram of matter<sup><a href="#ref-5">[5]</a></sup>, a limit set by $E = mc^2$.
+To record a change, something physical has to change. In 1962 Hans Bremermann asked how fast the energy in that kilogram would let it pass from one distinguishable state to another.<sup><a href="#ref-5">[5]</a></sup>
 
-Jacob Bekenstein fixed the storage in 1981. The maximum information that fits in a region of space is bounded by the energy inside it and the radius around it, not by the volume. The object that saturates the bound is a black hole, the most information-dense thing physics permits at a given mass.<sup><a href="#ref-6">[6]</a></sup> Pack matter densely enough to hold the most information, and it collapses into the very object the bound describes.
+Jacob Bekenstein asked how much information you could fit inside a given space. The bound depends on the energy inside and the radius around it. A black hole reaches it.<sup><a href="#ref-6">[6]</a></sup>
 
-Seth Lloyd followed these limits in 2000 to an extraordinary case: a computer compressed to the scale of a black hole. For one kilogram, the theoretical rate is on the order of $10^{51}$ operations per second (<a class="xref" href="#appendix-c">Appendix C</a>).<sup><a href="#ref-7">[7]</a></sup>
-
-In 2026, every datacentre, every phone, every chip humanity had ever powered ran, combined, at something near $10^{21}$ operations per second.
+In 2000 Seth Lloyd followed the kilogram all the way down. Compress it until it becomes a black hole. Now even the time light would take to travel a distance equal to the circumference of the horizon is comparable to the time it takes a bit to flip (<a class="xref" href="#appendix-c">Appendix C</a>).<sup><a href="#ref-7">[7]</a></sup>
 
 <DataInsight
-  insight="One kilogram. A theoretical 10⁵¹ operations per second."
-  context="Thirty orders of magnitude beyond humanity's combined computing. At black-hole density, that kilogram evaporates almost instantly."
+  insight="One kilogram. A theoretical limit of 5.4 × 10⁵⁰ operations per second."
+  context="In Lloyd's estimate, the black hole evaporates before light can cross a hydrogen atom."
 />
 
 ## III. An Engine of Deep Time
 
 Stars are temporary.
 
-The Sun has roughly five billion years of fuel left. The longest-lived red dwarfs will burn for ten trillion. After that the sky goes dark, the last fusion fades, and the universe enters an epoch longer than every chapter before it combined.<sup><a href="#ref-8">[8]</a></sup>
+The Sun has about five billion years of hydrogen left in its core. The smallest red dwarfs can burn for trillions of years. Then the last fusion fades and the universe enters an epoch longer than every chapter before it combined.<sup><a href="#ref-8">[8]</a></sup>
 
 One source outlasts the stars.
 
-A rotating black hole stores energy in its spin. The spin can be withdrawn. Penrose described the principle in 1969. The ergosphere is the region just outside the horizon where the black hole drags spacetime itself into rotation. A particle that enters it can be flung back out with more energy than it brought, drawing the difference from the hole's spin.<sup><a href="#ref-9">[9]</a></sup> Demetrios Christodoulou worked out the ceiling a year later. Up to 29 per cent of a maximally spinning black hole's total mass-energy is accessible.<sup><a href="#ref-10">[10]</a></sup>
+Just outside a spinning black hole is a region where nothing can stand still. Spacetime itself is dragged round. In 1969 Penrose showed how to take energy out of that motion. Send a particle into this region, the ergosphere, and let it split. One part falls in. The other can escape with more energy than the whole particle brought. The hole turns a little more slowly.<sup><a href="#ref-9">[9]</a></sup>
 
-Stellar fusion converts about 0.7 per cent of the mass it fuses into energy, and a star only ever fuses about a tenth of itself. Per kilogram of fuel, spin extraction is forty times richer. Per kilogram of star, four hundred.
+A year later Demetrios Christodoulou worked out how much spin we could spend. For a black hole turning as fast as the theory allows, the answer is 29 per cent of its entire mass-energy.<sup><a href="#ref-10">[10]</a></sup>
 
-This already runs in nature. In 1977 Roland Blandford and Roman Znajek described the electromagnetic version. A spinning black hole threaded by a magnetic field becomes a generator, launching jets across thousands of light-years.<sup><a href="#ref-11">[11]</a></sup> Those jets power quasars, the brightest sustained objects in the sky—an engine of spacetime.
+The fusion of hydrogen into helium releases about 0.7 per cent. Kilogram for kilogram, the spin holds forty times as much energy as the fire that lights a star.
+
+In 1977 Roger Blandford and Roman Znajek described how a magnetic field threading a rotating black hole could draw on that store and drive a jet of matter across thousands of light-years.<sup><a href="#ref-11">[11]</a></sup> An engine of spacetime.
 
 <Figure
   src={m87Jet}
-  alt="The galaxy M87 with a brilliant blue-white relativistic jet streaming from its glowing core"
-  caption="The jet of M87, driven by a spinning black hole. Perceptual Abundance showed its shadow. Here, its engine."
+  alt="A thin blue-white jet, brightening in knots, streams from the golden centre of the galaxy M87."
+  caption="In Perceptual Abundance we saw the shadow at the heart of M87. The visible jet from that region stretches some 5,000 light-years."
   wide={true}
 />
 
@@ -87,17 +91,19 @@ This already runs in nature. In 1977 Roland Blandford and Roman Znajek described
 
 Suppose a black hole could give birth to a universe.
 
-Penrose proved in 1965 that <a class="xref" href="#appendix-a">collapse past a threshold must produce a singularity</a>. Hawking extended the result to the universe as a whole. Run cosmic expansion backwards, and it ends in a singularity too.<sup><a href="#ref-12">[12]</a></sup> The Big Bang and the interior of a black hole are the same kind of place, approached from opposite directions. One is a singularity we came out of. The other is a singularity we can make.
+Follow a ray of light far enough into <a class="xref" href="#appendix-a">gravitational collapse</a> and the classical account can run out of future. Hawking and Penrose showed how a universe like ours, followed backwards, can run out of past.<sup><a href="#ref-12">[12]</a></sup>
 
-Loop quantum cosmology takes the next step. In its equations the initial singularity is not a wall but a bounce: a prior universe contracting to Planck density and rebounding into expansion.<sup><a href="#ref-13">[13]</a></sup>
+What if the place one account ends is where another begins?
 
-Lee Smolin named the consequence in 1992. If black holes give birth to new universes, and if each offspring inherits its parent's physical constants with slight variation, then universes are subject to selection. Those whose constants happen to produce many black holes leave many descendants. Those that produce few leave few. After enough generations, the typical universe is one finely tuned to make black holes. That means finely tuned for heavy elements, long-lived stars, and the stable chemistry black-hole production requires.<sup><a href="#ref-14">[14]</a></sup>
+In models of loop quantum cosmology, a contracting universe reaches an extraordinary density and begins expanding again. Where the classical theory had a singularity, these equations have a bounce.<sup><a href="#ref-13">[13]</a></sup>
+
+Lee Smolin asked what follows if black holes give birth to universes and each child inherits its parent's physical constants with slight variations. Some universes make many black holes. Others make few. Let that run for enough generations and the constants that favour black holes could become common.<sup><a href="#ref-14">[14]</a></sup>
 
 He called it <a class="xref" href="#appendix-e">cosmological natural selection</a>.
 
-Smolin's selection acts on the physics of stellar collapse. But a collapsed star is a crude way to make a black hole: it happens by accident, at masses nature chooses, with no control over the result. A technological civilisation makes them deliberately. At scale. With command over mass, spin, and charge, the very parameters that could influence the physics of an offspring universe.
+Now take the idea one step further. A star collapses when it runs out of fuel. A civilisation might make a black hole on purpose. It could choose the mass, the spin, the charge. Perhaps those choices would have consequences on the other side.
 
-A universe that produces civilisations produces more black holes, more varied black holes, and black holes tuned with intent.
+Imagine a universe in which the black holes made by civilisations come to outnumber the ones made by stars.
 
 <Callout type="highlight">
 
@@ -109,27 +115,27 @@ Civilisations could become a universe's means of reproduction.
 
 ## V. Computation Transcending Physics
 
-Every limit in Section II shared a hidden assumption: a fixed physics. Bremermann, Bekenstein, and Lloyd all describe the most a computer can do *within* one set of laws. A quantum computer is powerful because it can range over the states a single set of laws permits.
+Bremermann, Bekenstein and Lloyd all take one thing for granted. The laws of physics are given.
 
 <Figure
   src={quantumComputer}
   alt="The tiered gold wiring and dilution refrigerator of a quantum computer against a black background"
-  caption="The cooled heart of a quantum computer. It ranges over the states one physics permits. Photo: IBM Research."
+  caption="The refrigerator of a quantum computer. Its task is to hold a small part of the world almost perfectly cold. IBM Research."
 />
 
-What would it mean to compute not across all states of a physics, but across all possible physics?
+A quantum computer can range over the states one set of laws permits. What would it mean to compute across possible laws of physics?
 
-In causal set theory, spacetime is a discrete web of events ordered by cause and effect. Geometry emerges from the pattern of what can influence what.<sup><a href="#ref-15">[15]</a></sup> In general relativity this is already half a theorem: a spacetime's causal structure fixes its geometry up to a single scale factor.<sup><a href="#ref-16">[16]</a></sup> Mathematics has the same shape. A theorem is what follows necessarily from axioms along chains of inference. Both a spacetime and a proof are causal structures: a set of consequences unfolding from a starting point.
+Take two events. Could a flash of light from the first have reached the second? Ask that question of every pair and much of the geometry of spacetime comes back. Causal set theory starts with a web of such relations.<sup><a href="#ref-15">[15]</a></sup> Under suitable conditions in general relativity, knowing what can influence what fixes the geometry up to a local change of scale.<sup><a href="#ref-16">[16]</a></sup>
 
-A computer that could operate over those causal structures would range over the architectures from which spacetimes, laws, and proofs arise.
+A mathematical proof has something of this shape. What follows from what? Change an axiom and a different world of consequences opens.
 
-Lucien Hardy named the idea in 2007: a *quantum gravity computer*, one for which causal structure is no longer fixed background but part of the computation.<sup><a href="#ref-17">[17]</a></sup> And causal order can already be put into superposition. In the quantum switch, two operations run in no definite order, the sequence itself carried by a quantum degree of freedom.<sup><a href="#ref-18">[18]</a></sup>
+Lucien Hardy imagined a *quantum gravity computer* in which the causal structure itself takes part in the computation.<sup><a href="#ref-17">[17]</a></sup> We can already do something remarkable with the order of two operations. In an experiment called the quantum switch, a particle can pass through A then B and B then A in a superposition of both orders.<sup><a href="#ref-18">[18]</a></sup>
 
-A singularity marks a limit of the known laws, where a theory of quantum gravity is needed. Could computation there reach beyond the causal structure of our universe?
+At a singularity the classical description of spacetime gives out. Could computation there reach beyond the causal structure of our universe?
 
-In 2013 Juan Maldacena and Leonard Susskind proposed that entangled black holes connect with a wormhole, and that entanglement and spatial geometry may be two descriptions of one thing.<sup><a href="#ref-19">[19]</a></sup> If that is right, then quantum computation, which runs on entanglement, is already computation on geometry. Computation at a singularity would be computation on the geometry of geometries.
+In 2013 Juan Maldacena and Leonard Susskind proposed a deep connection between entanglement and the geometry of wormholes.<sup><a href="#ref-19">[19]</a></sup> If entanglement can be geometry, I wonder how far the identification goes. Computation on geometry. Then computation on the geometry of geometries.
 
-A quantum computer explores the states a physics permits. A quantum-gravity computer would <a class="xref" href="#appendix-g">explore the causal architectures from which physics can arise</a>.
+A quantum computer explores the states a physics permits. I imagine a quantum-gravity computer that could <a class="xref" href="#appendix-g">explore the causal structures from which physics can arise</a>.
 
 Singularity is the difference.
 
@@ -137,23 +143,21 @@ Singularity is the difference.
 
 ## VI. A Universe Chooses Humanity
 
-A black hole joins the limits of computation to a reservoir of energy that can outlast the stars. The conjecture adds creation to that picture: perhaps the same object is a universe's means of reproduction.
+Why should the universe have just the properties that allow us to be here?
 
-Fine-tuning has always demanded an explanation. Anthropic reasoning says we observe a hospitable universe because only a hospitable one contains observers. True, but it explains our observation without explaining the constants.<sup><a href="#ref-20">[20]</a></sup> Multiverse theories add variation.<sup><a href="#ref-21">[21]</a></sup> Smolin adds inheritance and selection.
+An observer can only wake up in a universe hospitable to observers.<sup><a href="#ref-20">[20]</a></sup> A multiverse offers many sets of constants to wake up under.<sup><a href="#ref-21">[21]</a></sup> Smolin adds inheritance. A universe can leave descendants.
 
-These constants recur because universes carrying them leave more descendants. Selection produces the appearance of design without a designer. Here, it works as it does in biology.
+My wager is that it matters what the observers do once they're awake.
 
-Across perception, computation, energy, materials, propulsion, and optics, the access gap keeps closing. This is what a universe selected for builders looks like: navigable enough that its builders keep finding another path.
+A star that collapses into a black hole can do it only once. Imagine a civilisation that learns to make them, survives its star and goes on making them long after the last stars have gone out.
 
-Selection, extended to civilisations, closes the circuit of the series.
+A civilisation that reaches the end of the technological path is one that survived the path. A civilisation organised around extraction and fear spends its brief window fighting over what looks scarce. The one that learns to share what is abundant is still standing when the long work of reaching the black holes can be done.
 
-A civilisation that reaches the end of the technological path is one that survived the path. Survival over cosmic time is more than a technical problem. A civilisation organised around extraction and fear spends itself fighting for a share of what looks scarce, and collapses inside its own brief window. A civilisation that treats abundance as real, and extends access rather than hoarding it, is the one still standing when the long work of reaching the black holes can be done.
-
-This is the argument of [*Love is the Foundation*](/essays/love-is-the-foundation), recovered at the scale of cosmology. *Bonum diffusivum sui*, the good overflows by its nature, is not only theology. It is a description of what endures. A universe reproduces through the civilisations that carry abundance forward, because those are the only ones that last long enough to carry it.
+This is the argument of [*Love is the Foundation*](/essays/love-is-the-foundation), recovered at the scale of cosmology. *Bonum diffusivum sui*. The good overflows by its nature. What if that is also a description of what endures?
 
 But if the universe selects for civilisations, shouldn't the sky be crowded with them? It is silent.
 
-The conjecture offers one way to read the silence. Successive generations could contain far more offspring universes than parents. If observers are weighted towards those recent generations, a typical observer might live before other civilisations had filled the sky. That conclusion depends on how observers are counted, a problem the theory has not solved.
+Suppose each generation of universes is far more numerous than the last. If most observers we count belong to young universes, we might expect to arrive before other civilisations had filled the sky. Everything turns on how we count them.
 
 <PullQuote>
 
@@ -161,7 +165,7 @@ An empty sky may mean we are <a class="xref" href="#appendix-h">early</a>.
 
 </PullQuote>
 
-The universe is abundant. Access is the constraint. Something is always changing that. This is a universe in which engineering works. Gaps between the present and the possible can close. Builders arise, discover what physics permits, and build.
+I keep coming back to the extraordinary fact that this is a universe in which engineering works. A being made of its matter can discover its laws and use them to change what happens next.
 
 We assumed we were in the universe.
 
@@ -171,11 +175,11 @@ The universe is in us.
 
 ## VII. For The Smallest Thing
 
-Every quantum event, in the many-worlds interpretation, splits the world into all its outcomes at once, and each of those into all of theirs, with no end.<sup><a href="#ref-22">[22]</a></sup>
+In the many-worlds interpretation of quantum mechanics, the world branches into different outcomes, and those branches into others, with no end.<sup><a href="#ref-22">[22]</a></sup>
 
 In the picture imagined here, black holes open universes. Some of those universes raise civilisations that make more black holes. A cascade whose end we cannot see.
 
-And beneath both, the space the last section reached for: every possible physics, every causal structure, every consequence that could follow from any beginning. The whole library of what could be true.
+And beneath both, every possible physics, every causal structure, every consequence that could follow from any beginning. The whole library of what could be true.
 
 Branches within a world. Worlds within the cascade. The cascade within the space of all possible law. Infinity nested inside infinity inside infinity, and you somewhere within it, asking what the point could be.
 
@@ -185,7 +189,9 @@ The point is the smallest thing in the picture. It is love. The act given for it
 
 Every infinity the physics offers comes to rest on the nearest, smallest act there is. Not because love outweighs the cascade. Because love is the only part of any of it that means anything from the inside, and the inside is the only place there has ever been to stand.
 
-Everything the prior essays reached for resolves into one picture. [The tools to design intelligence, simulate nature, and reprogram life](/essays/create-an-age-of-wonders). [The watt caught where it lands](/essays/its-all-energy). [Intelligence diffused to every corner of the economy](/essays/computational-abundance). [The forge in the sea where the frontier trains](/essays/leviathan). [A bridge from Earth to orbit](/essays/bridge-to-infinity). [A ship that refuels at Saturn](/essays/the-free-starship) and turns for the stars. [A lens that photographs continents a hundred light-years away](/essays/the-solar-gravitational-lens). None of it was accidental, and none of it was arranged. It looks laid out for us. It was not. The universes where the path leads nowhere are the ones with no one in them to walk it. That it can look like purpose, and be selection, is the deeper wonder.
+Everything the earlier essays reached for resolves into one picture. [The tools to design intelligence, simulate nature and reprogram life](/essays/create-an-age-of-wonders). [The watt caught where it lands](/essays/its-all-energy). [Intelligence diffused to every corner of the economy](/essays/computational-abundance). [The forge in the sea](/essays/leviathan). [A bridge from Earth to orbit](/essays/bridge-to-infinity). [A ship that refuels at Saturn](/essays/the-free-starship) and turns for the stars. [A lens that photographs continents a hundred light-years away](/essays/the-solar-gravitational-lens). [One person's discovery becoming a civilisation's inheritance](/essays/symbolic-superintelligence).
+
+None of it was accidental, and none of it was arranged. It looks laid out for us. It was not. The universes where the path leads nowhere are the ones with no one in them to walk it. That it can look like purpose, and be selection, is the deeper wonder.
 
 The selection mechanism is why the path is there.
 
@@ -197,164 +203,188 @@ If you can ask whether the universe is with you, you are already the answer.
 
 <Share
   title="Singularity"
-  description="Black holes, possible universes, and the work of being alive."
+  description="The universe that produces civilisations is the universe that propagates."
 />
+
+---
 
 <CollapsibleAppendix title="Technical Appendix">
 
-*Derivations and bounds supporting the essay's quantitative claims. Inline citations map to the reference section below. Sections A–D ground the established physics; E–F formalise the selection and typicality arguments; G is explicitly heuristic; H records what would falsify the picture.*
+What happens when we follow the numbers all the way down? A–D trace the limits of collapse, computation and energy. E–G ask what else might follow. H asks where the argument could fail.
 
-### <span id="appendix-a" class="appendix-anchor"></span>A. The Inevitability of Singularities
+### <span id="a-the-inevitability-of-singularities"></span><span id="appendix-a" class="appendix-anchor"></span>A. What Happens to the Light?
 
-The Penrose–Hawking singularity theorems establish incompleteness under specified assumptions about spacetime and matter.<sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-12">[12]</a></sup> The mechanism is the focusing of light, governed by the Raychaudhuri equation. For a congruence of null geodesics with tangent $k^a$, expansion $\theta$, shear $\sigma_{ab}$, and vanishing rotation:
+On an ordinary sphere an outward flash spreads. On a closed trapped surface both future-directed families of light rays, even the outward one, are converging.<sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-12">[12]</a></sup>
 
-$$\frac{d\theta}{d\lambda} = -\frac{1}{2}\theta^2 - \sigma_{ab}\sigma^{ab} - R_{ab}k^a k^b.$$
+The Raychaudhuri equation tracks the expansion $\theta$ of a bundle of light rays along an affine parameter $\lambda$. Let $k^a$ be the tangent, $\sigma_{ab}$ the shear and $R_{ab}$ the Ricci tensor. With no rotation,
+
+$$
+\frac{d\theta}{d\lambda} = -\frac{1}{2}\theta^2 - \sigma_{ab}\sigma^{ab} - R_{ab}k^a k^b.
+$$
 
 The null energy condition, $R_{ab}k^a k^b \geq 0$—equivalent through Einstein's equations to $T_{ab}k^a k^b \geq 0$—makes every term on the right non-positive. So
 
-$$\frac{d\theta}{d\lambda} \leq -\frac{1}{2}\theta^2 \quad\Longrightarrow\quad \frac{1}{\theta(\lambda)} \geq \frac{1}{\theta_0} + \frac{\lambda}{2}.$$
+$$
+\frac{d\theta}{d\lambda} \leq -\frac{1}{2}\theta^2 \quad\Longrightarrow\quad \frac{1}{\theta(\lambda)} \geq \frac{1}{\theta_0} + \frac{\lambda}{2}.
+$$
 
-If the congruence is anywhere converging, $\theta_0 < 0$—the defining property of a *trapped surface*—then $\theta \to -\infty$ within affine length $\lambda \leq 2/|\theta_0|$. That divergence is a caustic: neighbouring light rays cross. Penrose (1965) globalised this: given a non-compact Cauchy surface, the null energy condition, and one closed trapped surface, the spacetime is null-geodesically incomplete.<sup><a href="#ref-4">[4]</a></sup> Incompleteness is the invariant definition of a singularity.
+Start with $\theta_0 < 0$. The bundle must focus within an affine interval of at most $2/|\theta_0|$, if the rays continue that far. The crossing itself is ordinary. Even a glass lens can bring rays together.
 
-Oppenheimer and Snyder had exhibited the explicit collapse in 1939.<sup><a href="#ref-3">[3]</a></sup> Penrose proved it was generic. Collapse past the trapped-surface threshold is forced, not contingent.
+Penrose's achievement was to turn this local fact into a statement about a whole spacetime. Given a non-compact Cauchy surface, null convergence and a closed trapped surface, at least one future-directed light path cannot continue to arbitrarily large affine parameter.<sup><a href="#ref-4">[4]</a></sup> The conclusion is incompleteness. It leaves open what a more complete theory would put there.
+
+Oppenheimer and Snyder had described the collapse of an idealised spherical star in 1939.<sup><a href="#ref-3">[3]</a></sup> Penrose's argument needed no perfect sphere.
 
 ### <span id="appendix-b" class="appendix-anchor"></span>B. The Speed Limit of Computation
 
-A logical operation is a transition between distinguishable states. The Margolus–Levitin theorem bounds its rate: a system with mean energy $E$ above its ground state passes between orthogonal states no faster than<sup><a href="#ref-23">[23]</a></sup>
-
-$$\nu \leq \frac{2E}{\pi\hbar}.$$
-
-Setting $E = mc^2$—devoting the entire rest mass $m$ to the task—gives the mass-normalised ceiling
+How quickly can a physical system pass from one state to a perfectly distinguishable one? If $E$ is its mean energy above the ground state, the Margolus–Levitin theorem puts an upper bound on the rate $\nu$. Here $\hbar$ is the reduced Planck constant.<sup><a href="#ref-23">[23]</a></sup>
 
 $$
-\boxed{\ \nu_{\max} = \frac{2mc^2}{\pi\hbar} \approx 5.4\times 10^{50}\ \text{ops}\,\text{s}^{-1}\,\text{kg}^{-1}.\ }
+\nu \leq \frac{2E}{\pi\hbar}.
 $$
 
-Bremermann's 1962 figure, $c^2/h \approx 1.36\times10^{50}$ bit-ops s⁻¹ kg⁻¹, is the same statement up to the order-unity convention relating bit-flips to orthogonal-state transitions.<sup><a href="#ref-5">[5]</a></sup> Humanity's installed capacity is of order $10^{21}$ ops s⁻¹, so the gap to one kilogram at the ceiling is
+Take the full rest energy $E=mc^2$ as available. Dividing by the mass gives
 
-$$\frac{\nu_{\max}(1\,\text{kg})}{10^{21}} \approx \frac{5\times10^{50}}{10^{21}} \approx 10^{30}$$
+$$
+\frac{\nu_{\max}}{m} = \frac{2c^2}{\pi\hbar} \approx 5.4\times 10^{50}\ \text{ops}\,\text{s}^{-1}\,\text{kg}^{-1}.
+$$
 
-—the thirty orders of magnitude in the body. The bound is on rate per unit mass, independent of architecture, algorithm, and temperature.
+Bremermann's earlier estimate, $c^2/h \approx 1.36\times10^{50}$ bit operations per second per kilogram, counts transitions differently.<sup><a href="#ref-5">[5]</a></sup> To feel the scale, imagine a billion machines each doing a trillion operations per second. Together they reach $10^{21}$. Compare the rates alone.
 
-### <span id="appendix-c" class="appendix-anchor"></span>C. The Memory Limit and the Black-Hole Computer
+$$
+\frac{\nu_{\max}(1\,\text{kg})}{10^{21}\,\text{s}^{-1}} \approx \frac{5.4\times10^{50}}{10^{21}} \approx 5.4\times10^{29}.
+$$
 
-Speed is bounded by energy. Memory is bounded by energy and size together. The Bekenstein bound caps the entropy of a region of radius $R$ enclosing energy $E$:<sup><a href="#ref-6">[6]</a></sup>
+About thirty orders of magnitude. The physical transitions in the bound and the useful operations of a program are different units of work.
 
-$$S \leq \frac{2\pi k R E}{\hbar c}, \qquad I = \frac{S}{k\ln 2}\ \text{bits.}$$
+### <span id="c-the-memory-limit-and-the-black-hole-computer"></span><span id="appendix-c" class="appendix-anchor"></span>C. How Long Does the Kilogram Last?
 
-A black hole saturates it. Substituting the Schwarzschild radius $R_s = 2GM/c^2$ and $E = Mc^2$ recovers the Bekenstein–Hawking entropy,<sup><a href="#ref-6">[6]</a></sup><sup><a href="#ref-24">[24]</a></sup>
+How much can it remember? For energy $E$ enclosed within radius $R$, Bekenstein's bound relates entropy $S$ to size and energy. Write $k$ for Boltzmann's constant and $I$ for the information in bits.<sup><a href="#ref-6">[6]</a></sup>
 
-$$S_{\text{BH}} = \frac{k c^3 A}{4 G\hbar} = \frac{4\pi G k M^2}{\hbar c}, \qquad A = 4\pi R_s^2,$$
+$$
+S \leq \frac{2\pi k R E}{\hbar c}, \qquad I = \frac{S}{k\ln 2}\ \text{bits.}
+$$
+
+For an uncharged, non-rotating black hole of mass $M$ the bound is saturated. Put $R_s = 2GM/c^2$ and $E=Mc^2$, with $G$ Newton's constant. The entropy is proportional to the area $A$ of the horizon.<sup><a href="#ref-6">[6]</a></sup><sup><a href="#ref-24">[24]</a></sup>
+
+$$
+S_{\text{BH}} = \frac{k c^3 A}{4 G\hbar} = \frac{4\pi G k M^2}{\hbar c}, \qquad A = 4\pi R_s^2,
+$$
 
 so a one-kilogram black hole stores
 
-$$I = \frac{4\pi G M^2}{\hbar c\,\ln 2} \approx 3.8\times 10^{16}\ \text{bits.}$$
+$$
+I = \frac{4\pi G M^2}{\hbar c\,\ln 2} \approx 3.8\times 10^{16}\ \text{bits.}
+$$
 
-Combined with the rate of <a class="xref" href="#appendix-b">§B</a>, this is Lloyd's ultimate computer:<sup><a href="#ref-7">[7]</a></sup> ~$10^{51}$ operations per second over ~$10^{16}$ bits.
+In Lloyd's thought experiment that memory shares the rate in <a class="xref" href="#appendix-b">B</a>. Compression has shortened the distance between bits. The rate limit came from energy.<sup><a href="#ref-7">[7]</a></sup>
 
-**The lifetime.** A one-kilogram black hole has a Hawking temperature and lifetime of<sup><a href="#ref-25">[25]</a></sup>
+**The lifetime.** Assume an isolated, non-rotating hole radiating as an ideal black body. For one kilogram, the Hawking temperature and approximate evaporation time are<sup><a href="#ref-25">[25]</a></sup>
 
-$$T_H = \frac{\hbar c^3}{8\pi G M k} \approx 1.2\times10^{23}\ \text{K}, \qquad t_{\text{ev}} = \frac{5120\,\pi G^2 M^3}{\hbar c^4} \approx 8\times10^{-17}\ \text{s.}$$
+$$
+T_H = \frac{\hbar c^3}{8\pi G M k} \approx 1.2\times10^{23}\ \text{K}, \qquad t_{\text{ev}} = \frac{5120\,\pi G^2 M^3}{\hbar c^4} \approx 8\times10^{-17}\ \text{s.}
+$$
 
-It evaporates almost instantly. Persistence scales as $M^3$: a $10^9\,M_\odot$ hole has $t_{\text{ev}} \sim 10^{94}$ years, eighty-four orders of magnitude past the present age of the universe. The computational frontier and the deep-time substrate are one object at two masses: small holes saturate the rate, large holes supply the persistence and the energy of <a class="xref" href="#appendix-d">§D</a>.
+Lloyd includes more kinds of particles in the radiation and estimates a much shorter life, around $10^{-19}$ seconds.<sup><a href="#ref-7">[7]</a></sup> In that time light travels about $3\times10^{-11}$ metres, less than the Bohr radius of hydrogen.
 
-### <span id="appendix-d" class="appendix-anchor"></span>D. Energy Extraction from Rotating Black Holes
+Now change the mass. In the simple estimate the lifetime grows as $M^3$. Give the hole a billion solar masses and the same formula gives roughly $10^{94}$ years. That is the scale behind <a class="xref" href="#appendix-d">the engine of deep time</a>.
+
+### <span id="d-energy-extraction-from-rotating-black-holes"></span><span id="appendix-d" class="appendix-anchor"></span>D. How Much of a Black Hole Can We Spend?
 
 A Kerr black hole carries angular momentum $J$, written through the dimensionless spin $a_* = cJ/GM^2 \in [0,1]$. Its mass splits into an irreducible part, fixed by the horizon area, and an extractable rotational part. In geometrised units ($G=c=1$) the Christodoulou–Ruffini relation is<sup><a href="#ref-10">[10]</a></sup><sup><a href="#ref-26">[26]</a></sup>
 
-$$M^2 = M_{\text{irr}}^2 + \frac{J^2}{4M_{\text{irr}}^2}, \qquad M_{\text{irr}} = M\sqrt{\tfrac{1}{2}\big(1+\sqrt{1-a_*^2}\,\big)},$$
+$$
+M^2 = M_{\text{irr}}^2 + \frac{J^2}{4M_{\text{irr}}^2}, \qquad M_{\text{irr}} = M\sqrt{\tfrac{1}{2}\big(1+\sqrt{1-a_*^2}\,\big)},
+$$
 
 so the extractable fraction is
 
-$$\frac{E_{\text{rot}}}{Mc^2} = 1 - \frac{M_{\text{irr}}}{M} = 1 - \sqrt{\tfrac{1}{2}\big(1+\sqrt{1-a_*^2}\,\big)}.$$
+$$
+\frac{E_{\text{rot}}}{Mc^2} = 1 - \frac{M_{\text{irr}}}{M} = 1 - \sqrt{\tfrac{1}{2}\big(1+\sqrt{1-a_*^2}\,\big)}.
+$$
 
 At maximal spin $a_* = 1$, $M_{\text{irr}}/M = 1/\sqrt2$, and
 
-$$\boxed{\ \frac{E_{\text{rot}}}{Mc^2}\bigg|_{a_*=1} = 1 - \frac{1}{\sqrt2} \approx 0.29.\ }$$
+$$
+\boxed{\ \frac{E_{\text{rot}}}{Mc^2}\bigg|_{a_*=1} = 1 - \frac{1}{\sqrt2} \approx 0.29.\ }
+$$
 
-**Against fusion.** Hydrogen-to-helium fusion liberates $\approx 0.007\,Mc^2$. The ratio $0.29/0.007 \approx 41$: black-hole spin is a store ~40× denser per unit mass than the process that lights a star.
+**Against fusion.** Converting hydrogen into helium releases about $0.007\,Mc^2$. Compare equal masses. At the theoretical maximum, spin stores about $0.29/0.007 \approx 41$ times as much energy.
 
 **Mechanisms.** The Penrose process extracts $E_{\text{rot}}$ mechanically inside the ergosphere, $r < r_{\text{ergo}}(\theta) = (GM/c^2)\big(1+\sqrt{1-a_*^2\cos^2\theta}\,\big)$, where no observer can remain static and negative-energy orbits exist.<sup><a href="#ref-9">[9]</a></sup>
 
-The Blandford–Znajek mechanism extracts it electromagnetically: a horizon threaded by magnetic flux $\Phi$ radiates with power scaling as<sup><a href="#ref-11">[11]</a></sup>
-
-$$P_{\text{BZ}} \sim \frac{\kappa}{4\pi\mu_0 c}\,\Phi^2\,\Omega_H^2, \qquad \Omega_H = \frac{a_* c^3}{2GM\big(1+\sqrt{1-a_*^2}\,\big)},$$
-
-with $\kappa \approx 0.05$ and $\Omega_H$ the horizon angular velocity, giving $P_{\text{BZ}} \propto B^2 M^2 a_*^2$. For supermassive holes in galactic magnetic fields this reaches $10^{36}$–$10^{39}$ W, the luminosity class of observed quasar jets.
-
-**Reservoir size.** The extractable energy of a maximal hole, $0.29\,Mc^2$, is $5\times10^{47}$ J for $10\,M_\odot$ and $5\times10^{55}$ J for $10^9\,M_\odot$. Against global primary energy use (~$6\times10^{20}$ J yr⁻¹) these are ~$10^{27}$ and ~$10^{35}$ years of supply. The second far exceeds the stelliferous era.<sup><a href="#ref-8">[8]</a></sup>
-
-### <span id="appendix-e" class="appendix-anchor"></span>E. Cosmological Natural Selection as a Replicator Process
-
-Smolin's mechanism is selection on a heritable, mutating, differentially reproducing population. It takes the standard form.<sup><a href="#ref-14">[14]</a></sup> Let a universe's low-energy constants be $p \in \mathbb{R}^d$, with fitness $W(p)$ = the expected number of black holes it forms, each seeding one offspring with constants $p' = p + \epsilon$ drawn from a narrow mutation kernel $K(\epsilon)$, $\langle\epsilon\rangle = 0$, $\langle\epsilon^2\rangle = \eta^2$ small. The cross-generation density evolves as
-
-$$f_{n+1}(p) = \frac{1}{\bar W_n}\int K(p-p')\,W(p')\,f_n(p')\,dp', \qquad \bar W_n = \int W f_n\,dp.$$
-
-For small $\eta$ this is a mutation–selection balance whose stationary density concentrates on local maxima of $W$. Expanding at a maximum $p_0$ ($\nabla W(p_0) = 0$, Hessian $H \prec 0$), the equilibrium spread is $\langle \delta p\,\delta p^\top\rangle \sim \eta^2 |H|^{-1}$. The empirical content is Smolin's prediction:
+A magnetic field can do it too. For magnetic flux $\Phi$ through one hemisphere of the horizon and angular velocity $\Omega_H$, the leading Blandford–Znajek power in Gaussian units is<sup><a href="#ref-11">[11]</a></sup>
 
 $$
-\nabla W(p_0) = 0,\quad H = \nabla^2 W(p_0) \prec 0 \;\Rightarrow\; \text{any small change in } p \text{ lowers black-hole yield.}
+P_{\text{BZ}} \sim \frac{\kappa}{4\pi c}\,\Phi^2\,\Omega_H^2, \qquad \Omega_H = \frac{a_* c^3}{2GM\big(1+\sqrt{1-a_*^2}\,\big)}.
 $$
 
-This is what the neutron-star-mass and cosmological-constant critiques test, and contest.<sup><a href="#ref-14">[14]</a></sup><sup><a href="#ref-27">[27]</a></sup>
+Here $\kappa$ is about 0.05 and depends on the field geometry. At fixed field strength $B$ the leading scaling is $P_{\text{BZ}} \propto B^2 M^2 a_*^2$. Higher-order corrections matter for rapid rotation.
 
-**The civilisation term.** Split the yield as $W(p) = W_\star(p) + W_{\text{civ}}(p)$: black holes from stellar collapse, and those built by civilisations. $W_{\text{civ}}$ is supported only on the life-permitting set $L \subset \mathbb{R}^d$—long-lived stars, stable chemistry, the conditions catalogued across the canon. If $\nabla W_{\text{civ}}$ is non-negligible on $L$, the selection maximum shifts toward life-permitting constants, and "selected for black holes" entails "selected for the civilisations that build them." The requirement is a magnitude comparison,
+**The store.** Maximum spin gives about $5\times10^{47}$ J for ten solar masses and $5\times10^{55}$ J for a billion. Spend either at a constant $6\times10^{20}$ joules a year, roughly humanity's annual energy use, and the supplies last about $10^{27}$ and $10^{35}$ years respectively. Both reach far beyond the lifetimes of ordinary stars.<sup><a href="#ref-8">[8]</a></sup>
 
-$$\|\nabla W_{\text{civ}}\| \gtrsim \|\nabla W_\star\| \quad \text{on } L,$$
+### <span id="e-cosmological-natural-selection-as-a-replicator-process"></span><span id="appendix-e" class="appendix-anchor"></span>E. What Would a Universe Inherit?
 
-whose truth turns on whether engineered black holes are numerous enough to bend the landscape. That is unknown—the essay's weakest beam, made quantitative. Shainline proposed the same extension independently.<sup><a href="#ref-28">[28]</a></sup>
+Suppose each black hole gives rise to a universe. Let $p$ describe the parent's physical constants and $W(p)$ the expected number of black holes it makes. Each offspring receives a slightly different set of constants. Let $K$ describe these small, random changes and $f_n$ the distribution of constants in generation $n$. Smolin's proposal can be written as a selection model.<sup><a href="#ref-14">[14]</a></sup>
 
-### <span id="appendix-f" class="appendix-anchor"></span>F. Typicality, Self-Sampling, and the Measure Problem
+$$
+f_{n+1}(p) = \frac{1}{\bar W_n}\int K(p-p')\,W(p')\,f_n(p')\,dp', \qquad \bar W_n = \int W f_n\,dp.
+$$
 
-The body argues the empty sky is the prediction. Formally, the lineage is a branching process with mean reproductive ratio $R = \langle W\rangle > 1$ per generation. After $n$ generations the count is $N_n \sim R^n$. A self-sampling observer reasons as a random draw from the observer-measure $\mu$ over the whole ensemble. Weighting by reproductive recency—each generation $R\times$ more numerous than the last—
+The factor $W$ gives more weight to parents with more descendants. The mean $\bar W_n$ normalises the result. If the changes between generations are small, we can ask whether the constants we observe sit near a peak in black-hole production.
 
-$$P(\text{generation } n) \propto R^n,$$
+At a smooth, strict local peak $p_0$ with negative definite Hessian $H$, every sufficiently small nonzero change lowers the yield.
 
-so $\mu$ is dominated by the most recent generations. Those are, by construction, universes whose own civilisations have not yet filled them. The typical observer is early, in a fertile and fine-tuned universe, with no visible peers—the observed situation.
+$$
+\nabla W(p_0) = 0,\quad H = \nabla^2 W(p_0) \prec 0.
+$$
 
-**The measure problem.** The argument is conditional. $\sum_n R^n$ diverges. The ensemble is not finitely normalisable, so $\mu$ requires a regulator (a proper-time, scale-factor, or stopping cutoff). Different regulators select different "typical" observers. Some produce pathologies: the youngness paradox, Boltzmann-brain domination.<sup><a href="#ref-20">[20]</a></sup> No canonical measure is known. The qualitative conclusion ("early, alone") is robust across the class of measures that weight by reproductive proximity. It is not derivable without committing to that class. This is the precise sense of "rigorous in spirit, not in arithmetic."
+That is a testable prediction if we can calculate how the yield responds to changes in the constants. H gives two disputed examples.<sup><a href="#ref-14">[14]</a></sup><sup><a href="#ref-27">[27]</a></sup>
 
-### <span id="appendix-g" class="appendix-anchor"></span>G. Quantum-Gravity Computation: The Ladder and the Counting
+**What difference could a civilisation make?** Write $W(p) = W_\star(p) + W_{\text{civ}}(p)$. The first term counts black holes made by stars. The second counts those made by civilisations and vanishes outside the region $L$ where life can arise. One way to see whether engineering could matter is to compare how quickly the two yields change as the constants vary, using the same coordinates for both.
 
-§V joins established results to increasingly speculative proposals. This appendix separates the steps: laboratory results, theoretical frameworks, and the essay's further conjecture.
+$$
+\|\nabla W_{\text{civ}}\| \gtrsim \|\nabla W_\star\| \quad \text{on } L,
+$$
 
-**The ladder.**
+Even a large change must point the right way to favour life. The comparison is a guide to scale. We do not know the number of engineered holes, whether any hole gives birth to a universe, or what a child would inherit. Shainline has also proposed that cosmological evolution could favour technology.<sup><a href="#ref-28">[28]</a></sup>
 
-1. *State space.* A quantum computer of $N$ two-level systems explores a Hilbert space of dimension $2^N$—every superposition one fixed physics permits.
+### <span id="f-typicality-self-sampling-and-the-measure-problem"></span><span id="appendix-f" class="appendix-anchor"></span>F. Does an Empty Sky Mean We Are Early?
 
-2. *Order space.* Causal order need not be a fixed background. The process-matrix framework describes quantum correlations with no definite global causal order,<sup><a href="#ref-18">[18]</a></sup> and quantum theory admits transformations of operations not realisable by any fixed-order circuit.<sup><a href="#ref-29">[29]</a></sup> The laboratory instance is the quantum switch, where two operations act in a superposition of orders. Causal order is, demonstrably, a computational variable.
+Suppose each universe produces, on average, $R>1$ descendants. In a simple branching model, the expected number in generation $n$ grows as $R^n$. If we stop after a finite number of generations and count each universe equally,
 
-3. *Causal-structure space.* Lucien Hardy's causaloid framework formalises computation with no definite background causal structure—his "quantum gravity computer."<sup><a href="#ref-17">[17]</a></sup> Markopoulou's quantum causal histories attach Hilbert spaces and local evolution to the events of a causal set, so a causal structure can itself carry quantum information.<sup><a href="#ref-30">[30]</a></sup>
+$$
+P(\text{generation } n) \propto R^n,
+$$
 
-4. *Geometry.* In general relativity causal structure is dynamical, and Malament's theorem shows it fixes the spacetime metric up to a single conformal factor<sup><a href="#ref-16">[16]</a></sup>—to range over causal structure is nearly to range over geometry. Lloyd runs the implication the other way: spacetime geometry derived from underlying quantum computation, as a superposition of geometries.<sup><a href="#ref-31">[31]</a></sup> Computation and geometry are not separate primitives.
+The latest generations dominate that count. But a generation number is no clock. A universe late in its family tree may already be old when somebody inside it looks up.
 
-5. *The singularity boundary.* Where classical causal order ends and quantum gravity must take over. The Horowitz–Maldacena proposal treats the singularity as a final-state boundary condition on the interior<sup><a href="#ref-32">[32]</a></sup>—a precedent for reading it as an information-theoretic boundary, though the proposal is contested.
+To get from that arithmetic to the silent sky, we need a rule for counting *observers* that favours those who arrive before other civilisations become visible. Extend the tree indefinitely and even the simpler count $\sum_n R^n$ diverges. Where we stop counting can change who looks typical. This is the measure problem.<sup><a href="#ref-20">[20]</a></sup> The early observer is one possible outcome. The branching equation alone leaves the question open.
 
-**The counting.** Causal-set theory makes the top of the ladder countable. A four-volume $V$ is a locally finite partial order of $N \sim V/\ell_P^4$ elements,<sup><a href="#ref-15">[15]</a></sup> and the number of partial orders on $N$ labelled elements grows as<sup><a href="#ref-33">[33]</a></sup>
+### <span id="g-quantum-gravity-computation-the-ladder-and-the-counting"></span><span id="appendix-g" class="appendix-anchor"></span>G. Could the Order of Events Be Computed?
 
-$$\log_2 \#\{\text{posets on } N\} \sim \frac{N^2}{4},$$
+**States and orders.** A system of $N$ qubits has $2^N$ basis states. We can also put the order of two operations into superposition. The quantum switch has been demonstrated in the laboratory.<sup><a href="#ref-18">[18]</a></sup><sup><a href="#ref-29">[29]</a></sup>
 
-so the space of causal structures has size $\sim 2^{N^2/4}$ against the $2^N$ states of $N$ qubits. The exponent scales as $N^2$, not $N$: the architecture-space is super-exponentially larger than the state-space within any one architecture. That ratio is the only precise content behind "ranging over architectures, not states."
+**From order to geometry.** Hardy asks how computation might work without a fixed causal background.<sup><a href="#ref-17">[17]</a></sup> Markopoulou assigns quantum systems to events in a causal history.<sup><a href="#ref-30">[30]</a></sup> In a spacetime where distinct events have distinct chronological pasts and futures, causal structure fixes the metric up to a conformal factor, which can vary from place to place.<sup><a href="#ref-16">[16]</a></sup> Lloyd proposes recovering spacetime geometry from quantum computation.<sup><a href="#ref-31">[31]</a></sup>
 
-**The caveats.** Not every causal structure is admissible—only those compatible with quantum mechanics—so the relevant space is constrained, not arbitrary. And the black hole is where these threads meet: the complexity-equals-action conjecture ties computational complexity to a region of black-hole spacetime and casts black holes as the fastest computers nature permits.<sup><a href="#ref-34">[34]</a></sup>
+**At a singularity.** Horowitz and Maldacena propose a final quantum state as a boundary condition inside the hole.<sup><a href="#ref-32">[32]</a></sup> The proposal treats that boundary as a question about information. My further conjecture is that computation there might range over the possible laws themselves.
 
-**The boundary of the claim.** Rungs 1–2 are established, in theory and in the laboratory. Rungs 3–4 are serious theoretical frameworks. Rung 5, and the essay's further step—that a computation at the singularity boundary could range over the law-space itself—is conjecture. §V climbs the ladder the literature has built, then names the last rung as speculation. That honesty is the section's licence to reach.
+**How many orders?** In a causal-set model with one event per Planck four-volume, a spacetime region of four-volume $V$ has roughly $N \sim V/\ell_P^4$ elements, where $\ell_P$ is the Planck length.<sup><a href="#ref-15">[15]</a></sup> Count the ways to order $N$ labelled events, allowing some pairs to be unrelated. For large $N$,<sup><a href="#ref-33">[33]</a></sup>
 
-### <span id="appendix-h" class="appendix-anchor"></span>H. What Is Falsifiable, and What Is Not
+$$
+\log_2 \#\{\text{posets on } N\} \sim \frac{N^2}{4},
+$$
 
-The argument has three parts: a pattern of discovery, a proposed explanation, and an extension from stellar collapse to civilisation. Each asks a different kind of question of the evidence.
+There are roughly $2^{N^2/4}$ partial orders to leading exponential order. The count of abstract orders and the dimension $2^N$ of a quantum state space answer different questions. We still have to find which orders describe a physical spacetime and which a computer could explore.
 
-**The pattern is the strongest claim, and the most testable.** Across perception, computation, energy, materials, propulsion, and optics, the universe turns out richer than assumed and the access gap turns out closable. The preceding essays develop that argument. Domains where abundance proves illusory or access structurally impossible would weaken it.
+The conjecture that complexity equals action is another proposed link between computation and the geometry inside a black hole.<sup><a href="#ref-34">[34]</a></sup> A machine choosing among laws would go further still.
 
-**Cosmological natural selection is the proposed explanation, and it makes testable predictions.** Smolin argued that if our universe is near-optimal for black hole production, small changes to the constants should reduce that production. The most discussed test concerns the maximum mass of neutron stars, since a higher limit would open an additional formation channel and imply our universe is not at an optimum.
+### <span id="h-what-is-falsifiable-and-what-is-not"></span><span id="appendix-h" class="appendix-anchor"></span>H. What Would Change the Argument?
 
-The prediction is contested. Critics have used observations of massive neutron stars against it, arguing that black hole production could be raised, not lowered, by changing other parameters such as the cosmological constant. That would undercut the claim that our universe sits at an optimum.<sup><a href="#ref-14">[14]</a></sup><sup><a href="#ref-27">[27]</a></sup> The status is open, not settled.
+**Access.** The essays find abundance where we once saw scarcity. A resource that proved physically out of reach would mark a limit to that argument. The numbers in <a class="xref" href="#appendix-b">B</a>–<a class="xref" href="#appendix-d">D</a> can be checked independently.
 
-**The civilisation extension is the frontier, and the weakest beam.** That civilisations can engineer black holes whose parameters seed offspring universes lies far beyond any experiment. The move is not unique to this essay: Shainline independently proposed that cosmological selection might favour technology, not only stellar collapse.<sup><a href="#ref-28">[28]</a></sup> It carries one observational consequence: by typicality, a randomly placed observer should find themselves early and alone in a fine-tuned universe rather than late in a crowded one. That is what we find.
+**Selection.** If the constants are near a peak for black-hole formation, a small change that raises the yield would count against the proposal. A lower upper mass for stable neutron stars could let more stellar remnants collapse. The observed masses constrain that route. Vilenkin argues that a change in the cosmological constant could also raise the yield. The comparisons depend on what else changes with it.<sup><a href="#ref-14">[14]</a></sup><sup><a href="#ref-27">[27]</a></sup>
 
-But this rests on the cosmological measure problem (<a class="xref" href="#appendix-f">§F</a>), the unsolved question of how to count observers across a possibly infinite ensemble. Until a measure is justified, the probability claim remains conditional. Section V is further out still: a direction to investigate, not a result the physics has reached.
-
-What would weaken the whole picture: domains where the access gap proves uncloseable, a demonstration that black holes do not produce offspring universes, that the physical constants cannot vary across them, or that the information and energy limits derived in <a class="xref" href="#appendix-b">§B</a>–<a class="xref" href="#appendix-d">§D</a> have been miscalculated. The argument is built to be wrong if the physics is wrong. That is the point.
+**Civilisation.** The argument needs offspring, inheritance and some influence of engineering on the number or character of the offspring. Lose any one and the path from black holes to builders breaks.<sup><a href="#ref-28">[28]</a></sup> The quiet sky cannot settle this without the counting rule in <a class="xref" href="#appendix-f">F</a>.
 
 </CollapsibleAppendix>
 
@@ -362,8 +392,7 @@ What would weaken the whole picture: domains where the access gap proves unclose
 
 <CollapsibleAppendix title="References">
 
-<span id="ref-1">[1]</span> Ashby, N. (2003). <a href="https://link.springer.com/article/10.12942/lrr-2003-1" target="_blank" rel="noopener noreferrer">"Relativity in the Global Positioning System."</a> *Living Reviews in Relativity* 6, 1. (Open version: <a href="https://arxiv.org/abs/gr-qc/0303117" target="_blank" rel="noopener noreferrer">arXiv:gr-qc/0303117.</a>)
-(Why GPS requires both special- and general-relativistic corrections to keep accurate time and position.)
+<span id="ref-1">[1]</span> Ashby, N. (2003). <a href="https://link.springer.com/article/10.12942/lrr-2003-1" target="_blank" rel="noopener noreferrer">"Relativity in the Global Positioning System."</a> *Living Reviews in Relativity* 6, 1. The two clock corrections are combined in NIST's <a href="https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test" target="_blank" rel="noopener noreferrer">"Putting Einstein to the Test."</a>
 
 <span id="ref-2">[2]</span> Schwarzschild, K. (1916). <a href="https://arxiv.org/abs/physics/9905030" target="_blank" rel="noopener noreferrer">"On the Gravitational Field of a Mass Point According to Einstein's Theory."</a> *Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften*, 189–196.
 (The first exact nontrivial solution of Einstein's field equations, later understood as the Schwarzschild black-hole solution.)
@@ -381,11 +410,11 @@ What would weaken the whole picture: domains where the access gap proves unclose
 (Black-hole entropy and the universal information bound for a bounded region.)
 
 <span id="ref-7">[7]</span> Lloyd, S. (2000). <a href="https://www.nature.com/articles/35023282" target="_blank" rel="noopener noreferrer">"Ultimate Physical Limits to Computation."</a> *Nature* 406, 1047–1054. (Open version: <a href="https://arxiv.org/abs/quant-ph/9908043" target="_blank" rel="noopener noreferrer">arXiv:quant-ph/9908043.</a>)
-(The "ultimate laptop": maximum operations per second for a given mass, maximised by a black hole.)
+For the one-kilogram black hole, including the estimate of its lifetime, see <a href="https://arxiv.org/pdf/quant-ph/9908043#page=15" target="_blank" rel="noopener noreferrer">the black-hole limit in Lloyd’s paper.</a>
 
 <span id="ref-8">[8]</span> Adams, F. C. & Laughlin, G. (1997). <a href="https://link.aps.org/doi/10.1103/RevModPhys.69.337" target="_blank" rel="noopener noreferrer">"A Dying Universe: The Long-Term Fate and Evolution of Astrophysical Objects."</a> *Reviews of Modern Physics* 69, 337–372.
 See also Dyson, F. J. (1979). <a href="https://link.aps.org/doi/10.1103/RevModPhys.51.447" target="_blank" rel="noopener noreferrer">"Time Without End: Physics and Biology in an Open Universe."</a> *Reviews of Modern Physics* 51, 447–460.
-(The deep-time fate of the universe; the long epoch after stellar fusion ends.)
+For the Sun's remaining time on the main sequence see NASA, <a href="https://science.nasa.gov/exoplanets/stars/" target="_blank" rel="noopener noreferrer">"Stars in an Exoplanet World."</a>
 
 <span id="ref-9">[9]</span> Penrose, R. (1969). "Gravitational Collapse: The Role of General Relativity." *Rivista del Nuovo Cimento* 1, 252–276.
 (The Penrose process: energy extraction from a rotating black hole's ergosphere.)
@@ -394,7 +423,7 @@ See also Dyson, F. J. (1979). <a href="https://link.aps.org/doi/10.1103/RevModPh
 (Irreducible mass; up to ~29% of a maximally spinning black hole's mass-energy is extractable.)
 
 <span id="ref-11">[11]</span> Blandford, R. D. & Znajek, R. L. (1977). <a href="https://academic.oup.com/mnras/article/179/3/433/962905" target="_blank" rel="noopener noreferrer">"Electromagnetic Extraction of Energy from Kerr Black Holes."</a> *Monthly Notices of the Royal Astronomical Society* 179, 433–456.
-(The electromagnetic mechanism powering relativistic jets from rotating black holes.)
+For the power in D see Tchekhovskoy, A., Narayan, R. & McKinney, J.C. (2011), <a href="https://arxiv.org/abs/1108.0412" target="_blank" rel="noopener noreferrer">"Efficient Generation of Jets from Magnetically Arrested Accretion on a Rapidly Spinning Black Hole,"</a> equation 1. For the visible extent of M87's jet see NASA / Hubble, <a href="https://science.nasa.gov/asset/hubble/galaxy-m87-jet-annotated/" target="_blank" rel="noopener noreferrer">"Galaxy M87 Jet."</a>
 
 <span id="ref-12">[12]</span> Hawking, S. W. & Penrose, R. (1970). <a href="https://royalsocietypublishing.org/doi/10.1098/rspa.1970.0021" target="_blank" rel="noopener noreferrer">"The Singularities of Gravitational Collapse and Cosmology."</a> *Proceedings of the Royal Society A* 314, 529–548.
 (Extension of the singularity theorems to cosmological spacetimes, including the Big Bang.)
@@ -417,7 +446,7 @@ On the falsifiability discussion and the neutron-star-mass critique, see Smolin,
 (Introduces the "quantum gravity computer" and the causaloid framework: computation where causal structure is not a fixed background.)
 
 <span id="ref-18">[18]</span> Oreshkov, O., Costa, F. & Brukner, Č. (2012). <a href="https://www.nature.com/articles/ncomms2076" target="_blank" rel="noopener noreferrer">"Quantum Correlations with No Causal Order."</a> *Nature Communications* 3, 1092. (Open version: <a href="https://arxiv.org/abs/1105.4464" target="_blank" rel="noopener noreferrer">arXiv:1105.4464.</a>)
-(The process-matrix framework: local quantum mechanics with no predefined global causal order, realised in toy form by the quantum switch.)
+For the laboratory experiment see Procopio, L.M. et al., <a href="https://arxiv.org/abs/1412.4006" target="_blank" rel="noopener noreferrer">"Experimental Superposition of Orders of Quantum Gates."</a>
 
 <span id="ref-19">[19]</span> Maldacena, J. & Susskind, L. (2013). <a href="https://onlinelibrary.wiley.com/doi/10.1002/prop.201300020" target="_blank" rel="noopener noreferrer">"Cool Horizons for Entangled Black Holes."</a> *Fortschritte der Physik* 61, 781–811. (Open version: <a href="https://arxiv.org/abs/1306.0533" target="_blank" rel="noopener noreferrer">arXiv:1306.0533.</a>)
 (The ER=EPR proposal: entanglement and wormhole geometry as two descriptions of one structure.)
@@ -439,7 +468,7 @@ See also Carter, B. (1974). "Large Number Coincidences and the Anthropic Princip
 (The formal correspondence between black-hole mechanics and thermodynamics underlying the Bekenstein–Hawking entropy.)
 
 <span id="ref-25">[25]</span> Hawking, S. W. (1975). <a href="https://link.springer.com/article/10.1007/BF02345020" target="_blank" rel="noopener noreferrer">"Particle Creation by Black Holes."</a> *Communications in Mathematical Physics* 43, 199–220.
-(Hawking radiation: black holes emit thermal radiation at temperature $T_H \propto 1/M$ and evaporate over a time $\propto M^3$.)
+For the simple black-body lifetime used in C see the University of Zurich <a href="https://www.physik.uzh.ch/groups/jetzer/notes/PHY529_ART_III.pdf#page=41" target="_blank" rel="noopener noreferrer">notes on Hawking radiation</a>, §6.3. For the Bohr radius see <a href="https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=50" target="_blank" rel="noopener noreferrer">CODATA’s 2022 recommended constants.</a>
 
 <span id="ref-26">[26]</span> Christodoulou, D. & Ruffini, R. (1971). <a href="https://link.aps.org/doi/10.1103/PhysRevD.4.3552" target="_blank" rel="noopener noreferrer">"Reversible Transformations of a Charged Black Hole."</a> *Physical Review D* 4, 3552–3555.
 (The black-hole mass formula relating total mass, irreducible mass, angular momentum, and charge.)

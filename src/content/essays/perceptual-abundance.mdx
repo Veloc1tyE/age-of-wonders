@@ -6,10 +6,6 @@ draft: false
 ogImage: "https://ageofwonders.org/og/perceptual-abundance.png"
 ---
 
-import Callout from '../../components/Callout.astro';
-import PullQuote from '../../components/PullQuote.astro';
-import DataInsight from '../../components/DataInsight.astro';
-import SummaryBox from '../../components/SummaryBox.astro';
 import Figure from '../../components/Figure.astro';
 import Share from '../../components/Share.astro';
 import gaiaImage from '../../../public/images/gaia-milky-way-optimized.jpg';
@@ -22,13 +18,15 @@ import CollapsibleAppendix from '../../components/CollapsibleAppendix.astro';
 
 <span id="the-shift"></span>
 
-## From Guessing to Seeing
+<span id="from-guessing-to-seeing"></span>
+
+## Shifting Sands
 
 **For most of history, we looked at the stars and guessed.**
 
-The universe was always there. But we couldn't see it clearly, or measure it precisely. So we guessed. Then, within a single lifetime, everything changed.
+The light had been falling all along, on the oceans, on the sand, on the backs of our hands.
 
-The universe became accessible.
+Then, within a single lifetime, the universe became accessible.
 
 This is *our* story.
 
@@ -36,18 +34,20 @@ This is *our* story.
 
 **First, we saw our world from the outside.**
 
-In December 1968, Apollo 8 became the first crewed spacecraft to orbit the Moon. As it emerged from behind the far side, Bill Anders looked out the window and saw Earth rising above the barren lunar horizon.
+In December 1968, Apollo 8 became the first crewed spacecraft to orbit the Moon. As it came round the far side, Bill Anders looked out of the window. Earth was rising.
 
 He reached for his camera.
 
 <Figure
   src={earthriseImage}
-  alt="Apollo 8 Earthrise photograph showing Earth rising above the lunar surface"
-  caption="Earthrise, December 24, 1968."
+  alt="A small blue and white Earth hangs in black space beside the grey rim of the Moon."
+  caption="Earthrise. Bill Anders, Apollo 8, 24 December 1968."
+  citationHref="#ref-earthrise"
+  citationLabel="[NASA]"
   wide={true}
 />
 
-The photograph showed us home: fragile, isolated, suspended in darkness.
+We had gone to the Moon and found ourselves looking back.
 
 **We could see our world.**
 
@@ -55,66 +55,70 @@ The photograph showed us home: fragile, isolated, suspended in darkness.
 
 **Next, we found worlds beyond our own.**
 
-In 1995, Michel Mayor and Didier Queloz announced the discovery of the first planet orbiting a sun-like star outside our solar system. The news made headlines worldwide. Twenty-four years later, they won the Nobel Prize.
+In 1995, Michel Mayor and Didier Queloz saw a star sway under the pull of a planet. It was the first planet discovered around another star like our Sun. Twenty-four years later, they shared the Nobel Prize for it.
 
-The catalogue grew to more than 6,000 confirmed exoplanets<sup><a href="#ref-1">[1]</a></sup>.
+That world was 51 Pegasi b. The catalogue has since grown to more than 6,000.<sup><a href="#ref-1">[1]</a></sup>
 
 <Figure
   src={exoplanetsImage}
-  alt="Artist's rendering of diverse exoplanets discovered orbiting distant stars"
-  caption="An artist's view of the variety among the thousands of worlds discovered since 1995."
+  alt="Row upon row of planets, some striped, some blue, each lit on one side."
+  caption="An artist's impression of the variety of worlds beyond our Solar System."
 />
 
-Astronomers read their atmospheres in starlight<sup><a href="#ref-2">[2]</a></sup>. These worlds are dozens of light-years away, and we're beginning to understand them.
+When a planet crosses the face of its star, a little starlight filters through its atmosphere. Each gas absorbs particular colours. By looking for the colours missing from the starlight, we can tell what's in the air of a world light-years away.
+
+That is how the James Webb Space Telescope found carbon dioxide in the sky of WASP-39 b.<sup><a href="#ref-2">[2]</a></sup>
 
 **After 1995, finding another world became background noise.**
 
 ## III. Feeling Spacetime
 
-**Then, we created a new sense we never had.**
+**Then, we made a new sense.**
 
-We can see light across a range of colours. We can feel vibrations through the air and in the ground. But evolution never gave us a sense for ripples in the fabric of spacetime.
+We feel the air vibrate against our eardrums and the ground tremble beneath our feet. How would we feel a ripple in space itself?
 
-On September 14, 2015, two instruments on opposite sides of the United States detected the same signal within milliseconds<sup><a href="#ref-3">[3]</a></sup>.
+On 14 September 2015, an instrument in Louisiana registered a signal. Seven milliseconds later, its twin in Washington State registered the same one.<sup><a href="#ref-3">[3]</a></sup>
 
-Two black holes, each dozens of times more massive than the Sun, had spiralled into each other 1.3 billion light-years away. In their final moments, they merged into a single, larger black hole. The collision rang out across the universe, with waves in spacetime flowing away at the speed of light.
+Two black holes, each dozens of times more massive than the Sun, had spiralled into one another 1.3 billion light-years away. In their last moments they merged into a single, larger black hole. The collision rang out across the universe.
 
-When those gravitational waves passed through Earth, they stretched and squeezed space. The effect was infinitesimal—LIGO's four-kilometre arms changed length by roughly one four-hundredth the width of a proton<sup><a href="#ref-4">[4]</a></sup>.
+As the wave passed through Earth, it stretched space in one direction and squeezed it in the other. Over the four kilometres of each of LIGO's arms, the change was a fraction of the width of a proton.<sup><a href="#ref-4">[4]</a></sup>
 
 LIGO detected it.
 
 <Figure
   src={ligoImage}
-  alt="Aerial view of LIGO Hanford Observatory with its 4-kilometre detector arms"
-  caption="LIGO Hanford Observatory: Two 4-kilometre arms capable of detecting distortions smaller than a proton's width."
+  alt="Two straight detector arms run at right angles from a group of buildings in the desert."
+  caption="LIGO at Hanford, Washington. Each arm extends four kilometres."
   wide={true}
 />
 
-This was the first time we felt gravitational waves.
+That was the first gravitational wave we felt. Now we can hear black holes merge and neutron stars collide. Some send us almost no light. Their gravity reaches us all the same.
 
-LIGO now detects these events routinely. Black hole mergers. Neutron star collisions. Some send us almost no light. Their gravity reaches us all the same.
-
-**Something evolution never gave us.**
+**One that evolution never gave us.**
 
 ## IV. Photographing the Unseeable
 
 **We even made absence visible.**
 
-The event horizon emits no light. By definition, nothing escapes. For decades, black holes were known only through their effects. Einstein's equations predicted them. We saw their gravitational pull on nearby stars. We inferred they had to be there. But we had never actually seen one.
+No light can reach us from inside a black hole. For decades, we watched stars move around something we could only infer.
 
-We made the Earth itself into a telescope.
+So we made the Earth itself into a telescope.
 
-Eight radio observatories scattered across the globe synchronised their observations down to the nanosecond<sup><a href="#ref-5">[5]</a></sup>. Teams in Hawaii pointed their dishes at the same target as teams in Chile, Spain, and Mexico. They recorded petabytes of data. Months of computation joined the observations into one image.
+In 2017, eight radio observatories around the globe synchronised their observations to within billionths of a second.<sup><a href="#ref-5">[5]</a></sup> Teams in Hawaii pointed their dishes at the same patch of sky as teams in Chile, Spain and Mexico. Months of computation brought the recordings together.
 
-In April 2019, the result reached the world: the first photograph of a black hole.
+In April 2019, we made absence visible.
 
 <Figure
   src={m87Image}
-  alt="First photograph of a black hole captured by the Event Horizon Telescope"
-  caption="M87*: The first photograph of a black hole, April 10, 2019."
+  alt="An uneven orange ring, brightest along its lower edge, surrounds a dark centre."
+  caption="The shadow of the black hole in M87. Event Horizon Telescope, observed in 2017 and released on 10 April 2019."
+  citationHref="#ref-5"
+  citationLabel="[5]"
 />
 
-What you see is a ring of light from hot gas around the black hole. Against it lies a dark shadow, where the black hole captures light that would otherwise reach us. Its size agrees with the prediction of general relativity.
+The ring is light from hot gas. Against it lies a shadow where the black hole captures light that would otherwise reach us. Its size agrees with the prediction of general relativity.
+
+There, in light and shadow, a few bars of a mathematical symphony written a century ago.
 
 **We photographed it.**
 
@@ -122,7 +126,7 @@ What you see is a ring of light from hot gas around the black hole. Against it l
 
 **We learned to look back in time.**
 
-The James Webb Space Telescope, launched in 2021, carries a mirror six and a half metres across, unfolded in space. Its instruments observe in the cold behind a vast sunshield.
+In the cold behind a vast sunshield, the James Webb Space Telescope opened a mirror six and a half metres across.
 
 In July 2022, its first deep field image reached the world<sup><a href="#ref-6">[6]</a></sup>.
 
@@ -130,8 +134,10 @@ Hold a grain of sand at arm's length. That is how much of the sky fits in this i
 
 <Figure
   src={jwstImage}
-  alt="Webb's First Deep Field showing thousands of ancient galaxies"
-  caption="Webb's First Deep Field: thousands of galaxies in a patch of sky covered by a grain of sand at arm's length."
+  alt="Bright stars with long spikes shine among thousands of smaller galaxies, some stretched into arcs."
+  caption="Webb's First Deep Field. Look for the arcs around the bright cluster at the centre."
+  citationHref="#ref-6"
+  citationLabel="[6]"
   wide={true}
 />
 
@@ -139,28 +145,30 @@ In a grain of sand, thousands of galaxies.
 
 The nearer galaxies bend and magnify light from those behind them. In one image, we see across billions of years.
 
-Webb observes in infrared wavelengths that our eyes cannot see, wavelengths that pass through cosmic dust that would blind an optical telescope. And in that infrared light, it can read a chemical signature: carbon dioxide<sup><a href="#ref-2">[2]</a></sup>.
-
 **The deep past became retrievable.**
 
 <span id="vi-measuring-at-scale"></span>
 
 ## VI. Mapping a Billion Stars
 
-**Finally, measurement became systematic.**
+**Finally, we took the measure of our own galaxy.**
 
-Earthrise showed us our planet. Gaia showed us our galaxy.
+Hold up a finger and close one eye, then the other. Your finger jumps against the background. Hold it further away and the jump gets smaller.
 
-Thirty years ago, we knew precise distances to roughly a thousand nearby stars. We had measured them one by one, over years of observation. Gaia now gives positions for 1.8 billion sources. For about 1.46 billion, it also records motion and parallax—the apparent shift that reveals a star's distance<sup><a href="#ref-7">[7]</a></sup>.
+Now put the two viewpoints on opposite sides of Earth's orbit. The same shift, called parallax, lets us measure the distance to a star.<sup><a href="#ref-7">[7]</a></sup>
 
 <Figure
   src={gaiaImage}
-  alt="Gaia's all-sky map of 1.8 billion stars in the Milky Way"
-  caption="Gaia's all-sky map: 1.8 billion sources, with parallax and proper motion for about 1.46 billion."
+  alt="A bright band of stars, streaked with dark dust, runs the length of a map of the sky."
+  caption="Gaia's view of the Milky Way, assembled from repeated observations of the sky."
+  citationHref="#ref-7"
+  citationLabel="[7]"
   wide={true}
 />
 
-Gaia spent years measuring the same sources over and over, refining their positions and motions. Billions of measurements, reconciled into a map of our galaxy that anyone can access.
+Earthrise showed us our planet. Gaia showed us our galaxy.
+
+Gaia recorded the positions of 1.8 billion sources. For about 1.47 billion it also measured parallax and motion.<sup><a href="#ref-7">[7]</a></sup> Anyone can open the catalogue.
 
 **We found the universe. We kept it.**
 
@@ -170,20 +178,15 @@ Gaia spent years measuring the same sources over and over, refining their positi
 
 **Perception became abundant.**
 
-We could go back and look again.
+Earthrise was a single frame. Now you can go back to the same stretch of coast and watch half a century pass.
 
-Earthrise was a single frame.
+Landsat has been recording Earth's land surface since 1972.<sup><a href="#ref-9">[9]</a></sup> Since 2017, Planet's satellites have photographed almost all of it nearly every day.<sup><a href="#ref-8">[8]</a></sup>
 
-Since 2017, Planet's fleet has collected near-daily imagery of Earth's landmasses at about three-metre resolution<sup><a href="#ref-8">[8]</a></sup>. Landsat supplies the deeper record: repeated global land imaging since 1972<sup><a href="#ref-9">[9]</a></sup>. Over fifty years of observation. Forests cleared. Glaciers retreated. Coastlines changed.
+Other satellites trace carbon dioxide and methane through the atmosphere.<sup><a href="#ref-10">[10]</a></sup><sup><a href="#ref-11">[11]</a></sup> Some can follow a plume of methane back to the facility that released it.<sup><a href="#ref-12">[12]</a></sup>
 
-<DataInsight
-  insight="A continuous land-imaging archive since 1972."
-  context="Near-daily coverage of all landmasses since 2017."
-/>
+Turn the instruments outwards again. The Dark Energy Spectroscopic Instrument has mapped more than 47 million galaxies and quasars in three dimensions.<sup><a href="#ref-13">[13]</a></sup> Over ten years, the Vera C. Rubin Observatory expects to record about twenty billion galaxies and as many stars.<sup><a href="#ref-14">[14]</a></sup>
 
-Specialised instruments track carbon dioxide and methane in Earth's atmosphere, mapping greenhouse gas concentrations source by source<sup><a href="#ref-10">[10]</a></sup><sup><a href="#ref-11">[11]</a></sup><sup><a href="#ref-12">[12]</a></sup>.
-
-The Dark Energy Spectroscopic Instrument has observed more than 47 million galaxies and quasars in three dimensions<sup><a href="#ref-13">[13]</a></sup>. The Vera C. Rubin Observatory will record about twenty billion galaxies and a similar number of stars over ten years<sup><a href="#ref-14">[14]</a></sup>.
+Somewhere in those records is the answer to a question nobody has thought to ask.
 
 Abundance did not arrive.
 
@@ -202,7 +205,10 @@ What arrived was the ability to retrieve it.
 
 <CollapsibleAppendix title="References">
 
+<span id="ref-earthrise">[NASA]</span> NASA. <a href="https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/" target="_blank" rel="noopener noreferrer">"Apollo 8's Iconic Earthrise."</a> Photograph by Bill Anders, 24 December 1968.
+
 <span id="ref-1">[1]</span> NASA Exoplanet Science Institute. <a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer">"NASA Exoplanet Archive."</a>
+Michel Mayor (2019). <a href="https://www.nobelprize.org/uploads/2019/10/mayor-lecture.pdf#page=12" target="_blank" rel="noopener noreferrer">"Plurality of Worlds in the Cosmos."</a> Nobel lecture, figure 11.
 (Over 6,000 confirmed exoplanets.)
 
 <span id="ref-2">[2]</span> European Space Agency (ESA) / NASA / CSA (2022). <a href="https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_detects_carbon_dioxide_in_exoplanet_atmosphere" target="_blank" rel="noopener noreferrer">"Webb Detects Carbon Dioxide in Exoplanet Atmosphere."</a>
@@ -210,10 +216,10 @@ What arrived was the ability to retrieve it.
 
 <span id="ref-3">[3]</span> LIGO Scientific Collaboration and Virgo Collaboration (2016). <a href="https://link.aps.org/doi/10.1103/PhysRevLett.116.061102" target="_blank" rel="noopener noreferrer">"Observation of Gravitational Waves from a Binary Black Hole Merger."</a> <em>Physical Review Letters</em> 116, 061102.
 See also: LIGO Laboratory. <a href="https://www.ligo.caltech.edu/page/press-release-gw150914" target="_blank" rel="noopener noreferrer">"Gravitational Waves Detected 100 Years After Einstein's Prediction."</a>
-(First direct detection of gravitational waves, September 14, 2015.)
+<a href="https://ligo.org/science-summaries/GW150914/" target="_blank" rel="noopener noreferrer">The collaboration's account of the detection</a> gives the seven-millisecond interval from Livingston to Hanford.
 
 <span id="ref-4">[4]</span> LIGO Laboratory / Caltech. <a href="https://www.ligo.caltech.edu/page/facts" target="_blank" rel="noopener noreferrer">"LIGO Facts."</a>
-(The first detection displaced the arms by roughly one four-hundredth of a proton's width; the instrument itself resolves changes smaller than one ten-thousandth.)
+(Laser light measures the change in the relative lengths of the two perpendicular arms.)
 
 <span id="ref-5">[5]</span> Event Horizon Telescope Collaboration (2019). <a href="https://science.nasa.gov/resource/first-image-of-a-black-hole/" target="_blank" rel="noopener noreferrer">"First Image of a Black Hole."</a> NASA Science.
 See also: <a href="https://arxiv.org/abs/1906.11238" target="_blank" rel="noopener noreferrer">"First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole."</a> <em>Astrophysical Journal Letters</em> 875, L1.
@@ -225,7 +231,8 @@ See also: NASA, <a href="https://science.nasa.gov/mission/webb/webbs-sunshield/"
 (A composite of 12.5 hours of observations at different wavelengths. The foreground cluster magnifies more distant galaxies; the field spans the angle of a grain of sand held at arm's length.)
 
 <span id="ref-7">[7]</span> European Space Agency (ESA). <a href="https://www.cosmos.esa.int/web/gaia/dr3" target="_blank" rel="noopener noreferrer">"Gaia Data Release 3 Contents."</a>
-(A catalogue of 1.8 billion sources; full astrometric solutions—position, parallax, and proper motion—for about 1.46 billion; radial velocities for about 33 million.)
+ESA (2020). <a href="https://www.esa.int/ESA_Multimedia/Images/2020/12/Gaia_s_Early_Data_Release_3_in_numbers" target="_blank" rel="noopener noreferrer">"Gaia's Early Data Release 3 in numbers."</a>
+(A catalogue of 1.8 billion sources; full astrometric solutions—position, parallax, and proper motion—for about 1.47 billion; radial velocities for about 33 million.)
 
 <span id="ref-8">[8]</span> Planet Labs PBC. <a href="https://www.planet.com/products/satellite-monitoring/" target="_blank" rel="noopener noreferrer">"PlanetScope Monitoring."</a>
 See also: <a href="https://docs.planet.com/data/imagery/planetscope/" target="_blank" rel="noopener noreferrer">technical documentation.</a>

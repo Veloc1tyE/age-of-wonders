@@ -30,11 +30,11 @@ const allEssays = (await getCollection("essays"))
     <div class="essays-header-text">
       <h1>Essays</h1>
       <p class="meta">
-        Explorations of abundance, access, and the Age of Wonders.
+        What could we make possible for one another?
       </p>
     </div>
 
-    <select id="sort-select">
+    <select id="sort-select" aria-label="Essay order">
       <option value="newest">Most recent</option>
       <option value="canonical">Canonical</option>
     </select>
@@ -47,9 +47,9 @@ const allEssays = (await getCollection("essays"))
           data-date={e.data.date.getTime()}>
         <a href={`/essays/${e.slug}/`} class="essay-link">
           <strong class="essay-title">{e.data.title}</strong>
-          <span class="essay-date">
-            {e.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </span>
+          <time class="essay-date" datetime={e.data.date.toISOString().slice(0, 10)}>
+            {e.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+          </time>
           {e.data.description && (
             <span class="essay-description">{e.data.description}</span>
           )}
@@ -81,16 +81,17 @@ const allEssays = (await getCollection("essays"))
 
   .essays-header .meta {
     margin: 0;
+    text-wrap: balance;
   }
 
   #sort-select {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 400;
     padding: 7px 14px;
     border: 1px solid #e2e2e2;
     background: #f8f8f8;
-    color: #888;
+    color: var(--muted);
     cursor: pointer;
     transition: all 0.25s ease;
     flex-shrink: 0;
@@ -107,9 +108,9 @@ const allEssays = (await getCollection("essays"))
     color: #555;
   }
 
-  #sort-select:focus {
-    outline: none;
-    border-color: #ccc;
+  #sort-select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   .essays-list {
@@ -146,7 +147,7 @@ const allEssays = (await getCollection("essays"))
     line-height: 1.3;
   }
 
-  .essay-item:hover .essay-title {
+  .essay-item:is(:hover, :focus-within) .essay-title {
     color: var(--accent);
   }
 
@@ -154,7 +155,7 @@ const allEssays = (await getCollection("essays"))
     display: block;
     margin-top: 10px;
     color: var(--muted);
-    font-size: 15px;
+    font: 400 14px/1.5 "Inter", sans-serif;
   }
 
   .essay-item .essay-description {
@@ -163,6 +164,7 @@ const allEssays = (await getCollection("essays"))
     font-size: 18px;
     line-height: 1.6;
     color: var(--muted);
+    text-wrap: pretty;
   }
 
   @media (max-width: 640px) {
@@ -186,7 +188,7 @@ const allEssays = (await getCollection("essays"))
     }
 
     .essay-date {
-      font-size: 14px;
+      font-size: 13px;
       margin-top: 8px;
     }
 

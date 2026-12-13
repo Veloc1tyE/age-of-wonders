@@ -6,7 +6,7 @@ interface Props {
 const { steps } = Astro.props;
 ---
 
-<ol class="concept-flow" role="list" style={`--step-count: ${steps.length}`}>
+<ol class:list={["concept-flow", { "long-flow": steps.length > 5 }]} role="list" style={`--step-count: ${steps.length}`}>
   {steps.map((step, index) => (
     <li>
       <span class="concept-label">{step}</span>
@@ -56,7 +56,11 @@ const { steps } = Astro.props;
     color: #b8b8b8;
   }
 
-  @media (max-width: 640px) {
+  .long-flow .concept-label {
+    font-size: 21px;
+  }
+
+  @media (max-width: 800px) {
     ol.concept-flow {
       grid-template-columns: minmax(0, 1fr);
       gap: 36px;

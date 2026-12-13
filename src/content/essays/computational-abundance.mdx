@@ -14,30 +14,34 @@ import caPowerLines from '../../../public/images/ca-power-lines.jpg';
 import caH100 from '../../../public/images/ca-h100.jpg';
 import caDataCenter from '../../../public/images/ca-data-center.jpg';
 
-Across the AI supply chain, millions of accelerators are in motion: ordered, manufactured, staged, shipped, queued for facilities that do not yet have power.
+A chip can cross an ocean before the building that ordered it has permission to draw power.
 
-At any moment, many of them sit on pallets in warehouses around the world. Climate-controlled, security-gated, quiet. Waiting for a transformer. Waiting for a substation. Waiting for steel from another state.
+Around the world, accelerators sit on pallets in quiet, climate-controlled warehouses. Waiting for a transformer. Waiting for a substation. Waiting for steel from another state.
 
-Some may never be plugged into the slots they were ordered for. For others, one, two, even three generations of silicon will ship before they see a power connection.
+Some will miss the very machines they were made for. One, two, even three generations of silicon may follow them out of the factory before anyone switches them on.
 
-The first AI capital cycle is overbuilding the machinery of intelligence before the economy knows how to use it. The chips, asleep on pallets, will go to work anyway. They will reach people who could never have paid to build them.
+We're building the machinery of intelligence faster than we can put it to work. The chips, asleep on pallets, will go to work anyway. They will reach people who could never have paid to build them.
 
 <span id="i-the-plug"></span>
 
 ## I. Waiting for the Grid
 
-The first bottleneck is a place to draw power.
+Amazon can build a datacentre in about two years. In parts of Europe, it can take seven to connect one to the grid.<sup><a href="#ref-4">[4]</a></sup>
 
-The hyperscalers announced over \$700 billion of AI and cloud infrastructure spending for 2026 alone.<sup><a href="#ref-1">[1]</a></sup> Before that spending can deliver intelligence, it must deliver steel, copper, silicon, and concrete to a site with permission to draw power. Amazon told investors European grid connections can take up to seven years. A datacentre takes about two years to build.<sup><a href="#ref-4">[4]</a></sup>
+The International Energy Agency expects the largest cloud operators to spend over \$700 billion in 2026, much of it on new datacentres.<sup><a href="#ref-1">[1]</a></sup> The money can order the chips, the steel, the copper and the concrete all at once. They arrive on different schedules.
 
 <Figure
   src={caPowerLines}
   alt="High-voltage transmission towers and power lines crossing open country under a clear sky"
-  caption="The model trains in months. The transformer arrives in years."
+  caption="In parts of Europe the datacentre can be ready years before the grid connection."
+  citationHref="#ref-4"
+  citationLabel="[4]"
   wide={true}
 />
 
-A bridge delayed by two years is still a bridge. A GPU delayed by two years has crossed an architectural boundary. Hopper to Blackwell. Blackwell to Rubin. The scarce asset is the **slot**: the power, cooling, land, equipment, and permission that let a chip go to work. Every order book is a claim on a future slot.
+A bridge delayed by two years is still a bridge. In two years a GPU can lose its place to the next generation. Hopper to Blackwell. Blackwell to Rubin.
+
+What the buyer needs is a *slot*. Somewhere with the power, cooling, equipment and permission to run the chip. Every order book is a claim on a future slot.
 
 <PullQuote>
 
@@ -45,17 +49,19 @@ Can operators plug chips in before they depreciate?
 
 </PullQuote>
 
-The money is arriving faster than the sites. Record borrowing and venture funding are financing the buildout (<a class="xref" href="#appendix-a">Appendix A</a>). Where a chip finally lands also determines what it costs to run: the same fuel can cost six times as much across an ocean (<a class="xref" href="#appendix-b">Appendix B</a>).
+A company can <a class="xref" href="#appendix-a">borrow the money</a> long before it can secure the site. And the choice of site follows it for years. The <a class="xref" href="#appendix-b">same fuel</a> can cost six times as much across an ocean.
 
 <span id="ii-the-order-book-is-not-demand"></span>
 
 ## II. Buying Tomorrow Too Soon
 
-Across the largest named projects, roughly a fifth of the accelerator facility load ordered or planned is actually energised (<a class="xref" href="#appendix-c">Appendix C</a>). In a separate survey of enterprise Kubernetes clusters, Cast AI measured average sustained GPU utilisation of 5% (<a class="xref" href="#appendix-d">Appendix D</a>).<sup><a href="#ref-7">[7]</a></sup> First the chips need power. Then they need work.
+In <a class="xref" href="#appendix-c">Abilene, Texas</a>, the first two buildings had power within a year of breaking ground. Then the racks began to arrive. In September 2025 the first machines were already at work while the rest of the campus was still being built.<sup><a href="#ref-21">[21]</a></sup>
 
-Part of the order book buys the right to compute later. In a bottlenecked world, that can be sensible insurance. But the chip ages while its buyer waits. The spending assumes that businesses will find work for it before the frontier moves on.
+Even a chip with power can sit idle. Across a separate sample of cloud installations, Cast AI measured average <a class="xref" href="#appendix-d">GPU utilisation</a> of just 5%.<sup><a href="#ref-7">[7]</a></sup>
 
-Autonomous driving shows how long that can take. Google and Waymo demonstrated Level 4 around 2016, impressive enough to convince many observers broad deployment was a year or two away.<sup><a href="#ref-9">[9]</a></sup> A decade later, commercial deployment remains confined to a handful of geofenced cities. Between the demonstration and the service lie years of testing, fleet operations, and public trust. Agentic workflows will follow the same arc.
+It can be worth paying now for a place in the queue. The wager is that someone will have a job for the chip when its turn comes.
+
+In 2015, Steve Mahan rode through Austin alone in a car that drove itself.<sup><a href="#ref-9">[9]</a></sup> A decade later, you could book a ride in some cities. Between his journey and yours lay years of testing, running fleets and earning people's trust. I expect much the same of AI that acts on our behalf.
 
 Coding produced some of AI's clearest early revenue because it entered a field already equipped to test its work. Other industries are still building those checks. The <a class="xref" href="#appendix-m">early revenue and adoption figures</a> show how unevenly capability becomes a business.
 
@@ -65,17 +71,17 @@ The order book assumes every industry can adopt AI as quickly as programmers did
 
 </PullQuote>
 
-Railroads in the 1870s. Telegraph in the 1840s. Fibre in 1999. Again and again, investors see the technology clearly and misjudge the time it will take to use it.
+Telegraph lines in the 1840s. Railroads in the 1870s. Fibre in 1999. Again and again, investors see the technology clearly and misjudge the time it will take to use it.
 
 ## III. The Depreciation Clock
 
 Premium power goes to premium silicon.
 
-A hyperscaler with a scarce power permit and an even scarcer substation gives that slot to the chip that does the most valuable work per watt. The next architecture arrives, the software follows it, and the rack built for one generation houses its successor. Some of the world's most ambitious computing hardware becomes second-hand before it has been switched on.
+Give an operator one substation, one power permit and two generations of chips. The rack goes to the one that earns the most per watt. The building ordered for one generation opens its doors to the next.
 
-And yet the chip does not stop being useful when it stops being frontier. A Hopper-class accelerator from 2023 still performs trillions of multiplications per second. Inference, simulation, and scientific computing can use those operations for years. At a fraction of its original price, it can let a small laboratory explore ideas that would otherwise stay in a notebook.
+The older chip can still do trillions of multiplications a second. At a fraction of its original price, it might let a small laboratory explore an idea that would otherwise stay in a notebook.
 
-This is the **plateau**: hardware that has left the frontier and still has a working life ahead of it. While the boom bids up the memory and packaging needed for new chips, older ones lose their premium. Better software keeps finding more for them to do (<a class="xref" href="#appendix-h">Appendix H</a>).
+I call this the *plateau*. A chip has lost its place at the frontier and still has years of useful life ahead of it. <a class="xref" href="#appendix-h">What would you pay for those years?</a>
 
 <PullQuote>
 
@@ -87,19 +93,19 @@ The frontier gets more expensive faster than it gets universally better. The pla
 
 ## IV. A Backbone Waiting for Its Last Mile
 
-Between 1996 and 2001, telecom carriers laid millions of miles of long-haul fibre across the United States. WorldCom, Global Crossing, Qwest. The companies collapsed, and much of the fibre lay dark. Buyers inherited the cables for a fraction of what they had cost to lay.
+In the late 1990s, American carriers laid long stretches of optical fibre between cities. Then the telecom boom broke. WorldCom and Global Crossing went bankrupt. Much of the fibre lay dark.<sup><a href="#ref-fibre">[F]</a></sup>
 
 And then it became the spine of the internet.
 
-But it took twenty years. The fibre could carry the traffic long before most households could reach it. Dial-up gave way to broadband; copper gave way to fibre. Netflix and YouTube were waiting on that <a class="xref" href="#appendix-k">last mile</a>.
+A cable from one city to another could carry a film long before you could watch one at home. Light crossed the continent through glass while you waited for the dial-up modem to finish whistling. Netflix and YouTube were waiting on that <a class="xref" href="#appendix-k">last mile</a>.
 
-AI is building the same shape. The compute backbone stretches from Texas to the Gulf and, [when the land runs out, the sea](/essays/leviathan). The models are capable. Getting them into everyday work takes another kind of engineering.
+We've begun to build the same shape again. The backbone stretches from Texas to the Gulf and, [when the land runs out, the sea](/essays/leviathan). What connects it to the work you do?
 
-The last mile is trust made practical: a way to check the answer, see what happened, limit what the system may touch, and restore an earlier version when something goes wrong.
+The last mile is trust made practical. Can you check the answer, see what the machine did, limit what it can touch and put things back if it makes a mistake?
 
 Coding got there first because it already had compilers, linters, tests, and version control. They catch many errors in seconds and give each revision something to answer to. Other domains must build comparable checks around their own failures, regulations, and institutions.
 
-The reset may be quieter than the fibre crash. Hyperscalers can move older chips to other jobs inside the same company. Sovereign and enterprise buyers can hold them for years. As the timetable stretches, capacity loses its premium and reaches people who could never have paid the original price.
+The crash may be quieter this time. The biggest buyers can give a chip a cheaper job without ever selling it.
 
 <PullQuote>
 
@@ -111,30 +117,32 @@ Bubbles build infrastructure.
 
 ## V. From the Frontier to Ordinary Hands
 
-Follow a chip after it leaves frontier training. Inside a hyperscaler, it moves to inference, then ad ranking, then batch work. The silicon stays in the building while the cost of using it falls. Across company boundaries, the same migration becomes visible: in May 2026, Anthropic took over Colossus 1 while xAI moved frontier training to its newer facility (<a class="xref" href="#appendix-i">Appendix I</a>).<sup><a href="#ref-13">[13]</a></sup>
+Follow a chip after it leaves frontier training. First it answers questions. Later it ranks adverts, or spends the night working through a queue of jobs. The price of using it falls while the chip stays in the same rack.
+
+Sometimes an entire building finds a new tenant this way. In May 2026, Anthropic agreed to use all the computing capacity of <a class="xref" href="#appendix-i">Colossus 1</a>, the supercomputer built for xAI.<sup><a href="#ref-13">[13]</a></sup>
 
 <Figure
   src={caH100}
   alt="An NVIDIA HGX H100 board, eight gold-topped GPUs on a black baseboard, on a dark reflective surface"
-  caption="A Hopper-class accelerator. Hardware displaced from frontier training can still serve inference, simulation, and fine-tuning. Photo: NVIDIA."
+  caption="Eight H100 accelerators on a single board. After training comes the work of answering questions. Image by NVIDIA."
   wide={true}
 />
 
-Beyond the hyperscaler, regional clouds, universities, and industrial sites absorb another wave. Beyond them is a workstation in a research lab, a server in a small business, a machine in someone's home. The chip travels down in price and out into the world.
+Training a frontier model can take hundreds of megawatts behind one substation. A smaller job can use power already available in a laboratory, an office or a home. A university can afford to let a <a class="xref" href="#appendix-g">second-hand chip</a> sit idle between experiments.
 
-It finds power on a different scale. Frontier training needs hundreds of megawatts behind one substation. Smaller jobs can use spare capacity scattered through offices, laboratories, and existing datacentres. A new accelerator is too expensive to leave idle in a university rack. A written-down one can earn its keep there (<a class="xref" href="#appendix-g">Appendix G</a>). Even today, renting the same chip can cost up to ten times as much through a hyperscaler as through a specialist cloud (<a class="xref" href="#appendix-j">Appendix J</a>).
+The migration also shows up on a customer's bill. In the <a class="xref" href="#appendix-j">May 2026 comparison</a>, an hour on an H100 could cost nearly ten times as much through a large cloud provider as on a spot market, with very different promises about service.
 
-Older generations already serve years beyond their frontier lives. The bust scales a migration that is already happening. Sometimes the chip changes hands. Sometimes only the number on the customer's bill changes. Either way, someone gains access.
+Sometimes the chip changes hands. Sometimes only the number on the customer's bill changes. Either way, someone gains access.
 
 Liquidation makes headlines. Redistribution changes the world.
 
 ## VI. Stockfish for Everything
 
-The maximalist version of the AI story imagines one enormous model doing everything. A country of geniuses in a datacentre. A digital workforce replacing labour wholesale.
+What would you build with a roomful of those chips?
 
-Stockfish combines a neural evaluator with search. The network judges a position. The search tests what might follow. Move ordering, pruning, endgame tablebases, and statistical testing turn those parts into a formidable chess engine that runs on ordinary CPUs.<sup><a href="#ref-stockfish">[S]</a></sup> Learned judgement becomes reliable inside a system that constrains, tests, and corrects it.
+Consider Stockfish. Its neural network judges a position on the chessboard. Its search plays out what might follow. Tables give it exact answers to many endgames. The whole thing runs on an ordinary CPU.<sup><a href="#ref-stockfish">[S]</a></sup>
 
-Most economically useful AI will look the same.
+Most economically useful AI will look like this.
 
 <PullQuote>
 
@@ -142,15 +150,17 @@ The economy does not need one god-model. It needs a million Stockfishes.
 
 </PullQuote>
 
-Electricity gave us thousands of appliances, each turning the same current into a particular service: a cold room, a clean shirt, light to read by. AI will take a similar shape. A legal-review system helps someone follow a contract. A scheduling system helps a workplace organise its day. Each needs its own rules and tests. The model supplies judgement; the surrounding software gives it a job it can do reliably.
+Think of all the things we ask of the same electric current. A cold room. A clean shirt. Light to read by.
 
-The scaffolding also constrains failure. Permissions limit what an agent may touch. Logs record what it did. Rollback can restore software state, though it cannot undo every consequence in the world.
+Intelligence will take a similar shape. The same model can help a lawyer follow the obligations in a contract or a hospital draw up a roster. Each job has its own rules and its own ways to catch a mistake.
 
-A frontier model teaches a smaller model the job. A compiler, schema check, or domain scorer tests the result. The specialist inherits much of its teacher's accuracy at a fraction of the cost. This is what the older hardware will host.
+Suppose the machine gives a nurse a shift she can't work. You can roll the software back and put yesterday's roster on the screen. What about the message she received an hour ago, and the arrangements she's already made for her children?
 
-The frontier discovers capability. The plateau distributes it.
+The software needs to know who can change the roster and who can send it out. Someone has to be able to look back and see exactly what happened.
 
-Distillation makes models smaller. Quantisation lets them run with fewer bits. Better software extracts more useful work from the same silicon (<a class="xref" href="#appendix-e">Appendix E</a>).<sup><a href="#ref-15">[15]</a></sup> The chip sitting on a pallet, waiting for power, will have more it can do when it finally wakes.
+A large model can teach a smaller one a particular job. That's distillation. Quantisation lets the pupil run with fewer bits. Both can put the work <a class="xref" href="#appendix-e">within reach of older hardware</a>.<sup><a href="#ref-15">[15]</a></sup>
+
+By the time the chip on the pallet wakes, it has more to do.
 
 <PullQuote>
 
@@ -162,11 +172,11 @@ Hardware depreciates. Algorithms compound.
 
 ## VII. The Chip Ages. Its Uses Grow.
 
-For the first owner, time destroys value. For the second, it creates it. During the years a chip loses its frontier place, the world learns to run smaller models, cheaper inference, and useful work that did not exist when it was made.
+For the first owner, time destroys value. For the second, it creates it.
 
-The older chip needs to clear a practical threshold: the model fits in memory, answers quickly enough, and earns more than it costs to power. The frontier keeps the work that asks for more. The plateau serves the work that has enough.
+A school needs time to find out where a tutor helps, when it misleads a child and how a teacher can tell. While the school learns, engineers are finding cheaper ways to run the tutor.
 
-Institutions take years to absorb a new capability. A school has to learn where an AI tutor helps, how teachers will use it, and what to do when it misunderstands. While people are learning to trust and use a capability, industry keeps making that level of intelligence cheaper.
+One day the model fits in the memory of a machine the school already owns. It can keep up with a conversation. The school can afford to leave it on.
 
 <PullQuote>
 
@@ -174,28 +184,28 @@ Useful intelligence can outlive the hardware cycle that paid for it.
 
 </PullQuote>
 
-This is the intelligence endowment: capabilities that keep getting cheaper while we discover what to do with them. Each wave leaves more within reach. The endowment is practically inexhaustible.
+Each wave leaves an endowment of intelligence behind it. Better ways to do a job, available to the next person who needs them. The frontier discovers capability. The plateau distributes it.
 
 <span id="viii-the-intelligence-layer"></span>
 
 ## VIII. Intelligence Becomes Part of the World
 
-Every collapse in the price of computation has made room for uses that once cost too much. Business software. Video games. AI. Cheap bandwidth gave us streaming and video calls. Cheap intelligence will change what we think to ask of a machine.
+Cheap bandwidth gave us video calls. Cheap intelligence will change what we think to ask of a machine.
 
 In the laboratory, a search for a useful material can run while its researchers work on the next question. What used to be a study becomes a query. What used to be a query becomes a background process.
 
 A personal agent runs on your own device, without sending each question to a remote server. A child can ask a tutor the question that comes after the lesson, and the one after that.
 
-*[Create an Age of Wonders](/essays/create-an-age-of-wonders)* named this: intelligence as infrastructure.<sup><a href="#ref-16">[16]</a></sup> Refrigeration, plumbing, roads. Each began as an event and became part of the world, present and taken for granted. Compute is in the middle of that transition. Intelligence is following it.
+[Create an Age of Wonders](/essays/create-an-age-of-wonders) puts access at the centre of abundance.<sup><a href="#ref-16">[16]</a></sup> At its most complete, access is almost invisible. When you open the tap, how often do you think of the pipes?
 
 <Figure
   src={caDataCenter}
   alt="Rows of server racks in a datacentre lit in deep blue, receding into the dark"
-  caption="Compute cheap enough to become part of everyday life."
+  caption="Behind an answer that takes a moment, row upon row of machines."
   wide={true}
 />
 
-Paul David showed it took American factories forty years after electrification to put a motor on every machine. The productivity payoff arrived when the factories were rebuilt around what electricity could do.<sup><a href="#ref-17">[17]</a></sup> AI is at the start of the same long arc, on a faster clock.
+As Paul David showed, the great gains from electrifying factories came when people rebuilt the factory around what a motor could do. That took decades.<sup><a href="#ref-17">[17]</a></sup> AI is at the start of the same long arc, on a faster clock.
 
 The AI bubble is the price of making intelligence accessible.
 
@@ -205,35 +215,33 @@ The first financiers inherit the loss.
 
 <Share
   title="Computational Abundance"
-  description="The AI bubble is the installation phase of the intelligence grid. The crash will not destroy the grid. It will set the access price."
+  description="The first buyer pays for a frontier chip. What can the second buyer do with it?"
 />
 
 ---
 
 <CollapsibleAppendix title="Technical Appendix">
 
-*Key arithmetic and supporting data behind the quantitative claims in the essay body. Inline citations map to the reference section below.*
+*How much of the equipment already has power? What will it cost to run? And when does a second-hand chip become the better buy? The estimates below use the prices and plans available in 2026. All dollar amounts are US dollars.*
 
-### <span id="appendix-a" class="appendix-anchor"></span>A. AI Capex Aggregate, 2025–2026
+### <span id="a-ai-capex-aggregate-20252026"></span><span id="appendix-a" class="appendix-anchor"></span>A. Who Pays for the Buildout?
 
 *Technology platforms that once funded their own growth are borrowing to build physical infrastructure.*
 
-| Source | Figure | Period | Notes |
-|---|---|---|---|
-| Hyperscaler AI/cloud capex guidance (Microsoft, Alphabet, Meta, Amazon, Oracle, CoreWeave) | >\$700B aggregate | FY2026 plans | Industry sum from Reuters aggregation across hyperscaler guidance; Moody's projects ~\$820B in FY2027.<sup><a href="#ref-1">[1]</a></sup> |
-| Hyperscaler corporate bond issuance | \$121B (2025) → \$175B projected (2026) | Annual | Top-five U.S. hyperscalers; ~4× historical annual average. Amazon's \$54B March 2026 issuance was the company's largest ever debt transaction. Bank of America projection for 2026.<sup><a href="#ref-2">[2]</a></sup> |
-| AI venture funding | ~\$255B | Single quarter (Q1 2026) | PitchBook tracked quarterly deployment, exceeding the full 2025 total. Dominated by OpenAI (\$122B), Anthropic (\$30B), and xAI (\$20B) financings; excluding the top-five transactions, broader quarterly deal value contracts by 73%.<sup><a href="#ref-3">[3]</a></sup> |
-| U.S. datacentre investment | \$45.7B PE | FY2025 | S&P Global Market Intelligence; PE deployment represented 72% of \$63.35B total sector investment.<sup><a href="#ref-18">[18]</a></sup> |
+| Where the money goes | How much | What to notice |
+|---|---|---|
+| Capital spending by the largest cloud operators | Over \$700 billion forecast for 2026 | The IEA expects most of it to go towards new datacentres.<sup><a href="#ref-1">[1]</a></sup> |
+| US bonds issued by five large cloud operators | \$121 billion in 2025 | Four times the annual average for 2020–24. In March, Bank of America raised its forecast for 2026 to \$175 billion.<sup><a href="#ref-2">[2]</a></sup> |
+| Venture funding for AI | \$255.5 billion in the first quarter of 2026 | More than in all of 2025. OpenAI, Anthropic and xAI together raised \$172 billion.<sup><a href="#ref-3">[3]</a></sup> |
+| Private equity in US datacentre deals | \$45.7 billion in 2025 | One planned acquisition, Aligned Data Centers, accounted for \$40 billion.<sup><a href="#ref-18">[18]</a></sup> |
 
-Capex, debt issuance, venture funding, and private-equity deployment measure different cash flows. Read separately, they show how much money the buildout is drawing and where it comes from.
+A loan can pay for a datacentre. Counting the loan and the building as two investments would count the same money twice. The rows show different stages in the financing.
 
-Amazon's trailing-twelve-month free cash flow fell roughly 95% to \$1.2 billion in the same window it issued \$54 billion in bonds. Meta issued \$30 billion in October 2025. Alphabet issued \$32 billion in February 2026, including a rare 100-year bond. Oracle planned \$25 billion for 2026 against an upward-revised \$50 billion FY2026 capex guide.
+### <span id="b-energy-marginal-cost"></span><span id="appendix-b" class="appendix-anchor"></span>B. The Price of Gas Across an Ocean
 
-### <span id="appendix-b" class="appendix-anchor"></span>B. Energy Marginal Cost
+What would it cost to run the same gas plant in three markets? At the US average operating heat rate of 7,754 Btu per kilowatt-hour,<sup><a href="#ref-19">[19]</a></sup> a megawatt-hour takes 7.754 million Btu. Multiply that by the price assumptions below.<sup><a href="#ref-5">[5]</a></sup>
 
-Using the U.S. Energy Information Administration's 2024 average operating heat rate for natural gas-fired generation (7,754 Btu/kWh)<sup><a href="#ref-19">[19]</a></sup> and front-month gas prices in May 2026:<sup><a href="#ref-5">[5]</a></sup>
-
-| Hub | Front-month gas | Fuel-only generation cost | Multiple vs. Henry Hub |
+| Hub | Gas price scenario | Fuel-only generation cost | Multiple vs. Henry Hub |
 |---|---|---|---|
 | Henry Hub (U.S.) | \$2.83/MMBtu | ~\$22/MWh | 1.0× |
 | TTF (Europe) | ~\$17/MMBtu | ~\$132/MWh | ~6.0× |
@@ -241,60 +249,45 @@ Using the U.S. Energy Information Administration's 2024 average operating heat r
 
 For a continuously loaded 100 MW campus (8,760 hours per year = 876,000 MWh), the fuel-cost difference between Henry Hub and TTF is approximately \$96M/year. Delivered-power costs also include transmission, capacity charges, cooling, financing, and carbon costs.
 
-### <span id="appendix-c" class="appendix-anchor"></span>C. Named-Project Facility-Load Estimates
+### <span id="c-named-project-facility-load-estimates"></span><span id="appendix-c" class="appendix-anchor"></span>C. How Much Has Power?
 
-*Roughly a fifth of disclosed ordered load is plugged in.*
+In March 2025, Crusoe announced a 1.2 GW grid connection for the Abilene campus. The first two buildings had been designed for 206 MW between them. Construction began in June 2024. A year later those buildings had power and Oracle began delivering racks. By September, Crusoe reported that the first machines were training models and answering queries.<sup><a href="#ref-21">[21]</a></sup>
 
-| Project | Reported scale | Facility load | Confirmed energised |
-|---|---|---|---|
-| xAI Colossus 1 | 220,000+ Nvidia processors<sup><a href="#ref-20">[20]</a></sup> | ~290 MW (consistent with reported facility power) | ~290 MW; 300 MW expansion under build |
-| xAI Colossus programme | ~1,000,000 target | ~1.3 GW target (heuristic) | Partially built |
-| Oracle / OpenAI Abilene | 400,000 GB200-class<sup><a href="#ref-21">[21]</a></sup> | ~1.2 GW (facility design, per Oracle / Crusoe disclosure) | 2 of 8 buildings operational (~300 MW) |
-| DOE Solstice + Equinox | 110,000 Blackwell<sup><a href="#ref-22">[22]</a></sup> | ~140 MW (heuristic) | Equinox planned H1 2026 |
-| Meta roadmap 2025–2027 | "Multi-million" Blackwell/Rubin<sup><a href="#ref-23">[23]</a></sup> | Multi-GW | Undisclosed |
+A gigawatt can describe a connection, a collection of machines or the power they are drawing at this moment. Which one did the company announce?
 
-Use disclosed facility design power where available; elsewhere assume roughly 1.3 kW per accelerator. This heuristic estimates scale. The comparison concerns announced versus energised load.<sup><a href="#ref-24">[24]</a></sup>
+| Project | What was disclosed | What it measures |
+|---|---|---|
+| Abilene | 1.2 GW for the campus<sup><a href="#ref-21">[21]</a></sup> | Planned grid connection |
+| Colossus I and II | 1 GW at 31 March 2026<sup><a href="#ref-20">[20]</a></sup><sup><a href="#ref-24">[24]</a></sup> | Rated draw of the installed processors, excluding cooling and other building loads |
+| Colossus I | Over 300 MW and 220,000 processors in May 2026<sup><a href="#ref-13">[13]</a></sup> | Capacity offered to Anthropic, already part of the Colossus programme |
+| Solstice and Equinox | 110,000 Blackwell processors announced in 2025<sup><a href="#ref-22">[22]</a></sup> | Two planned US Department of Energy systems |
+| Meta | Millions of Blackwell and Rubin processors announced in 2026<sup><a href="#ref-23">[23]</a></sup> | A multi-year purchasing plan |
 
-Summed across the three projects with disclosed status (Colossus ~1.3 GW + Abilene 1.2 GW + DOE 0.14 GW), the order book implies ~2.6 GW of facility load. The mid-2026 energised share, Colossus 1 (~290 MW) plus Abilene 2-of-8 (~300 MW), totals ~0.6 GW.
+To find the share of a programme already in service, we need to compare the same measure at the same sites on the same date. Adding these announcements would even count Colossus I twice.
 
 ### <span id="appendix-d" class="appendix-anchor"></span>D. Energisation and Utilisation
 
-*Capacity must first receive power, then find useful work.*
+A power meter can tell us that a rack is drawing electricity. It cannot tell us whether anyone is getting an answer.
 
-The energisation and utilisation figures concern different samples and stages. They cannot be multiplied:
+Cast AI measured the use of processors in production Kubernetes clusters across three cloud providers, with GPU readings through April 2026. The average was 5% before Cast AI applied its own optimisations.<sup><a href="#ref-7">[7]</a></sup> A machine reserved for one large training run may be busy almost all the time. The question for a buyer is how often *their* work will keep the chip busy.
 
-- **Energisation share** describes ordered facility load that has been turned on. Source: public sample of named hyperscaler and sovereign projects in <a class="xref" href="#appendix-c">Appendix C</a>. Roughly a fifth of disclosed ordered load in the sample is plugged in.
-- **Utilisation share** describes the time-fraction of an active GPU spent on productive work. Source: Cast AI 2026 Kubernetes survey across AWS, Azure, and GCP enterprise clusters.<sup><a href="#ref-7">[7]</a></sup> Approximately 5% mean sustained.
+### <span id="e-cost-per-token-decline"></span><span id="appendix-e" class="appendix-anchor"></span>E. The Falling Price of an Answer
 
-Frontier training clusters likely run at much higher utilisation. The named projects cover only part of accelerator orders. Each sample exposes a different gap between purchased capacity and productive work.
+Hold the test score steady and ask how much a million tokens cost. For an MMLU score at the level of GPT-3.5, the price fell from \$20 in November 2022 to \$0.07 in October 2024, a drop of more than 280-fold. Across several tests and score thresholds, Epoch AI found a median annual drop of 50-fold, with wide variation.<sup><a href="#ref-15">[15]</a></sup>
 
-The Cast AI 2026 State of Kubernetes Optimization Report shows the broader pattern: 8% average sustained CPU utilisation, 20% memory utilisation, 69% CPU overprovisioning headroom, 79% memory overprovisioning headroom, and fewer than 2% of GPU workloads on spot instances, primarily because spot capacity was effectively unavailable at hyperscaler scale. Specialised clusters using GPU time-slicing and MIG partitioning sustain up to 49% GPU utilisation.
-
-### <span id="appendix-e" class="appendix-anchor"></span>E. Cost-Per-Token Decline
-
-*Training capex and inference opex have diverged by orders of magnitude.*
-
-Stanford HAI AI Index and Epoch AI compute-cost time series document a roughly 10× annual decline in inference cost at fixed capability level across the 2022–2026 window.<sup><a href="#ref-15">[15]</a></sup>
-
-GPT-3.5-equivalent capability cost ~\$20 per million tokens in late 2022 and ~\$0.07 per million tokens in late 2024, a roughly 280× reduction over two years. GPT-4 launched at \$30/\$60 per million input/output tokens. GPT-4o offered the same capability tier at \$3/\$10 per million eighteen months later. DeepSeek V3 entered at \$0.14 per million input tokens, undercutting GPT-4o by ~95%. Epoch AI reports a median annual decline of ~50× across the inference market.
-
-Hardware, better algorithms, competition from open weights, and a maturing software stack all reduce inference cost. Quantisation, distillation, sparsity, speculative decoding, KV-cache optimisation, MoE routing, FlashAttention, and compilers contribute. Software and competition account for much more of the headline decline than hardware alone.
-
-Large MoE training concentrates spending on synchronous power, interconnects, and coordination, with substantial instability risk. Memory-bound inference can use cheaper silicon, reading only the active experts per token. Appendix H examines where that advantage holds.
+A public price reflects competition as well as engineering. Distillation reduces the size of the model. Quantisation reduces the number of bits used to store each weight. A mixture of experts can leave most of its weights untouched for any one token. Which change helps an older chip depends on what slows it down. <a class="xref" href="#appendix-h">Appendix H</a> follows that question.
 
 ### <span id="appendix-f" class="appendix-anchor"></span>F. The Grid-Avoidance Tax
 
-Grid queues have encouraged on-site gas generation. In 2026, Blackstone Tactical Opportunities and Halliburton invested \$1 billion in VoltaGrid, supporting a 7.5 GW order book through 2030 and manufacturing capacity of up to 300 MW per month. Modular reciprocating engines and turbines promise power in months under simplified minor-source air permits.<sup><a href="#ref-4">[4]</a></sup> <sup><a href="#ref-25">[25]</a></sup>
+One way past the grid queue is to bring a generator to the site. In 2026, Blackstone and Halliburton invested \$1 billion in VoltaGrid, which reported a 7.5 GW order book through 2030.<sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-25">[25]</a></sup>
 
-Earlier power carries a recurring fuel cost.
-
-Thermal efficiency of a generator is the ratio of its electrical output to fuel input, conventionally expressed via the operating heat rate (Btu of fuel per kWh of electricity):
+What does the shorter wait cost in fuel? The heat rate, $\mathrm{HR}$, counts the Btu of gas burned for each kilowatt-hour of electricity. One kilowatt-hour contains 3,412 Btu, so the fraction of fuel energy converted to electricity is
 
 $$
 \eta = \frac{3{,}412.142}{\mathrm{HR}}
 $$
 
-Using the U.S. EIA's 2024 average tested heat rates by prime mover:<sup><a href="#ref-19">[19]</a></sup>
+The US Energy Information Administration reports tested heat rates by type of machine and the average operating rate across gas plants. These are its 2024 figures.<sup><a href="#ref-19">[19]</a></sup>
 
 | Generation class | Heat rate (Btu/kWh) | Thermal efficiency | Gas consumption (ft³/kWh) |
 |---|---|---|---|
@@ -305,19 +298,17 @@ Using the U.S. EIA's 2024 average tested heat rates by prime mover:<sup><a href=
 
 Gas consumption assumes approximately 1,027 Btu per cubic foot of pipeline natural gas.
 
-The combined-cycle plant captures exhaust heat through a steam turbine. Modular simple-cycle and reciprocating units trade that recovery for speed and simpler installation. In the table above, the simple-cycle turbine consumes roughly 45.7% more natural gas per kWh than the combined-cycle plant, and emits CO₂ in direct proportion.
+A combined-cycle plant runs a second turbine on steam raised with heat from the first. A simple-cycle turbine forgoes that second use of the fuel. On these figures it burns 45.7% more gas for the same electricity.
 
-The 45.7% additional fuel is the grid-avoidance tax: a recurring premium for installing simple-cycle power sooner.
+Where gas costs six to seven times as much as at Henry Hub, that extra fuel lifts the bill to roughly nine to ten times the cost of fuelling a combined-cycle plant at Henry Hub prices. The premium applies to the fuel alone.
 
-The tax compounds the regional cost spreads of <a class="xref" href="#appendix-b">Appendix B</a>. Where imported gas already costs six or seven times the Henry Hub price, a simple-cycle installation can run at nine to ten times the fuel cost of a Henry Hub combined-cycle plant. Getting power sooner means burning more fuel for every computation.
+### <span id="g-slot-density-the-opex-paradox-and-the-migration-path"></span><span id="appendix-g" class="appendix-anchor"></span>G. Where an Older Chip Can Earn Its Keep
 
-### <span id="appendix-g" class="appendix-anchor"></span>G. Slot Density, the OpEx Paradox, and the Migration Path
+Why give a scarce power connection to an older chip, even a free one, if a new chip earns more from every watt?
 
-If every powered slot were equally scarce, its operator would choose the newest, most efficient chip. Even free older hardware would carry the opportunity cost of displacing that chip. This is the **OpEx versus slot paradox**.
+The answer depends on where the socket is. A university laboratory might have spare power for a rack. A training run that needs hundreds of megawatts in one place cannot use it. A scientist testing a new material can.
 
-**Contiguous power is scarce.** Synchronous training needs hundreds of megawatts or gigawatts at one permitted site, with cooling, deep networking, and experienced operators. Transformer queues, substation permits, and grid connections restrict the supply.
-
-**Smaller powered sites are widespread.** Colocation facilities, university and sovereign clusters, industrial sites, laboratories, offices, and homes have fragmented capacity. Some can host useful work without expanding the grid.
+These are illustrative orders of magnitude for the sites available to each kind of work.
 
 | Slot tier | Power density | Site count (order of magnitude) | Workload type | Binding constraint |
 |---|---|---|---|---|
@@ -325,185 +316,156 @@ If every powered slot were equally scarce, its operator would choose the newest,
 | Plateau | 1 MW – 100 MW distributed | thousands | Inference, fine-tuning, batch, simulation | Existing colocation, sovereign, and enterprise capacity |
 | Edge | 0.5 kW – 1 MW fragmented | millions | Local inference, agents, batch | Wall socket, room cooling, residential grid |
 
-At a \$30,000–40,000 purchase price, an accelerator needs high utilisation and valuable work. Running a new chip at 15% utilisation in a 50 kW office slot can be uneconomic.
+An office using a chip for a few hours a day may never recover a \$30,000–40,000 purchase. At a much lower price, the same few hours can pay for the machine.
 
-Depreciation lowers the utilisation needed to repay the purchase. A written-down chip can earn its place at 20% utilisation in a smaller slot that could not justify new hardware. Migration can open previously uneconomic sites as well as replace chips in existing ones.
-
-A **follow-the-sun virtual cloud** could route latency-tolerant inference, fine-tuning, batch processing, and simulation to regions with cheap energy. Such work can use distributed capacity without a synchronous gigawatt-scale interconnect.
-
-Verification in decentralised multi-tenant systems and WAN bandwidth remain constraints. Cheap hardware and available power create an incentive to solve them; the thesis does not assume they are already solved.
+Some work can travel. A simulation that only needs to finish by morning could follow the Sun to a region with cheap afternoon power. The data must get there in time, other tenants' work must stay private and the customer needs a way to check the result.
 
 ### <span id="appendix-h" class="appendix-anchor"></span>H. The Plateau Crossover
 
-The crossover occurs when depreciation compensates for lower performance on the dimension a workload needs. Begin with purchase cost, then add software compatibility, memory fit, and operation.
+Suppose a laboratory can buy a used H100 for \$15,000 or a new B200 for \$40,000. Which gives the scientist more experiments for the money?
 
-**Definitions.** Four rates describe hardware growth, software improvement, depreciation, and workflow discovery; $\mu$ corrects for architectural incompatibility:
+First find out what the experiment spends its time doing. A chip can be quick at arithmetic and spend most of the day waiting for data. Compare the two machines on the resource the job needs most.
 
-| Symbol | Quantity | Value or assumption | Source |
-|---|---|---|---|
-| $g_q$ | Annual frontier hardware capability growth **per chip**, on the binding dimension (FLOPS/chip, GB/s/chip, FLOPS/W, etc., **not** capability-per-dollar) | Per-chip values from H100 SXM5 → B200 SXM, 3-yr annualised: ~1.31× (FP16/BF16 throughput); ~1.34× (memory bandwidth); ~1.34× (memory capacity, 80→192 GB); ~1.47× (FLOPS/W); ~1.65× (FP8 throughput) | Nvidia published specs; per-chip values, not per-dollar |
-| $r_s$ | Annual software-efficiency multiplier at fixed capability | ~50× (inference cost-per-token); ~3× (pre-training compute-per-capability) | Stanford HAI AI Index; Epoch AI |
-| $\delta$ | Annual secondary-market capital cost decay | ~0.25 (used H100 SXM5: ~\$35K new 2023 → ~\$15K used mid-2026) | Industry pricing |
-| $\mu(t,\tau) \geq 1$ | Architectural divergence penalty (software gains hard-coded to new silicon that does not backport cleanly) | Modest for FP16/FP8 inference; significant for FP4 and the latest attention/decoding kernels | ISA differences |
-| $\beta \geq 0$ | Workflow-discovery recursion rate (AI-assisted engineering productivity feedback) | Empirically positive; bounded above by deployment friction | This essay |
+| Symbol | Meaning |
+|---|---|
+| $Q_0$, $P_0$ | The older chip's original capability and launch price |
+| $g_q$ | Annual multiplier in that capability per new chip, such as memory bandwidth |
+| $\delta$ | Fraction of resale value lost each year |
+| $E(t)$ | Useful work the software at time $t$ gets from a unit of hardware capability |
+| $\tau$ | Age of the older chip in years |
 
-Use **physical capability per chip** for $g_q$; prices enter separately. Epoch's roughly 1.37× annual FLOP/s-per-dollar improvement combines per-chip capability and launch prices. Substituting it for $g_q$ would count price twice. Each workload needs its own binding dimension.
-
-**The CapEx Crossover Identity.** Let $\tilde{C}(t, \tau)$ denote useful capability per dollar of a chip purchased used at time $t$, with age $\tau$:
+**What the purchase buys.** After $\tau$ years the chip retains $(1-\delta)^\tau$ of its original price. Its useful capability per dollar is
 
 $$
 \tilde{C}(t, \tau) = \frac{Q_0 \cdot E(t)}{P_0 \cdot (1-\delta)^\tau}
 $$
 
-where $Q_0$ is the chip's physical capability on the binding dimension (fixed at manufacture) and $E(t)$ is the contemporary software multiplier. A new frontier chip at time $t$—assuming approximately stable launch prices across generations (the $p_F$ correction is treated below)—has capability $Q_0 \cdot g_q^\tau$ and price $P_0$:
+For now, suppose each generation launches at the same price and both chips can run the same software. The new chip buys
 
 $$
 \tilde{C}_F(t) = \frac{Q_0 \cdot g_q^\tau \cdot E(t)}{P_0}
 $$
 
-The software multiplier $E(t)$ benefits both equally and cancels in the ratio. The structural factor—the **CapEx Crossover Identity**—is:
+Divide one by the other. The software improvement cancels, leaving a race between two rates.
 
 $$
 \boxed{\frac{\tilde{C}(t, \tau)}{\tilde{C}_F(t)} = \frac{1}{[g_q \cdot (1-\delta)]^\tau}}
 $$
 
-When $g_q(1-\delta) < 1$, plateau hardware delivers more useful capability per dollar than frontier hardware on the binding dimension, with an exponentially growing advantage in $\tau$. This is a CapEx-only object. Operating costs enter in §H.5 below.
-
-**The threshold condition.**
+For any age $\tau>0$, the older chip buys more capability per dollar when the ratio exceeds one. That happens when
 
 $$
 g_q \cdot (1-\delta) < 1 \iff \delta > \frac{g_q - 1}{g_q}
 $$
 
-The secondary market must reprice faster than per-chip frontier capability advances on the dimension at hand. The condition is dimension-specific:
-
-| Binding capability dimension (per chip, H100→B200, 3-yr annualised) | $g_q$ | Threshold $\delta^*$ | Observed $\delta$ | Identity fires? |
-|---|---|---|---|---|
-| FP16/BF16 throughput per chip | 1.31 | 0.24 | 0.25 | Yes (marginal) |
-| Memory bandwidth per chip | 1.34 | 0.25 | 0.25 | Yes (marginal) |
-| Memory capacity per chip | 1.34 | 0.25 | 0.25 | Yes (marginal) |
-| FLOPS per Watt per chip | 1.47 | 0.32 | 0.25 | No |
-| FP8 throughput per chip | 1.65 | 0.39 | 0.25 | No |
-
-At the rounded reference values, the purchase-cost advantage is marginal on bandwidth, capacity, and FP16/BF16 throughput. FP8 and FLOPS/W favour newer silicon. Rising launch prices change those thresholds.
-
-**The launch-price correction.** Flagship retail prices have risen at $p_F \approx 1.05$/yr (H100 SXM5 ~\$30–35K in 2023, B200 SXM ~\$40K in 2025). Including this in the derivation: a plateau chip launched $\tau$ years ago had launch price $P_0/p_F^\tau$, and its used price today is $(P_0/p_F^\tau)(1-\delta)^\tau$. The full identity:
+**What if new chips get dearer?** Let $p_F$ be the annual multiplier in launch prices. A chip that cost $P_0$ at launch now competes with one priced at $P_0\,p_F^\tau$. The ratio becomes
 
 $$
 \frac{\tilde{C}(t, \tau)}{\tilde{C}_F(t)} = \left[\frac{p_F}{g_q(1-\delta)}\right]^\tau
 $$
 
-with crossover condition:
+As the launch price rises, the older chip needs a smaller discount to win.
 
 $$
 \delta > \frac{g_q - p_F}{g_q}
 $$
 
-Rising launch prices lower the depreciation threshold:
+**How close is the decision?** Compare two generations three years apart. At a given rate $g_q$, the last two columns give the annual price decline the older chip must beat. A 25% decline just misses the bandwidth threshold at flat launch prices and clears it if new prices rise by 5% a year.
 
-| Binding capability dimension | $g_q$ | Threshold $\delta^*$ ($p_F = 1.05$) | Observed $\delta$ | Identity fires? |
-|---|---|---|---|---|
-| FP16/BF16 throughput per chip | 1.31 | 0.20 | 0.25 | Yes |
-| Memory bandwidth per chip | 1.34 | 0.22 | 0.25 | Yes |
-| Memory capacity per chip | 1.34 | 0.22 | 0.25 | Yes |
-| FLOPS per Watt per chip | 1.47 | 0.29 | 0.25 | No (marginal) |
-| FP8 throughput per chip | 1.65 | 0.36 | 0.25 | No |
+| Capability | Annual multiplier | Flat launch price | Price rising 5% a year |
+|---|---:|---:|---:|
+| FP16, BF16 or FP8 peak throughput | 1.315 | 24.0% | 20.2% |
+| Memory bandwidth | 1.337 | 25.2% | 21.4% |
+| Memory capacity | 1.310 | 23.7% | 19.9% |
+| Peak FP8 throughput per rated watt | 1.168 | 14.4% | 10.1% |
+| Faster improvement, illustrative case | 1.47 | 32.0% | 28.6% |
+| Faster improvement, illustrative case | 1.65 | 39.4% | 36.4% |
 
-Rising launch prices strengthen the first three comparisons. FP8 and FLOPS/W still favour the frontier at these assumptions.
+The first four rows use NVIDIA's SXM figures.<sup><a href="#ref-gpu">[GPU]</a></sup> Take the cube root of each ratio. Bandwidth goes from 3.35 to 8 TB/s and memory from 80 to 180 GB. At matched sparsity, FP8 rises from 3,958 to 9,000 TFLOP/s per chip, with half those rates at FP16 and BF16. Maximum rated power rises from 700 to 1,000 W. These peaks describe hardware. Use measured power and throughput for an electricity bill.
 
-**Numerical validation.** For mid-2026 used H100 (\$15K, 3.35 TB/s, age 3 yr) versus new B200 (\$40K, 8.0 TB/s, retail) on memory bandwidth, the full identity predicts:
+The last two rows ask how fast the frontier would have to move to leave the older chip behind. A 25% annual fall in resale value loses both races.
+
+**Check against prices.** Use \$35,000 at launch and \$15,000 three years later for the H100, and \$40,000 for a new B200. These are illustrative prices. The first pair implies about 24.6% annual depreciation. The two launch prices imply a rise of about 4.6% a year. Substituting the full three-year ratios avoids rounding a close result.
 
 $$
-\frac{\tilde{C}_P}{\tilde{C}_F} = \left[\frac{p_F}{g_q(1-\delta)}\right]^\tau = \left[\frac{1.05}{1.34 \times 0.753}\right]^3 = \left[\frac{1.05}{1.009}\right]^3 = (1.041)^3 \approx 1.12
+\frac{\tilde{C}_P}{\tilde{C}_F} = \left[\frac{p_F}{g_q(1-\delta)}\right]^\tau = \frac{40/35}{(8/3.35)(15/35)} \approx 1.12
 $$
 
-The annualised prediction is about 12%; Table H.2 gives 11.5% directly (0.223 versus 0.200 GB/s per dollar). These are two calculations of the same price-to-bandwidth comparison. The next question is how much capability the job needs.
+The used chip buys about 12% more memory bandwidth per dollar. Will that help this experiment?
 
-**H.1: Log capability scaling.** Inference benchmark scores scale approximately as $\beta_K \log_{10}(\text{compute})$. A 4× FLOPS deficit corresponds to a benchmark gap of roughly 3–5 percentage points on MMLU, GPQA, or HumanEval at current scale. Many useful workloads have a capability threshold: a customer-support router designed around 85% intent-classification accuracy can buy the cheapest model that clears it. As $E(t)$ grows, older hardware clears more of those thresholds.
+**H.1. How good must the answer be?** Suppose each tenfold increase in computation buys another $\beta_K$ points on a test. Multiply the computation by $r$ and the gain is $\beta_K \log_{10} r$ points. A company routing support requests might need 85% accuracy. Once two models clear that mark, the company can choose the cheaper one. Better software can bring the older chip across that line.
 
-**H.2: Memory-bound, not compute-bound.** Autoregressive LLM inference is memory-bandwidth-bound, not FLOPS-bound. The relevant cap-per-dollar metric is bandwidth per dollar:
+**H.2. What keeps the chip waiting?** When a model generates one token at a time for a small number of users, reading its weights can take longer than the arithmetic. Here is the bandwidth comparison in full.
 
 | Hardware | State | Price | HBM bandwidth | GB/s per \$ |
 |---|---|---|---|---|
 | H100 SXM5 | Retail (2023) | \$35,000 | 3.35 TB/s | 0.096 |
-| H100 SXM5 | Used (mid-2026) | \$15,000 | 3.35 TB/s | **0.223** |
+| H100 SXM5 | Used (mid-2026) | \$15,000 | 3.35 TB/s | 0.223 |
 | B200 SXM | Retail (mid-2026) | \$40,000 | 8.0 TB/s | 0.200 |
 
-Used H100 delivers ~12% more memory bandwidth per dollar than a new B200 at retail. The B200's structural advantages—192 GB VRAM, 4× FP8 throughput, NVLink 5 at 1.8 TB/s—bind on training workloads with synchronous gradient sync and on models exceeding 80 GB. Most production inference exhibits neither. Plateau hardware does not beat frontier globally. It beats frontier on the dimensions that govern specific deployment workloads.
+Change the work and the answer can change. Training together across many chips puts a premium on the links between them. A model too large for one H100 may fit a single B200.
 
-**Latent recursion.** Research architectures such as COCONUT, looped transformers, and HRM/TRM reuse a small block across reasoning steps. Greater depth without proportionally more weights could help older chips clear H.1's capability thresholds.
+**What if the model thinks for longer?** Research designs such as COCONUT, looped transformers and HRM/TRM reuse part of a model across successive steps. A small set of weights can then support more reasoning. Where those weights live matters.
 
-A fixed latent state with a flat KV cache shifts the constraint towards serial latency and compute efficiency. Sparse routing, proposed as a remedy for representation collapse in dense looped blocks, can instead require repeated HBM reads. These regimes favour different hardware.
+I expect two designs to diverge. A frontier machine that keeps the working set close to its processors will benefit from faster arithmetic and short waits between steps. A smaller mixture of experts that repeatedly fetches different weights from memory may still reward the chip with more bandwidth per dollar. Time spent moving weights will tell the two apart.
 
-The proposed frontier core keeps a compact working set near compute, following the Groq/Cerebras direction. A distilled, weight-streaming MoE descendant may remain limited by memory bandwidth per dollar. The first favours new hardware; the second can favour the plateau.
-
-This is a predicted architecture split, not an established production trend. Test each design by the resource its workload makes scarce.
-
-**H.3: Architectural Divergence Penalty.** Software gains need not transfer equally. Blackwell's native FP4 and newer memory hierarchies can leave Hopper paying an emulation or compatibility cost. Let $\mu(t,\tau)\geq1$ represent that penalty:
+**H.3. Can it run the software?** Suppose the new chip can use a faster number format such as FP4 while the older one must emulate it. Let $\mu(t,\tau)\geq1$ measure the resulting penalty. Returning to equal launch prices gives
 
 $$
 \frac{\tilde{C}(t, \tau)}{\tilde{C}_F(t)} = \frac{1}{\mu(t, \tau) \cdot [g_q \cdot (1-\delta)]^\tau}
 $$
 
-$\mu$ offsets the depreciation advantage. The penalty is expected to be modest for portable FP16/BF16/FP8 inference and larger for newer formats. Sustained lockout across useful workloads would defeat the migration thesis; distillation, quantisation, and portable kernels work against it.
+The larger $\mu$ grows, the more resale prices must fall. I expect a small penalty for portable FP16, BF16 and FP8 code. If successive software releases shut older chips out of most useful work, the migration thesis fails.
 
-**H.4: VRAM step-function.** A 70B-parameter model at FP8 occupies ~70 GB before KV cache. On H100 (80 GB), it fits with little headroom and typically requires two-GPU tensor-parallel configurations, introducing all-reduce communication overhead of 9–23% of end-to-end decoding latency. On H200 (141 GB) or B200 (192 GB), the same model fits single-GPU with concurrent KV caches and no TP penalty. The CapEx identity assumes capability decays smoothly. In reality, model-fit thresholds create non-linear cliffs. Plateau hardware wins inside the cliff and loses outside it. The migration thesis holds because most production workloads fit inside the cliff for previous-generation hardware, even as frontier *training* requires the next cliff.
+**H.4. Will it fit?** At one byte per weight, a 70-billion-parameter model needs about 70 GB before it stores a conversation. An 80 GB H100 has little room left. A busy service may have to split the model over two chips and pay for communication at every step. A 141 GB H200 or 180 GB B200 has more room for simultaneous users. A single extra chip can swallow the saving.
 
-**H.5: The Economic Crossover (OpEx-extended).** The first identity compares purchase costs. The full comparison also needs running costs. For a workload meeting a common quality threshold, define amortised capital cost per useful operation as $A(\tau, t, s, w)$ and operating cost per useful operation as $O(\tau, t, s, w)$, where $s$ indexes the slot and $w$ the workload. Economic capability per dollar:
+**H.5. What does a useful operation cost?** Compare machines that meet the same quality and speed requirements, fit the model and support its software. Divide each machine's purchase cost over its working life by the useful work it does. Call that cost per operation $A$. Call the running cost per operation $O$. Both depend on age $\tau$, time $t$, site $s$ and workload $w$. A dollar buys
 
 $$
 \tilde{C}_{\text{econ}}(\tau, t, s, w) = \frac{1}{A(\tau, t, s, w) + O(\tau, t, s, w)}
 $$
 
-Both costs are in dollars per useful operation, so their reciprocal gives useful operations per dollar. Throughput, software efficiency, architectural penalties and utilisation already enter the allocation of those costs over useful work. The comparison includes only configurations where the model clears the capability threshold, fits in memory, and has software support.
+An idle machine spreads its costs over fewer answers. That is how utilisation enters the price.
 
-Electricity sets one operating floor. For a matched workload and accounting interval, revenue per token below the electricity cost per token cannot cover even that part of the running cost:
+Will the customer even cover the electricity bill? Measure average IT power $P_{\mathrm{IT,kW}}$ in kilowatts and average output $\mathrm{TPS}$ in tokens per second over the same interval, including idle hours charged to the job. Multiply the power by the facility's power usage effectiveness $\mathrm{PUE}$ and its price of electricity $P_{\text{elec,site}}$ in dollars per kWh. Divide by the tokens produced in an hour.
+
+Revenue per token $R_{\text{token}}$ falls short when
 
 $$
 R_{\text{token}} \;<\; \frac{\mathrm{PUE} \cdot P_{\mathrm{IT,kW}} \cdot P_{\text{elec,site}}}{3600 \cdot \mathrm{TPS}}
 $$
 
-Here $R_{\text{token}}$ is in \$/token, $P_{\mathrm{IT,kW}}$ is average IT power allocated to the workload in kilowatts, $\mathrm{PUE}$ allocates facility overhead, and $P_{\text{elec,site}}$ is the site's electricity cost in \$/kWh. Power and token throughput $\mathrm{TPS}$ must cover the same interval, including any idle energy charged to the workload. Thermal design power can serve as a planning proxy; measured operating draw closes the comparison. The factor of 3600 converts hours to seconds.
-
-*Sanity check.* A workload averaging 1 kW of IT power at $\mathrm{PUE} = 1.2$, \$0.10/kWh electricity, and 100 TPS yields:
+For a job averaging 1 kW at 100 tokens per second, with $\mathrm{PUE}=1.2$ and electricity at \$0.10/kWh, the cost is
 
 $$
 \frac{(1.2)(1)(0.10)}{3600 \cdot 100} \;\approx\; 3.3 \times 10^{-7} \; \text{\$/token}
 $$
 
-—or roughly \$0.33 per million tokens for electricity alone.
+That's \$0.33 per million tokens for electricity alone. How much of the <a class="xref" href="#appendix-f">extra cost of on-site generation</a> reaches the customer depends on the tariff.
 
-The heat-rate penalty in <a class="xref" href="#appendix-f">Appendix F</a> raises the fuel needed per kilowatt-hour. It multiplies the fuel component of generation cost, not an entire utility tariff. Grid charges, fuel prices, plant costs and utilisation determine the actual site comparison. This is the link to plateau migration: written-down silicon still needs an affordable place to work. A university cluster, enterprise datacentre or regional cloud can offer one; its electricity bill and workload decide.
+**H.6. Can the machines improve their own tools?** I expect cheaper computing to help engineers adapt more software to the hardware at hand. Call the strength of this feedback $\beta$. My wager is that $\beta>0$. The purchase comparison above works even when it is zero.
 
-**H.6: The workflow-discovery recursion.** AI-assisted engineering can accelerate $E(t)$ by adapting software to available hardware. The prediction is $\beta>0$. The purchase-cost identity itself depends on shared software gains cancelling, rather than on their growth rate.
-
-A stronger illustrative result follows if engineering throughput $L(t)$ scales with deployed plateau intelligence, $L(t) = L_0 \cdot E(t)$. Define the rate of software-efficiency improvement as:
+To see how far that wager could reach, suppose engineering output $L(t)$ grows with software efficiency, $L(t)=L_0 E(t)$. Measure both relative to fixed reference levels. Let $\alpha_0$ be the underlying rate of improvement. Suppose
 
 $$
 \frac{d \log E}{dt} = \alpha_0 + \beta \log L(t)
 $$
 
-Substituting the recursion and solving the resulting linear ODE in $u = \log E$:
+Substitute for $L(t)$ and the equation is linear in $\log E$. For $\beta>0$, write $E_* = e^{-\alpha_0/\beta}/L_0$ and $b = \log(E(0)/E_*)$. The solution is
 
 $$
-E(t) = E_\infty \cdot \exp\!\big(A \, e^{\beta t}\big)
+E(t) = E_* \cdot \exp\!\big(b \, e^{\beta t}\big).
 $$
 
-This illustrative double exponential suggests how software feedback might accelerate adoption. Verification, testing, integration, and organisational change constrain it. It is not a forecast; the weaker prediction is positive feedback.
+For positive $b$ this gives double exponential growth. In practice, people still have to test each change, fit it into existing systems and learn to use it. I'm betting on the direction of the feedback. Its rate is an open question.
 
-**H.7: Frontier slowdown.** The $g_q$ values above assume the frontier continues to compound at recent rates. Three constraints suggest the rate may not hold indefinitely.
+**H.7. What if the frontier slows?** A smaller $g_q$ lowers the depreciation threshold. Compare years with years. A twofold gain over a release cycle means something quite different if releases are a year apart or five. Slower improvement gives existing hardware more time. Faster improvement gives it new capabilities to inherit through distillation.
 
-Moore's law has stalled at the device level. The frontier still compounds, but through capital intensity, packaging innovation, and system-scale engineering rather than transistor scaling. Hyperscaler AI spending exceeds \$700 billion in 2026.<sup><a href="#ref-1">[1]</a></sup> Frontier training compute has grown ~5×/year since 2020, but hardware FLOP/\$ has improved only ~1.37×/year. Capability appears to scale approximately logarithmically with compute on standard benchmarks, so each additional order of magnitude buys a roughly fixed absolute increment, not a proportional one.
+**H.8. What if the boom raises the price of parts?** Memory, advanced packaging and network equipment can all raise the launch price of the next machine.
 
-**Slower frontier growth lowers the threshold.** The illustrative $g_q=2.0$ per-release case and $g_q\approx1.15$ annual case use different intervals; comparisons must match them to depreciation. Continuing progress supplies new capabilities to distil. Slower progress can extend the useful life of existing capabilities.
+Epoch AI estimates that memory and advanced packaging account for about two-thirds of the variable cost of making a B200.<sup><a href="#ref-26">[26]</a></sup> SemiAnalysis expects pressure on memory supplies through 2027.<sup><a href="#ref-27">[27]</a></sup> In the faster-growth example with $g_q=1.47$, raising $p_F$ from 1.05 to 1.08 lowers the threshold from 28.6% to 26.5%. Even then, 25% a year is too little.
 
-**H.8: Boom-driven input-cost inflation.** Scarce HBM, packaging, substrates, networking, and power delivery raise new-hardware costs. The launch-price factor $p_F$ carries that pressure into the crossover.
-
-Epoch AI's teardown places B200 module production cost at roughly \$5,700–7,300, with HBM and advanced packaging accounting for ~two-thirds of variable unit cost.<sup><a href="#ref-26">[26]</a></sup> SemiAnalysis estimates memory could rise to ~30% of hyperscaler AI data-centre capex in 2026, up from ~8% in 2023–2024, with HBM undersupplied through 2027.<sup><a href="#ref-27">[27]</a></sup> If boom-driven inflation pushes $p_F$ from 1.05 to 1.08 over the next two generations, the threshold on FLOPS/W (currently failing at 0.29 against observed $\delta = 0.25$) drops to ~0.26, on the cusp of firing. The wedge does not need the frontier to slow—only to keep getting more expensive.
-
-**Committed supply.** Order books extend through Rubin and Rubin Ultra in 2027–2028 and Feynman in 2028–2029. The thesis expects a bust to reprice that committed pipeline faster than it changes delivery schedules. New and pre-ordered generations face the same slot economics.
-
-**Three depreciation regimes.** The identity rests on distinguishing three depreciation rates that, in AI hardware, move at different speeds:
+**What does it mean for a chip to be obsolete?** Orders placed before a downturn may continue to arrive after prices fall. Each chip faces three different clocks.
 
 | Regime | Driven by | Timescale | What it means |
 |---|---|---|---|
@@ -511,51 +473,41 @@ Epoch AI's teardown places B200 module production cost at roughly \$5,700–7,30
 | Capability obsolescence | Software stack abandonment, physical failure | 5–10 years | Chip cannot run any useful workload |
 | Economic obsolescence | OpEx vs revenue (slot $s$, workload $w$, site electricity cost) | Set by slot, workload, and electricity price | Output worth less than operating cost |
 
-**Three empirical tests.** Keep the dates and observations distinct:
+**Three tests of the prediction**
 
-**Resale, end-2027.** B200 SXM should clear at \$22–28K, consistent with roughly 25–35% annual depreciation over two to three years. Prices above \$35K into 2028 would contradict the predicted repricing mechanism and its empirical crossover.
+**Resale, end of 2027.** I expect a used B200 SXM to sell for \$22,000–28,000. Prices above \$35,000 into 2028 would count against the repricing on which the argument depends.
 
-**Deployment, end-2028.** Hopper and early Blackwell should carry the largest share of useful AI work, assessed through tokens, queries, decisions, and dollars saved. A majority remaining on contemporary frontier silicon would defeat the workload prediction.
+**Deployment, end of 2028.** I expect Hopper and early Blackwell to do the largest share of useful AI work. Count tokens, queries, decisions and dollars saved separately. If most of the work still runs on the newest chips, this prediction fails.
 
-**Access pricing, end-2028.** The hyperscaler/specialist spread on identical H100/H200 hardware should remain wide or widen from a current maximum near 10×. Convergence below approximately 2× would defeat the predicted separation of premium access from the cheaper substrate, and the associated revenue/workload-share claim. Check public prices monthly. <a class="xref" href="#appendix-j"><a class="xref" href="#appendix-j">Appendix J</a></a>
-
-Where repricing survives compatibility penalties and running costs, the second buyer inherits useful capacity at a price the first buyer could not obtain.
+**Access, end of 2028.** I expect a large gap to persist between the most expensive and cheapest ways to rent the same chip. A sustained spread below twofold would overturn that prediction. <a class="xref" href="#appendix-j">Appendix J</a> sets out the comparison.
 
 ### <span id="appendix-i" class="appendix-anchor"></span>I. The Cascade in Progress
 
-Older generations already serve different kinds of work at different prices. A bust makes that migration larger and more visible.
+*Working estimates for mid-2026. The prices illustrate what a later buyer might pay. Public listings tell us little about the final price of a used chip.*
 
-**Generation-by-generation status, mid-2026.**
-
-| Generation | Launch | Launch price (top SKU) | Secondary clearing (mid-2026) | Current production role |
+| Generation | Introduction | Assumed new price | Assumed resale price | Example use |
 |---|---|---|---|---|
-| Turing T4 | 2018 | ~\$2,500–10,000 depending on SKU | ~\$1,500–2,500 | Default inference on AWS g4dn, GCP equivalent SKUs; embeddings, ranking, smaller-model serving across enterprise |
-| Ampere A100 | 2020 | ~\$15,000–20,000 (40 / 80 GB SXM4) | ~\$5,000–8,000 | Primary production workload on AWS p4d, Azure ND A100, GCP a2; substantial share of enterprise AI inference globally |
-| Hopper H100 | 2022/2023 | ~\$30,000–35,000 (SXM5) | ~\$15,000 (per <a class="xref" href="#appendix-h">Appendix H</a>) | Current workhorse; frontier-adjacent; per Table H.2 already trades at higher memory-bandwidth-per-dollar than new B200 retail |
-| Hopper H200 | 2024 | ~\$30,000–40,000 (limited disclosed) | Limited secondary supply | Current production tier; increasingly inference-priced as Blackwell capacity ramps |
-| Blackwell B200 | 2024/2025 | ~\$40,000 | Negligible secondary supply | Current frontier tier; first observable depreciation cycle still 12–24 months ahead |
+| Turing T4 | 2018 | ~\$2,500–10,000 depending on SKU | ~\$1,500–2,500 | Inference on AWS G4dn, embeddings and ranking |
+| Ampere A100 | 2020 | ~\$15,000–20,000 (40 / 80 GB SXM4) | ~\$5,000–8,000 | Training and inference on AWS P4d, Azure ND A100 and Google A2 |
+| Hopper H100 | 2022/2023 | ~\$30,000–35,000 (SXM5) | ~\$15,000 | Training and inference. See H.2 for the bandwidth comparison. |
+| Hopper H200 | 2024 | ~\$30,000–40,000 (limited disclosed) | — | Memory-intensive inference |
+| Blackwell B200 | 2024/2025 | ~\$40,000 | — | Training and inference |
 
-**Cloud SKU repricing as the dominant migration channel.** Public AWS pricing data shows g4dn (T4) on-demand prices have fallen roughly 60–65% relative to 2019 launch; p4d (A100) by roughly 40–55% relative to 2021 launch. The chips never left Amazon. The migration ran entirely inside the hyperscaler's balance sheet, visible only as falling unit prices on customer-facing SKUs—the quiet form of the cascade the body describes.
+**A lower price in the same building.** In June 2025 AWS cut the on-demand price of its A100-based P4d instances by 33%.<sup><a href="#ref-cloud">[C]</a></sup> Every customer could rent the same machinery more cheaply. No chip had to move.
 
-<a class="xref" href="#appendix-j">Appendix J</a> records the second price surface: hyperscaler versus specialist access to the same hardware. Its spread measures the service bundle as well as chip economics.
+**How long will it last?** Microsoft extended the expected life of its servers and network equipment from four to six years. Lower depreciation added \$3.7 billion to operating income in the 2023 financial year.<sup><a href="#ref-life">[L]</a></sup>
 
-**Hyperscaler depreciation extensions.** Microsoft (2022), Alphabet (2023), Meta (2023), Oracle (2024), and Amazon (2024) have each extended useful-life assumptions for server infrastructure from approximately four years to six years. Their audited accounts now assume a longer working life for the fleet. That expectation supports the distinction between leaving the frontier and ceasing to be useful.
+Amazon went both ways. In 2024 it raised its estimate for servers from five years to six. In 2025 it cut the estimate for some servers and network equipment back to five, citing the pace of change in AI. The change added \$1.4 billion to annual depreciation and amortisation.<sup><a href="#ref-life">[L]</a></sup>
 
-Microsoft's FY2023 extension alone added ~\$3.7 billion to annual operating income. The aggregate impact across the top five hyperscalers is on the order of \$15 billion per year in reduced depreciation expense. The same CFOs are simultaneously issuing record bond volumes to fund new silicon and extending useful-life on the existing fleet. Together they imply that the productive compute fleet is becoming both larger and longer-lived than the original capacity model assumed.
+These estimates cover more than GPUs. A sustained shortening of the useful lives assigned specifically to AI accelerators would weigh against the plateau thesis.
 
-**Falsification test on depreciation policy.** The cleanest forward signal against the plateau thesis would be a hyperscaler *shortening* AI-GPU depreciation in audited filings. As of mid-2026, no major hyperscaler has done so. The keynote curve makes capability claims unaudited. The audited curve makes utility claims unmarketed. The thesis tracks the second.
+**A new tenant.** In May 2026 Anthropic contracted for the capacity of Colossus 1 in Memphis, with over 220,000 NVIDIA processors. SpaceX disclosed fees of \$1.25 billion a month through May 2029, after a reduced rate during the ramp in May and June. Either party could give 90 days' notice.<sup><a href="#ref-13">[13]</a></sup>
 
-**Anthropic / Colossus as cascade in miniature.** In May 2026, Anthropic took over the entire ~290 MW capacity of Colossus 1, the Memphis facility built around 220,000+ Nvidia processors. The SpaceX S-1 disclosed an agreement at \$1.25 billion per month through May 2029, with reduced ramp fees and a 90-day termination right for either party.<sup><a href="#ref-13">[13]</a></sup> xAI shifted internal frontier training to Colossus 2 in Southaven, Mississippi, deploying next-generation GB200 Blackwell. The older facility acquired a new tenant while its builder moved on.
+**A different buyer in Abilene.** The proposed extension of the Oracle and OpenAI site from 1.2 GW to 2 GW fell through. Microsoft then agreed to take capacity at the neighbouring Crusoe expansion.<sup><a href="#ref-14">[14]</a></sup> A change of tenant shows how readily a site can change hands. The price is a separate question.
 
-**Abilene's change of hands.** The planned Oracle/OpenAI Stargate expansion from 1.2 GW to 2.0 GW collapsed in early 2026 amid financing complexity, revised OpenAI demand forecasts, and a winter weather event that took the liquid-cooling loop offline for several days. Microsoft took over the adjacent expansion with Crusoe, adding two buildings and an on-site 900 MW gas plant alongside Oracle's existing 350 MW backup.<sup><a href="#ref-14">[14]</a></sup>
+### <span id="j-hyperscaler-premium-and-the-plateau-substrate"></span><span id="appendix-j" class="appendix-anchor"></span>J. What Does an Hour on the Same Chip Buy?
 
-**Cost-per-token compression as observable substrate-level repricing.** Cost-per-token at GPT-3.5-equivalent capability fell ~280× over 2022–2024 (<a class="xref" href="#appendix-e">Appendix E</a>). The decline is software-dominant. But the hardware-side decay rate is independently visible in SKU prices on ageing silicon, tracking the $\delta \approx 0.25$ band the framework predicts.
-
-### <span id="appendix-j" class="appendix-anchor"></span>J. Hyperscaler Premium and the Plateau Substrate
-
-The same chip sells at different rental prices depending on the services bundled with it.
-
-**Snapshot, May 2026.** Public pricing for H100-class capacity, by access tier:
+*A May 2026 price comparison. The rates below are inputs to the example. Region, contract length, utilisation and access to the whole server can change the hourly price.*
 
 | Access tier | Example | Per-H100 GPU-hour |
 |---|---|---|
@@ -564,93 +516,75 @@ The same chip sells at different rental prices depending on the services bundled
 | Azure on-demand | ND H100 v5 class | ~\$12.29 |
 | Specialist cloud, mid-band | CoreWeave, Lambda, Civo, Denvr | ~\$2.25–\$4.29 |
 | Marketplace / spot network | vast.ai-class supply, GPUPerHour | ~\$1.25–\$2.75 |
-| Owned hardware, amortised | New H100 PCIe ~\$25K; SXM ~\$35–40K | under \$1.50 at high utilisation |
+| Owned H100, purchase cost alone | \$35,000 over four years at 80% use | ~\$1.25 per occupied hour |
 
-The maximum spread is roughly 10×. It prices availability, support, procurement, billing, and trust alongside hardware. Some customers need that bundle; others can trade it for lower cost.
+The widest gap between rental examples runs from \$1.25 on a marketplace to \$12.29 on a large cloud. The customer also buys availability, support, billing and a relationship with a supplier. A company serving live requests may pay dearly for a guaranteed start. A researcher with a queue of simulations can wait for a cheap hour.
 
-**What the spread implies.** A chip can leave the frontier while its cloud rental stays expensive. The H100 remained priced as scarce on hyperscaler clouds after Blackwell launched, while marketplace rates approached amortised ownership cost. AWS raised H200 Capacity Block prices by 15% in January 2026.<sup><a href="#ref-6">[6]</a></sup> The premium buys a ready-to-use slot as much as a chip.
+**Who gets the revenue?** I expect the big providers to retain a premium even as cheaper services take on more of the work. Track revenue and useful hours separately. AWS raised the price of H200 Capacity Blocks by 15% in January 2026.<sup><a href="#ref-6">[6]</a></sup> A new generation can arrive while access to the previous one is still dear.
 
-**The bifurcation, mapped.** The premium access layer captures: largest training runs, premium managed inference, latency-sensitive global APIs, regulated enterprise workloads, customers paying for procurement simplicity, organisations without internal MLOps depth. The economic substrate captures: batch inference, embeddings, fine-tuning, document processing, simulation, scientific computing, bounded agentic systems, retrieval and ranking pipelines, narrow-vertical Stockfish workflows. Both surfaces persist. They serve different customers.
+**Who gets the work?** OpenRouter reported a rise from about five trillion to twenty-five trillion tokens a week in the six months to May 2026.<sup><a href="#ref-28">[28]</a></sup> Its customers can choose among many models. The token count tells us little about the age of the chips underneath them.
 
-**Revenue and workload can separate.** Hyperscalers could retain most revenue through the enterprise premium while lower-cost providers serve most tokens, queries, or useful inference-hours. The prediction concerns both shares, not revenue alone.
+**Prediction recorded in July 2026.** I expect the widest spread to stay near tenfold while the industry builds, then narrow towards two or three times as capacity changes hands. Follow the same hardware and service terms month by month. A sustained gap below twofold by the end of 2028 would refute the price prediction in <a class="xref" href="#appendix-h">Appendix H</a>.
 
-**Multi-model routing volume as workload-share signal.** OpenRouter—the multi-model routing platform serving 8M+ developers—disclosed token throughput growing from ~5 trillion to ~25 trillion tokens per week over the six months ending May 2026, a 5× expansion across a heterogeneous plateau-tier model surface (Anthropic, OpenAI, Google, Meta, DeepSeek, and open-weights).<sup><a href="#ref-28">[28]</a></sup> CapitalG led its \$113M Series B with NVIDIA Ventures, Snowflake, Databricks, MongoDB, ServiceNow, a16z, and Menlo Ventures—the enterprise-data and silicon stacks underwriting the multi-model topology rather than a winner-take-all frontier outcome. The data confirms the *topology* the framework predicts. Whether the absolute level is durable depends on how the 2026–2027 procurement reset resolves.
+### <span id="k-macroeconomic-absorption-and-the-deployment-phase-drag"></span><span id="appendix-k" class="appendix-anchor"></span>K. Why a Company Takes Longer Than a Chip
 
-**Falsifier.** The same-hardware spread falling below approximately 2× by end-2028 defeats this prediction; it is the third test in H. The May 2026 snapshot shows widening. See <a class="xref" href="#appendix-h">Appendix H</a>.
+A chip can lose value in a quarter. A company may need years to change how it works. What fills those years?
 
-**Moving prices.** Capacity Blocks, promotions, and spot markets reprice. The test concerns a durable spread on comparable hardware and service terms, not any single quoted rate.
+#### <span id="k1-the-brynjolfsson-j-curve-and-intangible-capital-accumulation"></span><span id="appendix-k-1" class="appendix-anchor"></span>K.1. The work that goes missing from the accounts
 
-**Cycle prediction, recorded July 2026.** The spread stays near 10× through the installation window, then compresses after repricing towards 2–3×. Falling below the 2× floor refutes the proposed bifurcation.
+Buying the software is easy to count. The time spent teaching people, redesigning a process and checking results is harder to see. Costs appear before the new organisation starts to pay its way. Brynjolfsson, Rock and Syverson call the resulting dip and rise in measured productivity the J-curve. Their adjustment for hidden investment put US total factor productivity 15.9% above the official measure by the end of 2017.<sup><a href="#ref-29">[29]</a></sup>
 
-### <span id="appendix-k" class="appendix-anchor"></span>K. Macroeconomic Absorption and the Deployment-Phase Drag
+Earlier research found an association between the computers a firm owned and a much larger amount of market value.<sup><a href="#ref-31">[31]</a></sup> A skilled organisation made those machines worth more. How much a new tool adds depends on the organisation receiving it.
 
-The body argues that adoption takes years while hardware loses value in quarters. This appendix examines the gap between gains inside individual firms and gains across the economy. Brynjolfsson's Productivity J-Curve explains the work needed between buying a technology and using it well. Carlota Perez places that work in the longer history of infrastructure booms. My reading is a 5–10 year primary deployment phase, with the economy still absorbing the change beyond 2035.
+In PwC's 2026 survey of 1,217 executives across 25 industries, a fifth of the firms accounted for 74% of reported AI returns.<sup><a href="#ref-30">[30]</a></sup> That concentration is consistent with a long adjustment. It cannot tell us how long the adjustment will take.
 
-#### <span id="appendix-k-1" class="appendix-anchor"></span>K.1. The Brynjolfsson J-Curve and intangible capital accumulation
+#### <span id="k2-enterprise-deployment-friction-is-structural-not-transient"></span><span id="appendix-k-2" class="appendix-anchor"></span>K.2. Between a demonstration and a service
 
-Brynjolfsson, Rock, and Syverson (2021) formalised why a massive general-purpose technology boom can co-exist with stagnant aggregate productivity.<sup><a href="#ref-29">[29]</a></sup> Firms must accumulate substantial intangible capital—process redesign, retraining, verification scaffolding, organisational restructuring—before the technology's productivity dividend appears in measured output. Because the intangible accumulation is expensed as opex (not capitalised), national accounts systematically under-measure both GDP and TFP during the absorption phase. Historical adjustments for computer-era intangibles found that true TFP was 15.9% higher than official measures by the end of 2017.
+In S&P Global's 2025 survey, 42% of organisations abandoned most of their AI initiatives before broad adoption. Gartner separately predicted that over 40% of projects using AI agents would be cancelled by the end of 2027.<sup><a href="#ref-32">[32]</a></sup> One figure counts organisations. The other forecasts the fate of projects.
 
-The J-Curve is now quantified in current AI data. PricewaterhouseCoopers' 2026 AI Performance Study (1,217 senior executives across 25 industries) finds 74% of AI's measurable economic value captured by the top 20% of firms, leaving 26% to the remaining 80%.<sup><a href="#ref-30">[30]</a></sup> The long tail of adopters has not yet completed the intangible-capital accumulation that would let them realise the gains, even where they have purchased the software.
-
-The cash budget ratio is now visible. The SXSW 2026 CMO Survey of 400 organisations finds that positive-ROI AI deployments spent approximately \$2.60 on training and change management per \$1 spent on the AI software itself, with organisations failing to match this ratio experiencing tool abandonment rates of 60–70% within six months.<sup><a href="#ref-31">[31]</a></sup>
-
-The implied market-value ratio is older but consistent. Brynjolfsson, Hitt, and Yang (2002) found \$1 of physical computer hardware historically associated with approximately \$9 of corporate market value—the market pricing the unmeasured complementary intangible capital long before the national accounts measured it.
-
-#### <span id="appendix-k-2" class="appendix-anchor"></span>K.2. Enterprise deployment friction is structural, not transient
-
-The deployment friction is not theoretical. S&P Global Market Intelligence and the RAND Corporation (2025) report that 42% of corporate AI projects were scrapped in 2025 and 80.3% of AI initiatives failed to deliver business value—twice the failure rate of traditional, non-AI IT projects.<sup><a href="#ref-32">[32]</a></sup> Gartner projects that more than 40% of agentic AI projects will be cancelled by end-2027 due to escalating costs, lack of clear business value, and inadequate risk controls.<sup><a href="#ref-32">[32]</a></sup> Although 97% of surveyed enterprises have experimented with AI agents in some form, only 10–12% have successfully transitioned them into production environments.
-
-At the workflow level, the downstream verification burden compounds the friction. The METR randomised controlled trial (2025) found experienced open-source developers were 19% *slower* using AI tools. The cognitive cost of reviewing non-deterministic AI output exceeded the speedup from generation.<sup><a href="#ref-33">[33]</a></sup>
-
-Google's DORA 2024 report associated a 25% increase in AI adoption with a 7.2% *decrease* in production delivery stability. Google Cloud (2026) reports 45% higher burnout among frequent AI users, with approval fatigue identified as the primary mechanism. GitClear's analysis of 153 million changed code lines projected a doubling of code churn translating directly into delivery instability.
-
-The proposed mechanism is that verification and integration absorb some isolated-task speedups, reported at 20–56%. These studies measure different tasks and outcomes; they do not supply one common estimate.
+Even a tool that writes code quickly can leave its reader with a slow job. In METR's early-2025 randomised trial, experienced developers working in familiar repositories took 19% longer when they could use the AI tools under test.<sup><a href="#ref-33">[33]</a></sup> Reviewing and integrating the result can consume the time saved in producing it.
 
 #### <span id="appendix-k-3" class="appendix-anchor"></span>K.3. The labour-market signal
 
-The Stanford AI Index 2026 reports roughly 20% lower early-career software-developer employment (ages 22–25) in exposed roles from 2024 to early 2026, alongside stable aggregate white-collar wages. This is consistent with human work shifting towards verification, integration, and architecture.<sup><a href="#ref-34">[34]</a></sup>
+Stanford's 2026 AI Index reports that US employment of software developers aged 22–25 fell nearly 20% from 2024, while employment of older developers grew.<sup><a href="#ref-34">[34]</a></sup>
 
-The employment pattern does not identify that mechanism. Hiring, demand, and organisational change also matter. [Symbolic Superintelligence](/essays/symbolic-superintelligence) proposes testing what work remains and what makes the next task automatable.
+A shift towards checking work, integrating systems and choosing architectures could produce that pattern. Changes in demand and hiring could too. [Symbolic Superintelligence](/essays/symbolic-superintelligence) asks which tasks remain and what would make the next one possible to automate.
 
-#### <span id="appendix-k-4" class="appendix-anchor"></span>K.4. Aggregate productivity dispersion and the Perez modification
+#### <span id="k4-aggregate-productivity-dispersion-and-the-perez-modification"></span><span id="appendix-k-4" class="appendix-anchor"></span>K.4. How far will the gains travel?
 
-U.S. aggregate labour productivity has grown at 1.6% annualised since Q4 2019—a modest acceleration from the 1.2% pre-pandemic decade. Forward projections are widely dispersed.
+Three projections give very different answers to different questions.
 
-Goldman Sachs Global Macro Research projects AI-driven labour productivity acceleration to 1.7–1.9% through 2029, peaking at 1.9–2.3% in the early 2030s, with potential GDP growth elevated to 2.1–2.3% for the rest of the decade.<sup><a href="#ref-35">[35]</a></sup>
+| Study | What the authors estimate |
+|---|---|
+| Goldman Sachs<sup><a href="#ref-35">[35]</a></sup> | A potential 7% increase in global GDP as generative AI spreads. |
+| Penn Wharton Budget Model<sup><a href="#ref-36">[36]</a></sup> | US productivity and GDP 1.5% above baseline by 2035. |
+| Acemoglu<sup><a href="#ref-37">[37]</a></sup> | At most 0.66% more total factor productivity over ten years. |
 
-Penn Wharton Budget Model projects permanent annual potential-output gains of less than 0.04 percentage points, with aggregate GDP rising only 1.5% by 2035.<sup><a href="#ref-36">[36]</a></sup> Acemoglu (2024) similarly estimates aggregate GDP gains of 1.1–1.6% over a decade and a marginal annual TFP boost of approximately 0.05%.<sup><a href="#ref-37">[37]</a></sup>
+In Carlota Perez's account of technology booms, investors finance the installation, a crash brings prices down and a new set of owners puts the machinery to work. The fibre boom followed that course.
 
-The dispersion reflects genuine uncertainty about how fast the J-Curve resolves.
-
-Perez's installation → crash → deployment sequence separates speculative finance from production capital. After the telecom crash, consolidators such as Level 3 and Equinix acquired infrastructure cheaply and leased it into the next phase.
-
-Hyperscalers combine those roles on one balance sheet. Cash flows and low-cost debt—\$121B of bonds in 2025, per Note [2]—can fund new equipment while older chips move internally to inference. In this scenario, clearing concentrates among specialist clouds and developers; access changes hands through powered slots and leases as well as equipment sales.
+A cloud provider can play both parts. It borrows to build a new cluster and rents the old one out more cheaply. The transfer can happen on one balance sheet.
 
 #### <span id="appendix-k-5" class="appendix-anchor"></span>K.5. Implications for the cascade
 
-The adoption timetable changes the route to the plateau:
-
-**Timing.** My estimate remains a 5–10 year primary deployment phase with further absorption beyond 2035. The evidence motivates a long adjustment; it does not measure that forecast.
-
-**Demand.** In the optimistic Goldman case, rising workloads fill cheaper capacity sooner. In the Penn Wharton/Acemoglu case, slower adoption can extend the life of sufficient hardware. Both leave room for the plateau, provided useful demand covers its operating cost.
-
-**Access.** Cheaper capacity lets firms experiment while they learn how to use the technology.
+I expect the main adjustment to take five to ten years, with changes continuing beyond 2035. If adoption is fast, new work fills the cheaper machines sooner. If it is slow, yesterday's machines may be good enough for longer. Either way, somebody has to find a job worth the cost of running them.
 
 #### <span id="appendix-k-6" class="appendix-anchor"></span>K.6. A note on method
 
-The predictions are dated and testable. A failed prediction changes the argument.
+The studies above measure different things. To test the forecast, follow resale prices, the work done on each generation and the price customers actually pay. The dates and thresholds are in <a class="xref" href="#appendix-h">Appendix H</a>.
 
 ### <span id="appendix-m" class="appendix-anchor"></span>M. The Q1 2026 Register
 
-These figures preserve what was reported at the time. Revenue, losses, and adoption may change; the dated record lets later readers test the essay against what followed. Sources include Reuters, Bloomberg, and The Information.<sup><a href="#ref-11">[11]</a></sup>
+The figures below are reports available around the first quarter of 2026. A quarter's revenue, an annualised run rate and a forecast cover different periods.<sup><a href="#ref-11">[11]</a></sup>
 
-- **OpenAI:** Q1 revenue ≈ \$5.7 billion against an operating loss ≈ \$6.95 billion (−122% margin), tracking toward a \$36.6 billion annual loss. ChatGPT weekly active users stalled at 905 million against a 1 billion target. Sora shut down. The Disney partnership ended. The Walmart pilot shuttered.
-- **xAI:** \$2.47 billion Q1 loss on \$818 million of revenue—roughly \$1 billion a month of burn. Grok absent from the top-25 App Store downloads.
-- **Anthropic:** \$30 billion annualised revenue run rate by April—80× annualised Q1 growth against a 10× target, most plausibly a short-run anomaly of coding-adoption scaling rather than a rate that holds the full year. Claude Code past \$1 billion ARR, on track for ≈ \$11 billion of Q2 revenue at ≈ \$600 million operating profit.
+| Company | Reported figures |
+|---|---|
+| OpenAI | About \$5.7 billion in first-quarter revenue, according to reporting on shareholder documents. |
+| SpaceX, AI segment | A first-quarter operating loss of \$2.47 billion on \$818 million in revenue.<sup><a href="#ref-24">[24]</a></sup> |
+| Anthropic | Annualised revenue had passed \$30 billion by April. The company reported a run rate above \$2.5 billion for Claude Code in February. |
 
-**Adoption.** Late-2025 surveys from Stack Overflow, JetBrains, and GitHub's Octoverse put professional-developer adoption of AI tools above 70%.<sup><a href="#ref-12">[12]</a></sup> Growth increasingly depends on existing users doing more with the tools. Coding entered a field with compilers, tests, version control, and decades of deployment practice. Other fields are building their equivalents: NIST AI RMF, ISO/IEC 42001, sector-specific evaluation suites, and agent-testing tools.<sup><a href="#ref-8">[8]</a></sup> Medicine and finance show how capability can precede the institutions needed to use it.<sup><a href="#ref-10">[10]</a></sup>
+**Adoption.** By late 2025 a large majority of professional developers surveyed were using AI tools.<sup><a href="#ref-12">[12]</a></sup> Programmers already had compilers, tests and version control. In banking, a model has to pass a different set of checks before anyone can rely on it.<sup><a href="#ref-8">[8]</a></sup><sup><a href="#ref-10">[10]</a></sup>
 
-**Falsifier.** The interpretation behind §II is that profitability follows the ability to put models to work. If, by 2028, the lab ranking by operating margin does not track the maturity of those deployment systems, the argument is wrong.
+**What would change my mind?** I expect the labs that make their models easiest to put to work reliably to earn the best operating margins. If the two rankings diverge in 2028, that part of the argument is wrong.
 
 </CollapsibleAppendix>
 
@@ -659,72 +593,66 @@ These figures preserve what was reported at the time. Revenue, losses, and adopt
 <CollapsibleAppendix title="References">
 
 <span id="ref-1">[1]</span> Reuters / Breakingviews (2026). <a href="https://www.reuters.com/commentary/breakingviews/how-big-techs-630-bln-ai-splurge-will-fall-short-2026-03-26/" target="_blank" rel="noopener noreferrer">"How Big Tech's USD 630 billion AI splurge will fall short."</a>
+International Energy Agency (2026). <a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary" target="_blank" rel="noopener noreferrer">*Powering Artificial Intelligence*, executive summary.</a>
 See also Reuters market commentary: <a href="https://www.reuters.com/commentary/reuters-open-interest/investors-stay-calm-ai-capex-boom-eclipses-dotcom-mania-2026-05-27/" target="_blank" rel="noopener noreferrer">"Investors stay calm as AI capex boom eclipses dotcom mania."</a>
 (Industry capex aggregation across hyperscaler AI and cloud infrastructure guidance.)
 
-<span id="ref-2">[2]</span> Bank of America Global Research / Moody's Ratings / Reuters-linked market reporting (2026). <a href="https://qz.com/amazon-bond-sale-ai-infrastructure-data-centers-1851770767" target="_blank" rel="noopener noreferrer">"Amazon's record USD 54 billion bond sale shows AI's staggering costs."</a>
-See also Reuters commentary on AI infrastructure funding: <a href="https://www.reuters.com/commentary/reuters-open-interest/investors-stay-calm-ai-capex-boom-eclipses-dotcom-mania-2026-05-27/" target="_blank" rel="noopener noreferrer">"Investors stay calm as AI capex boom eclipses dotcom mania."</a>
-(Top-five U.S. hyperscaler bond issuance, 2026 issuance projections, and Amazon's record debt transaction; a composite market-data reference standing in for the original Moody's / BofA notes.)
+<span id="ref-2">[2]</span> Reuters (17 March 2026). <a href="https://www.investing.com/news/stock-market-news/analysts-revise-ai-hyperscaler-debt-forecasts-after-amazon-bond-sale-4566408" target="_blank" rel="noopener noreferrer">“Analysts revise AI hyperscaler debt forecasts after Amazon bond sale.”</a> Bank of America's figures cover Amazon, Alphabet, Meta, Microsoft and Oracle.
 
 <span id="ref-3">[3]</span> PitchBook (2026). <a href="https://pitchbook.com/news/reports/q1-2026-ai-vc-trends" target="_blank" rel="noopener noreferrer">"Q1 2026 AI VC Trends."</a>
-See also PitchBook coverage: <a href="https://pitchbook.com/news/articles/q1-2026-ai-funding-blows-past-2025-total-with-three-deals-accounting-for-67-of-capital" target="_blank" rel="noopener noreferrer">"Q1 2026 AI funding blows past 2025 total with three deals accounting for 67% of capital."</a>
-(First-quarter AI venture funding of approximately USD 255 billion, dominated by mega-financings.)
+(First-quarter venture funding, the 2025 comparison and the three largest rounds.)
 
 <span id="ref-4">[4]</span> Reuters (2026). <a href="https://www.reuters.com/sustainability/boards-policy-regulation/power-grid-delays-challenge-amazons-data-center-expansion-europe-2026-02-03/" target="_blank" rel="noopener noreferrer">"Power grid delays challenge Amazon's data center expansion in Europe."</a>
 (Amazon European infrastructure briefing on grid interconnection timelines, citing seven-year horizons against roughly two-year data-centre construction cycles.)
 
-<span id="ref-5">[5]</span> CME Group / ECB / market quote pages (2026 snapshot). <a href="https://www.cmegroup.com/markets/energy/natural-gas/natural-gas.quotes.html" target="_blank" rel="noopener noreferrer">CME Henry Hub Natural Gas futures quotes.</a> <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">ECB euro foreign-exchange reference rates.</a> <a href="https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20260515?com.dotmarketing.htmlpage.language=1" target="_blank" rel="noopener noreferrer">ECB reference-rate archive for 15 May 2026.</a>
-(Commodity and FX prices are dynamic; the essay's arithmetic uses the May 2026 Henry Hub, TTF, and JKM observations recorded in Appendix B.)
+<span id="ref-5">[5]</span> CME Group / ECB / market quote pages (2026 snapshot). <a href="https://www.cmegroup.com/markets/energy/natural-gas/natural-gas.quotes.html" target="_blank" rel="noopener noreferrer">CME Henry Hub Natural Gas futures quotes.</a> <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">ECB euro foreign-exchange reference rates.</a> <a href="https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20260515?com.dotmarketing.htmlpage.language=1" target="_blank" rel="noopener noreferrer">ECB reference-rate archive for 15 May 2026.</a> For the European and Asian examples see the <a href="https://www.prestigebusiness.energy/marketreports/energy-market-update18may2026" target="_blank" rel="noopener noreferrer">18 May 2026 energy market report</a>.
+The report gives €49.70/MWh for TTF and US\$18.80 per million Btu for JKM. At US\$1.1628 per euro and 3.412 million Btu per MWh, TTF comes to about US\$17. I use US\$2.83 for Henry Hub as a comparison. These are indicative prices from May, taken at different times.
 
-<span id="ref-6">[6]</span> Amazon Web Services / Data Center Dynamics / InfoQ (2026). <a href="https://aws.amazon.com/ec2/capacityblocks/pricing/" target="_blank" rel="noopener noreferrer">"Amazon EC2 Capacity Blocks for ML pricing."</a> <a href="https://www.datacenterdynamics.com/en/news/aws-quietly-increases-prices-for-h200-ec2-instances-by-15/" target="_blank" rel="noopener noreferrer">"AWS quietly increases prices for H200 EC2 instances by 15%."</a> <a href="https://www.infoq.com/news/2026/01/ec2-ml-capacity-price-hike/" target="_blank" rel="noopener noreferrer">"AWS hikes EC2 Capacity Block rates by 15% in uniform ML pricing update."</a>
-(AWS H200 Capacity Block price increase in January 2026; interpreted as evidence of scarce energised, permitted capacity.)
+<span id="ref-6">[6]</span> Amazon Web Services. <a href="https://aws.amazon.com/ec2/capacityblocks/pricing/" target="_blank" rel="noopener noreferrer">EC2 Capacity Blocks for ML pricing</a>. For the January 2026 H200 increase see <a href="https://www.datacenterdynamics.com/en/news/aws-quietly-increases-prices-for-h200-ec2-instances-by-15/" target="_blank" rel="noopener noreferrer">Data Center Dynamics</a> and <a href="https://www.infoq.com/news/2026/01/ec2-ml-capacity-price-hike/" target="_blank" rel="noopener noreferrer">InfoQ</a>.
+For the on-demand comparison see <a href="https://www.nodus-compute.ai/blog/gcp-vs-aws-vs-azure-gpu/" target="_blank" rel="noopener noreferrer">Nodus on H100 pricing across clouds</a>. Rates vary by date and region. The reserved and marketplace rates in J are illustrative.
 
-<span id="ref-7">[7]</span> Cast AI (2026). <a href="https://cast.ai/reports/state-of-kubernetes-optimization/" target="_blank" rel="noopener noreferrer">"State of Kubernetes Optimization Report."</a>
-See also Cast AI summary: <a href="https://cast.ai/blog/2026-state-of-kubernetes-resource-optimization-cpu-at-8-memory-at-20-and-getting-worse/" target="_blank" rel="noopener noreferrer">"2026 State of Kubernetes Resource Optimization: CPU at 8%, Memory at 20%, and getting worse."</a>
-(Average sustained GPU utilisation of approximately 5% across surveyed production clusters; not necessarily representative of frontier training clusters.)
+<span id="ref-7">[7]</span> Cast AI (2026). <a href="https://cast.ai/reports/kubernetes-optimization-report/" target="_blank" rel="noopener noreferrer">*State of Kubernetes Optimization*, GPU utilisation and methodology.</a> The sample covers clusters on AWS, Google Cloud and Microsoft Azure.
 
 <span id="ref-8">[8]</span> NIST / ISO (2023–2024). <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">"NIST AI Risk Management Framework."</a> <a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf" target="_blank" rel="noopener noreferrer">"Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1."</a> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">"Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile, NIST AI 600-1."</a> <a href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener noreferrer">"ISO/IEC 42001:2023—Artificial intelligence management system."</a>
 (Foundational AI governance frameworks; sector-specific extensions remain necessary for autonomous-agent deployment.)
 
 <span id="ref-9">[9]</span> SAE International / Waymo / Reuters (2025–2026). <a href="https://www.sae.org/standards/j3016_202104-taxonomy-definitions-terms-related-driving-automation-systems-road-motor-vehicles" target="_blank" rel="noopener noreferrer">"SAE J3016: Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles."</a> <a href="https://support.google.com/waymo/answer/9059119?hl=en" target="_blank" rel="noopener noreferrer">Waymo service areas.</a> <a href="https://www.reuters.com/business/waymo-launches-robotaxi-freeway-service-san-francisco-la-phoenix-2025-11-12/" target="_blank" rel="noopener noreferrer">"Waymo launches robotaxi freeway service in San Francisco, LA, Phoenix."</a>
+Waymo (December 2016). <a href="https://waymo.com/blog/2016/12/say-hello-to-waymo-whats-next-for/" target="_blank" rel="noopener noreferrer">"Say hello to Waymo."</a> The account dates Steve Mahan's trip to October 2015.
 (Level 4 autonomy as an analogue for the verification, regulation, and integration lag between impressive demonstrations and broad commercial deployment.)
 
-<span id="ref-10">[10]</span> U.S. Federal Reserve / Office of the Comptroller of the Currency (2011–2026). <a href="https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm" target="_blank" rel="noopener noreferrer">"SR 11-7: Guidance on Model Risk Management."</a> <a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602.pdf" target="_blank" rel="noopener noreferrer">"SR 26-2: Revised Interagency Guidance on Model Risk Management."</a> <a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html" target="_blank" rel="noopener noreferrer">"OCC Bulletin 2026-13: Model Risk Management."</a>
-(Model-risk governance as a deployment gate for banking, capital-markets, and credit-decision systems.)
+<span id="ref-10">[10]</span> U.S. Federal Reserve / Office of the Comptroller of the Currency (2011–2026). <a href="https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm" target="_blank" rel="noopener noreferrer">"SR 11-7: Guidance on Model Risk Management."</a> <a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm" target="_blank" rel="noopener noreferrer">"SR 26-2: Revised Interagency Guidance on Model Risk Management."</a> <a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html" target="_blank" rel="noopener noreferrer">"OCC Bulletin 2026-13: Model Risk Management."</a>
+The April 2026 guidance supersedes SR 11-7. Its scope and exclusions matter when comparing banks' model reviews with the checks on a particular AI application.
 
 <span id="ref-11">[11]</span> The Information / Reuters / Axios / Wired / Anthropic (2026). <a href="https://www.theinformation.com/articles/openai-held-1-billion-revenue-lead-anthropic-first-quarter" target="_blank" rel="noopener noreferrer">The Information reporting on OpenAI and Anthropic Q1 2026 revenue.</a> <a href="https://www.axios.com/2026/04/13/anthropic-revenue-growth-ai" target="_blank" rel="noopener noreferrer">Axios: "Anthropic's unprecedented revenue growth."</a> <a href="https://www.wired.com/story/openai-shuts-down-sora-ipo-ai-superapp/" target="_blank" rel="noopener noreferrer">Wired: "OpenAI shuts down Sora."</a> <a href="https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation" target="_blank" rel="noopener noreferrer">Anthropic Series G funding announcement.</a>
-(Composite Q1–Q2 2026 reference for private-company revenue, loss, ARR, and product-status claims; some source material is paywalled.)
+For the figures in M see <a href="https://www.investing.com/news/stock-market-news/openai-burned-37-billion-in-first-quarter-of-2026-the-information-reports-4746194" target="_blank" rel="noopener noreferrer">Reuters on OpenAI's first quarter</a> and <a href="https://www.anthropic.com/news/google-broadcom-partnership-compute" target="_blank" rel="noopener noreferrer">Anthropic's April announcement</a>. Some underlying figures are private.
 
 <span id="ref-12">[12]</span> Stack Overflow / JetBrains / GitHub (2025). <a href="https://survey.stackoverflow.co/2025/ai" target="_blank" rel="noopener noreferrer">"Stack Overflow Developer Survey 2025: AI."</a> <a href="https://blog.jetbrains.com/research/2025/10/state-of-developer-ecosystem-2025/" target="_blank" rel="noopener noreferrer">"JetBrains State of Developer Ecosystem 2025."</a> <a href="https://octoverse.github.com/" target="_blank" rel="noopener noreferrer">"GitHub Octoverse 2025."</a>
 (Professional-developer AI-tool adoption across independent industry surveys.)
 
 <span id="ref-13">[13]</span> xAI / Reuters (2026). <a href="https://x.ai/news/anthropic-compute-partnership" target="_blank" rel="noopener noreferrer">xAI: "New Compute Partnership with Anthropic."</a> <a href="https://www.reuters.com/business/media-telecom/spacex-signs-cloud-deal-with-google-2026-06-05/" target="_blank" rel="noopener noreferrer">Reuters reporting on Colossus 1 and Anthropic compute access.</a>
-(Anthropic access to Colossus 1 and xAI / SpaceXAI compute reallocation; precise financial terms per the SpaceX S-1.)
+Anthropic (6 May 2026). <a href="https://www.anthropic.com/news/higher-limits-spacex" target="_blank" rel="noopener noreferrer">"Higher usage limits and a SpaceX compute deal."</a> See also <a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm" target="_blank" rel="noopener noreferrer">SpaceX's registration statement</a> for the term, monthly charge and cancellation provisions.
 
 <span id="ref-14">[14]</span> Data Center Dynamics / OpenAI / Reuters-linked reporting (2026). <a href="https://www.datacenterdynamics.com/en/news/oracleopenai-drop-plans-to-expand-flagship-abilene-stargate-site-meta-in-talks-to-pick-up-crusoe-capacity-with-nvidias-help/" target="_blank" rel="noopener noreferrer">"Oracle/OpenAI drop plans to expand flagship Abilene Stargate site."</a> <a href="https://openai.com/index/five-new-stargate-sites/" target="_blank" rel="noopener noreferrer">OpenAI: "Five new Stargate sites."</a>
 (Abilene expansion, tenant reallocation, financing complexity, and Microsoft / Crusoe / Nvidia-related reporting; composite reporting rather than a single transaction document.)
 
 <span id="ref-15">[15]</span> Stanford HAI / Epoch AI / Artificial Analysis (2026). <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener noreferrer">"Stanford HAI AI Index Report 2026."</a> <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf" target="_blank" rel="noopener noreferrer">"AI Index Report 2026: Economy Chapter."</a> <a href="https://arxiv.org/abs/2511.23455" target="_blank" rel="noopener noreferrer">"The Price of Progress: Price Performance and the Future of AI."</a>
-(Inference cost and fixed-capability cost declines over the 2022–2026 window.)
+Stanford HAI (2025). <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development" target="_blank" rel="noopener noreferrer">*AI Index*, chapter 1</a>, on the cost of reaching a fixed MMLU score. Epoch AI, <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer">"LLM inference prices have fallen rapidly but unequally across tasks."</a>
 
 <span id="ref-16">[16]</span> Age of Wonders. <a href="/essays/create-an-age-of-wonders" target="_blank" rel="noopener noreferrer">"Create an Age of Wonders."</a>
-(Internal cross-reference for intelligence as infrastructure and the broader Age of Wonders thesis.)
+(The manifesto's argument about access.)
 
 <span id="ref-17">[17]</span> David, P. A. (1990). <a href="https://www.jstor.org/stable/2006600" target="_blank" rel="noopener noreferrer">"The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox."</a> American Economic Review, 80(2). <a href="https://ideas.repec.org/a/aea/aecrev/v80y1990i2p355-61.html" target="_blank" rel="noopener noreferrer">RePEc record.</a>
 (The canonical account of the multi-decade lag between electrification and its measured productivity payoff.)
 
-<span id="ref-18">[18]</span> S&P Global Market Intelligence (2026). <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/private-equity-investment-surge-sends-us-data-center-deals-to-5-year-high-100947405" target="_blank" rel="noopener noreferrer">"Private equity investment surge sends US data center deals to 5-year high."</a>
-(Private equity deployment into U.S. datacentres during 2025.)
+<span id="ref-18">[18]</span> S&P Global Market Intelligence (May 2026). <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/private-equity-investment-surge-sends-us-data-center-deals-to-5-year-high-100947405" target="_blank" rel="noopener noreferrer">“Private equity investment surge sends US data center deals to 5-year high.”</a>
 
-<span id="ref-19">[19]</span> U.S. Energy Information Administration (2024). <a href="https://www.eia.gov/electricity/annual/html/epa_08_01.html" target="_blank" rel="noopener noreferrer">"Average operating heat rate for selected energy sources."</a>
-(7,754 Btu/kWh used as the conversion basis for fuel-only generation cost.)
+<span id="ref-19">[19]</span> US Energy Information Administration. *Electric Power Annual*, <a href="https://www.eia.gov/electricity/annual/html/epa_08_01.html" target="_blank" rel="noopener noreferrer">table 8.1, average operating heat rates,</a> and <a href="https://www.eia.gov/electricity/annual/html/epa_08_02.html" target="_blank" rel="noopener noreferrer">table 8.2, tested heat rates by prime mover.</a> Natural gas, 2024 rows.
 
 <span id="ref-20">[20]</span> Reuters (2025–2026). <a href="https://www.reuters.com/business/musks-xai-buys-third-building-expand-ai-compute-power-2025-12-30/" target="_blank" rel="noopener noreferrer">"Musk's xAI buys third building to expand AI compute power."</a>
-See also Reuters reporting on Anthropic's access to Colossus 1: <a href="https://www.reuters.com/business/media-telecom/spacex-signs-cloud-deal-with-google-2026-06-05/" target="_blank" rel="noopener noreferrer">"SpaceX signs cloud deal with Google."</a>
-(Colossus 1 reported holding more than 220,000 Nvidia processors; 300 MW expansion capacity and one-million-accelerator programme target referenced in xAI / SpaceXAI reporting.)
+For the installed machines, see the company's figures in [24].
 
 <span id="ref-21">[21]</span> Financial Times / Data Center Dynamics (2025–2026). <a href="https://www.ft.com/content/a9cd130f-f6bf-4750-98cc-19d87394e657" target="_blank" rel="noopener noreferrer">"Oracle to buy USD 40 billion of Nvidia chips for OpenAI data centre."</a> <a href="https://www.datacenterdynamics.com/en/news/oracle-to-spend-40bn-on-nvidia-chips-for-openai-texas-data-center/" target="_blank" rel="noopener noreferrer">"Oracle to spend USD 40 billion on Nvidia chips for OpenAI Texas data center."</a>
-(Abilene, Texas campus: 400,000 GB200-class chips, 1.2 GW design power, Oracle / OpenAI / Crusoe structure, and project financing.)
+Crusoe. <a href="https://www.crusoe.ai/resources/newsroom/crusoe-blue-owl-capital-primary-digital-joint-venture" target="_blank" rel="noopener noreferrer">First two buildings and their 206 MW design (15 October 2024).</a> <a href="https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts" target="_blank" rel="noopener noreferrer">Grid connection and expansion (18 March 2025).</a> <a href="https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live" target="_blank" rel="noopener noreferrer">Power, rack deliveries and first workloads (30 September 2025).</a>
 
 <span id="ref-22">[22]</span> NVIDIA / U.S. Department of Energy (2025). <a href="https://nvidianews.nvidia.com/news/nvidia-oracle-us-department-of-energy-ai-supercomputer-scientific-discovery" target="_blank" rel="noopener noreferrer">"NVIDIA and Oracle to Build U.S. Department of Energy's Largest AI Supercomputer for Scientific Discovery."</a> <a href="https://www.energy.gov/articles/energy-department-announces-new-partnership-nvidia-and-oracle-build-largest-doe-ai" target="_blank" rel="noopener noreferrer">"Energy Department Announces New Partnership with NVIDIA and Oracle to Build Largest DOE AI Supercomputer."</a>
 (Combined 110,000 Blackwell GPUs planned for Solstice and Equinox at Argonne National Laboratory.)
@@ -733,8 +661,7 @@ See also Reuters reporting on Anthropic's access to Colossus 1: <a href="https:/
 See also Reuters: <a href="https://www.reuters.com/business/nvidia-sell-meta-millions-chips-multiyear-deal-2026-02-17/" target="_blank" rel="noopener noreferrer">"Nvidia to sell Meta millions of chips in multiyear deal."</a>
 (Infrastructure roadmap referencing large-scale Blackwell- and Rubin-class deployments.)
 
-<span id="ref-24">[24]</span> Reuters / industry power-density references. <a href="https://www.reuters.com/business/media-telecom/spacex-signs-cloud-deal-with-google-2026-06-05/" target="_blank" rel="noopener noreferrer">"Reuters reporting on Colossus 1 capacity and processor count."</a>
-(1.3 kW all-in facility load per top-end accelerator used as an order-of-magnitude heuristic, consistent with reported Colossus processor count and associated facility power. Real deployments vary with cooling architecture, networking density, and silicon mix.)
+<span id="ref-24">[24]</span> Space Exploration Technologies Corp. (2026). <a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/spaceexplorationtechnologib.htm" target="_blank" rel="noopener noreferrer">Registration statement, “Nameplate Compute Draw”.</a> The company multiplies the number of installed processors by their rated draw. Actual power consumption varies with use. See also the first-quarter AI segment results for revenue and operating losses.
 
 <span id="ref-25">[25]</span> Blackstone / VoltaGrid / Halliburton (2026). <a href="https://www.blackstone.com/news/press/voltagrid-announces-1-billion-strategic-equity-investment-from-blackstone-and-halliburton-to-fund-growth-and-aquisition-of-propell/" target="_blank" rel="noopener noreferrer">"VoltaGrid Announces USD 1 Billion Strategic Equity Investment from Blackstone and Halliburton."</a> <a href="https://voltagrid.com/voltagrid-announces-1-billion-strategic-equity-investment-from-blackstone-and-halliburton-to-fund-growth-and-acquisition-of-propell" target="_blank" rel="noopener noreferrer">VoltaGrid official announcement.</a>
 (Modular natural-gas generation systems, Propell acquisition, 7.5 GW forward order book, and data-centre / industrial-site deployment.)
@@ -775,6 +702,14 @@ See also Atlanta Fed / Richmond Fed / Duke CFO Survey: <a href="https://www.atla
 
 <span id="ref-37">[37]</span> Acemoglu, D. (2024). <a href="https://www.nber.org/system/files/working_papers/w32487/w32487.pdf" target="_blank" rel="noopener noreferrer">"The Simple Macroeconomics of AI."</a> NBER Working Paper No. 32487. <a href="https://ideas.repec.org/p/nbr/nberwo/32487.html" target="_blank" rel="noopener noreferrer">RePEc record.</a>
 (Conservative macroeconomic estimate of generative AI's GDP and productivity effects.)
+
+<span id="ref-fibre">[F]</span> Couper, E., Hejkal, J. & Wolman, A. (2003). <a href="https://www.richmondfed.org/publications/research/economic_quarterly/2003/fall/couperhejkalwolman" target="_blank" rel="noopener noreferrer">"Boom and Bust in Telecommunications."</a> Federal Reserve Bank of Richmond.
+
+<span id="ref-gpu">[GPU]</span> NVIDIA. <a href="https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components" target="_blank" rel="noopener noreferrer">HGX memory and bandwidth specifications</a>, <a href="https://resources.nvidia.com/en-us-gpu/h100-datasheet-24306" target="_blank" rel="noopener noreferrer">H100 data sheet</a> and <a href="https://images.nvidia.com/aem-dam/Solutions/documents/HGX-B200-PCF-Summary.pdf#page=1" target="_blank" rel="noopener noreferrer">HGX B200 specifications</a>. Divide the eight-GPU board's peak rates by eight for the per-chip comparison.
+
+<span id="ref-cloud">[C]</span> AWS (June 2025). <a href="https://aws.amazon.com/blogs/aws/announcing-up-to-45-price-reduction-for-amazon-ec2-nvidia-gpu-accelerated-instances/" target="_blank" rel="noopener noreferrer">"Announcing up to 45% price reduction for Amazon EC2 NVIDIA GPU-accelerated instances."</a> See the P4d row.
+
+<span id="ref-life">[L]</span> <a href="https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm" target="_blank" rel="noopener noreferrer">Microsoft, 2023 Form 10-K</a> and <a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm" target="_blank" rel="noopener noreferrer">Amazon, 2025 Form 10-K</a>. Both report the changes in estimated useful lives of servers and network equipment.
 
 <span id="ref-stockfish">[S]</span> Stockfish developers (2020). <a href="https://stockfishchess.org/blog/2020/introducing-nnue-evaluation/" target="_blank" rel="noopener noreferrer">"Introducing NNUE Evaluation."</a>
 See also: Silver, D. et al. (2018), <a href="https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/" target="_blank" rel="noopener noreferrer">"AlphaZero: Shedding new light on chess, shogi, and Go."</a>

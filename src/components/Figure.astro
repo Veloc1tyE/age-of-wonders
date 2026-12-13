@@ -9,14 +9,20 @@ interface Props {
 }
 
 const { src, alt, caption, citationHref, citationLabel, wide = false } = Astro.props;
+const portrait = src.width < src.height * 0.85 && !wide;
+const maxWidth = portrait ? 480 : 780;
 
 import { Image } from 'astro:assets';
 ---
 
-<figure class:list={["essay-figure", { "wide": wide }]}>
-  <div class="image-wrapper">
-    <Image src={src} alt={alt} loading="lazy" />
-  </div>
+<figure class:list={["essay-figure", { wide, portrait }]}>
+  <Image
+    src={src}
+    alt={alt}
+    loading="lazy"
+    widths={[400, 800, 1200, Math.min(src.width, maxWidth * 2)]}
+    sizes={`(max-width: 768px) min(${maxWidth}px, 100vw - 48px), min(${maxWidth}px, 100vw - 80px)`}
+  />
   <figcaption>
     {caption}
     {citationHref && citationLabel && <> <sup><a href={citationHref}>{citationLabel}</a></sup></>}
@@ -25,63 +31,29 @@ import { Image } from 'astro:assets';
 
 <style>
   .essay-figure {
-    margin: 6rem auto;
+    margin: clamp(3rem, 7vw, 4.5rem) auto;
     width: 100%;
-    max-width: 900px;
   }
 
-  .essay-figure.wide {
-    max-width: 1100px;
+  .essay-figure.portrait {
+    max-width: 30rem;
   }
 
-  .image-wrapper {
-    border-radius: 4px;
-    overflow: hidden;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-  }
-
-  .image-wrapper:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  }
-
-  .image-wrapper img {
+  .essay-figure :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: transform;
-  }
-
-  .image-wrapper:hover img {
-    transform: scale(1.01);
+    margin: 0;
   }
 
   figcaption {
-    margin-top: 1.5rem;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--color-text-muted);
+    margin: 1rem auto 0;
+    max-width: 38em;
+    font-size: 0.85em;
+    line-height: 1.45;
+    color: var(--muted);
     font-style: italic;
     text-align: center;
-    padding: 0 2rem;
-  }
-
-  @media (max-width: 768px) {
-    .essay-figure {
-      margin: 4rem auto;
-      max-width: 100%;
-    }
-
-    .essay-figure.wide {
-      max-width: 100%;
-    }
-
-    figcaption {
-      font-size: 0.875rem;
-      padding: 0 1rem;
-    }
+    text-wrap: balance;
   }
 </style>

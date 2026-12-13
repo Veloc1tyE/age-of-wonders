@@ -26,7 +26,7 @@ const { insight, context } = Astro.props;
     font-weight: 400;
     line-height: 1.4;
     color: var(--text);
-    margin-bottom: 8px;
+    text-wrap: pretty;
   }
   
   .context {
@@ -35,6 +35,7 @@ const { insight, context } = Astro.props;
     color: var(--muted);
     line-height: 1.6;
     margin-top: 12px;
+    text-wrap: pretty;
   }
   
   @media (max-width: 640px) {

@@ -20,18 +20,14 @@ const { title = "Technical Appendix" } = Astro.props;
 </details>
 
 <style>
-  .appendix-toggle {
-    margin: 40px 0 0;
-  }
-
   .appendix-toggle__summary {
     list-style: none;
     cursor: pointer;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding: 6px 0;
+    gap: 12px;
+    padding: 22px 2px 22px 0;
     color: var(--text);
     transition: color 0.25s ease;
   }
@@ -42,7 +38,7 @@ const { title = "Technical Appendix" } = Astro.props;
 
   .appendix-toggle__title {
     font-family: "Cormorant Garamond", serif;
-    font-size: 36px;
+    font-size: clamp(24px, 6.5vw, 30px);
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: 0.3px;
@@ -59,7 +55,7 @@ const { title = "Technical Appendix" } = Astro.props;
 
   .appendix-toggle__state {
     font-family: "Inter", sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 0.6px;
     text-transform: uppercase;
   }
@@ -85,16 +81,19 @@ const { title = "Technical Appendix" } = Astro.props;
     transform: translateY(1px) rotate(225deg);
   }
 
-  .appendix-toggle__summary:hover {
-    color: var(--accent);
-  }
-
-  .appendix-toggle__summary:hover .appendix-toggle__control {
+  .appendix-toggle__summary:is(:hover, :focus-visible),
+  .appendix-toggle__summary:is(:hover, :focus-visible) .appendix-toggle__control {
     color: var(--accent);
   }
 
   .appendix-toggle__body {
-    margin-top: 8px;
+    padding-bottom: 32px;
+  }
+
+  @media (max-width: 360px), print {
+    .appendix-toggle__state {
+      display: none;
+    }
   }
 
   @media print {
@@ -105,10 +104,17 @@ const { title = "Technical Appendix" } = Astro.props;
 </style>
 
 <script>
+  function fragmentTarget(hash: string) {
+    if (!hash) return null;
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch {
+      return null;
+    }
+  }
+
   function openForHash() {
-    const hash = decodeURIComponent(location.hash.slice(1));
-    if (!hash) return;
-    const target = document.getElementById(hash);
+    const target = fragmentTarget(location.hash);
     if (!target) return;
     const details = target.closest("details.appendix-toggle") as HTMLDetailsElement | null;
     if (details && !details.open) {
@@ -122,9 +128,7 @@ const { title = "Technical Appendix" } = Astro.props;
     if (!node || typeof node.closest !== "function") return;
     const link = node.closest('a[href^="#"]');
     if (!link) return;
-    const id = decodeURIComponent((link.getAttribute("href") || "").slice(1));
-    if (!id) return;
-    const target = document.getElementById(id);
+    const target = fragmentTarget(link.getAttribute("href") || "");
     const details = target?.closest("details.appendix-toggle") as HTMLDetailsElement | null;
     if (details) details.open = true;
   }

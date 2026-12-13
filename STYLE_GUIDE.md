@@ -88,13 +88,13 @@ Look for the gesture that carries the meaning before writing the meaning out.
 
 ### A number acquires a body
 
-> Graphene aerogel, essentially frozen air with a carbon skeleton, has a density of 0.16 milligrams per cubic centimetre.
+> Graphene aerogel looks like a piece of frozen air. A cubic centimetre of it can contain as little as 0.16 milligrams of carbon.
 >
-> You can balance it on a flower petal without bending the stem.
+> You can balance the aerogel on a flower petal without bending the stem.
 
 [Create an Age of Wonders, “Materials That Defy Intuition”](src/content/essays/create-an-age-of-wonders.mdx), with the intervening helium comparison omitted here.
 
-The number establishes a property; the petal makes it imaginable. “Frozen air with a carbon skeleton” helps the reader picture the structure. The comparison performs explanatory work before it performs decorative work.
+“Looks like” gives us the freedom of *frozen air*. The measurement tells us what was weighed. The flower lets us feel how little that is.
 
 The passage stays with lightness long enough for us to feel it. Learn that patience: give a remarkable property something familiar to meet. The petal makes a number part of the reader's world.
 
@@ -102,7 +102,7 @@ The passage stays with lightness long enough for us to feel it. Learn that patie
 
 > The magic is in the assembly.
 
-In [Create an Age of Wonders, “Quantum Computing”](src/content/essays/create-an-age-of-wonders.mdx), this follows muscles, shells, spider silk, and coral made from familiar elements. “Assembly” names what those examples share. “Magic” belongs because the preceding matter has earned the feeling.
+In [Create an Age of Wonders, “Matter We Can Design”](src/content/essays/create-an-age-of-wonders.mdx), this follows muscles, shells, spider silk, and coral made from familiar elements. “Assembly” names what those examples share. “Magic” belongs because the preceding matter has earned the feeling.
 
 The line is valuable for what it compresses. Writing a seven-word sentence elsewhere will not reproduce the effect. Without the examples, it becomes a slogan. With three more explanations after it, it loses its air.
 
@@ -112,7 +112,7 @@ Earn the short sentence. Do not write towards a word count.
 
 > Sunlight lands pre-distributed, on roofs, fields, and mountainsides. The last village pays no distance premium.
 
-[It's All Energy, “Delivery”](src/content/essays/its-all-energy.mdx).
+[It's All Energy, “A Delivery”](src/content/essays/its-all-energy.mdx).
 
 The first sentence names the mechanism and gives it places. The second translates it into the experience of someone normally expensive to reach. “Last” carries the history of exclusion without requiring an argument about justice in the same breath.
 
@@ -130,9 +130,11 @@ The preceding account of smaller models and better software matters more than th
 
 ### A machine enters the dark
 
-> In compute terms, one pod is a modern AI supercomputer: the kind a government announces as a national asset. Leviathan lowers it into the dark.
+> In compute terms, one pod is a modern AI supercomputer, the kind a government announces as a national asset.
+>
+> Leviathan lowers it into the dark.
 
-[Leviathan, “The Unit”](src/content/essays/leviathan.mdx).
+[Leviathan, “A Supercomputer is Lowered into the Dark”](src/content/essays/leviathan.mdx).
 
 The comparison makes the pod's computational scale familiar. The next sentence supplies weight, depth, and movement. A national asset becomes one part of a larger machine. The verb *lowers* accomplishes more than another paragraph calling the project immense.
 
@@ -142,7 +144,7 @@ The essay must first establish that Leviathan is a proposal. Once the scene has 
 
 > The mountain carries what the vehicle never could.
 
-[Bridge to Infinity, “The Workhorse Stage”](src/content/essays/bridge-to-infinity.mdx).
+[Bridge to Infinity, “The Mountain is a Stage”](src/content/essays/bridge-to-infinity.mdx).
 
 The mountain carries infrastructure; that infrastructure takes work off the vehicle. The ordinary verb describes both the structure and the argument. The metaphor is already inside the design.
 
@@ -162,7 +164,7 @@ The explanation gives the reader enough to imagine the work. The image then has 
 
 > It carries its own harbour.
 
-[The Free Starship, “What Remains”](src/content/essays/the-free-starship.mdx).
+[The Free Starship, “A Voyage Without Empire”](src/content/essays/the-free-starship.mdx).
 
 The essay has spent its pages explaining fuel, repair, life support, and long journeys. The harbour gathers those provisions into one object the reader already understands. It also carries shelter and the possibility of leaving.
 
@@ -172,7 +174,7 @@ The sentence can be figurative because the account of autonomy is concrete. It w
 
 > The filings settled into curves. He warmed the wax and fixed them to the page.
 
-[Symbolic Superintelligence, “Change the Coordinates”](src/content/essays/symbolic-superintelligence.mdx).
+[Symbolic Superintelligence, “Changing the Coordinates”](src/content/essays/symbolic-superintelligence.mdx).
 
 Faraday's hands give the essay's mapmaking argument an origin. The reader can follow an invisible phenomenon becoming a durable mark. The verbs occur in the order of the work: settled, warmed, fixed.
 
@@ -206,7 +208,7 @@ Care, teaching, engineering, and sharing knowledge can all fulfil the instructio
 >
 > So keep walking.
 
-[Singularity, “The Smallest Thing”](src/content/essays/singularity.mdx).
+[Singularity, “For The Smallest Thing”](src/content/essays/singularity.mdx).
 
 The essay turns from speculative cosmology to a reason to live. Its final verb is deliberately ordinary. After black holes and possible universes, walking restores a human scale.
 
@@ -378,6 +380,12 @@ The scientific distinction travels with the image. A simulated reconstruction is
 
 ### Pull quotes and components
 
+Keep the blue rule and the wash of blue that fades into the page on `DataInsight`. The colour draws the eye to a discovery. Be selective about what earns that attention.
+
+An example can be true, vivid and beside the point. Read the passage without it. What becomes harder to see or feel? If nothing is lost, leave it out. Apply this test especially to callouts, which tell the reader what to remember.
+
+In [Perceptual Abundance](src/content/essays/perceptual-abundance.mdx), the reader goes from a single photograph of Earth to half a century on the same stretch of coast. A callout about a retreating glacier repeated that discovery and gave the glacier more prominence than the archive. The wonder is that we can go back and ask a question nobody thought to ask when the pictures were taken.
+
 Visual elements shape the pace as well as the argument. A pull quote can let a line resonate. A data insight can turn a large number into something the reader can hold. Repetition is welcome when it creates a pause, emphasis, or recognition; cut it when it merely explains again. Read the surrounding passage to judge the difference.
 
 Choose what deserves the reader's attention. “A gigawatt of computing in the span of a large building” reveals Leviathan's scale. “In the plume model, a compact hundred-gigawatt field exceeds the assumed thermal limit” elevates a technical qualification into the emotional centre of the page. That detail belongs in the explanation. The visual pause belongs to the idea the reader should carry away.
@@ -408,7 +416,19 @@ Read the essay through without editing. State its argument in one ordinary sente
 
 Write a short keep list before a change list. Include invitations, silences, repetitions, and open-ended language as well as exact images. Revision should know what it is protecting. “He reached for his camera” does not need improvement because a new editor has arrived.
 
-Then describe what each section changes in the reader's understanding. If two sections make the same move, combine or cut. If a conclusion requires a premise the reader never received, supply the premise before polishing the conclusion.
+Then describe what each section changes in the reader's understanding. If two sections make the same move, look for what changes on the return. If a conclusion requires a premise the reader never received, supply the premise before polishing the conclusion.
+
+### How much room does this passage need?
+
+Name the place where attention falters. Try the smallest change that helps. Read from a paragraph before the edit into the next section. If the shorter version is clearer but feels poorer, put back the detail you miss most and read again. Sometimes the original wins.
+
+In [Create an Age of Wonders](src/content/essays/create-an-age-of-wonders.mdx), a bird comes to rest on a twig. Several paragraphs later, “Go back to the twig the bird landed on.” The first time we were watching the bird. Now we want to know how a tree builds itself. The return lets us enter a new subject through something we can already see.
+
+Near the close, “Run the numbers again” gives the reader something to do. The paragraph before it gives them time to remember the thing they once wanted to build. A short invitation can need a long approach.
+
+In [Love is the Foundation](src/content/essays/love-is-the-foundation.mdx), “The door has been open all night” is enough. We already know who stayed. Now we know they were free to leave.
+
+Be just as precise about what needs correcting. In [Perceptual Abundance](src/content/essays/perceptual-abundance.mdx), the size of the black hole's shadow *agrees with* a prediction of general relativity. That is what the measurement can tell us. The writer can still hear a few bars of a mathematical symphony in it.
 
 ### Make the causal chain readable
 

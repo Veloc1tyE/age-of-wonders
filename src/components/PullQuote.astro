@@ -10,17 +10,20 @@
   .pull-quote {
     margin: 56px 0;
     padding: 0 0 0 32px;
-    border-left: 4px solid var(--accent-warm);
+    border-left: 2px solid var(--accent-warm);
     font-size: 36px;
     font-weight: 400;
     line-height: 1.35;
     letter-spacing: 0.2px;
     color: var(--text);
     font-style: italic;
+    text-wrap: balance;
   }
   
   .pull-quote :global(p) {
     margin: 0;
+    line-height: inherit;
+    text-wrap: inherit;
   }
   
   @media (max-width: 640px) {

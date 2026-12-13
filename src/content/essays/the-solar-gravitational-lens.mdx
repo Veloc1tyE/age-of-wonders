@@ -6,10 +6,7 @@ draft: false
 ogImage: "https://ageofwonders.org/og/the-solar-gravitational-lens.png"
 ---
 
-import Callout from '../../components/Callout.astro';
 import PullQuote from '../../components/PullQuote.astro';
-import DataInsight from '../../components/DataInsight.astro';
-import SummaryBox from '../../components/SummaryBox.astro';
 import Share from '../../components/Share.astro';
 import Figure from '../../components/Figure.astro';
 
@@ -20,14 +17,14 @@ import exoplanetsArt from '../../../public/images/exoplanets-artist-rendering.jp
 import solarSail from '../../../public/images/solar_sail.png';
 import CollapsibleAppendix from '../../components/CollapsibleAppendix.astro';
 
-Imagine a spacecraft hanging far beyond Pluto, fourteen times its distance from the Sun. Around the Sun, in its glare, the craft finds a thread-thin ring of light, an image encoded in gravity.
+Imagine a spacecraft far beyond Pluto. Looking back at the Sun, it finds a thread-thin ring of light in the glare. The light has come from a planet a hundred light-years away.
 
 Over months, a world resolves.
 
 <Figure
   src={sglExoplanet}
-  alt="Simulated SGL image of an Earth-like exoplanet showing continents, oceans, and clouds"
-  caption="Simulated reconstruction of an Earth-like exoplanet as viewed through the Solar Gravitational Lens."
+  alt="A simulation of a blue planet. Broad green land masses and streaks of white cloud emerge through a grid of blurred points."
+  caption="A simulated reconstruction of an Earth-like world through the Solar Gravitational Lens."
   wide={true}
 />
 
@@ -35,46 +32,44 @@ Over months, a world resolves.
 
 The Sun has been bending starlight for billions of years. And in that bending is a telescope we've never been able to reach.
 
-Einstein finished general relativity in 1915<sup><a href="#ref-1">[1]</a></sup>: matter shapes spacetime, and spacetime shapes motion.
+In Einstein's general relativity, matter curves spacetime. Light follows the curve.<sup><a href="#ref-1">[1]</a></sup>
 
-Light also traces the curvature of spacetime. Rays skimming the Sun are curved, which creates a long focal line<sup><a href="#ref-2">[2]</a></sup>. For rays at the solar edge, the focal line begins around 547 AU, roughly fourteen times Pluto's distance, and continues outward. Unlike a glass lens, the Sun's gravity doesn't focus to a point, but along a line. In 1979, physicist V.R. Eshleman named what it had always been: a telescope.<sup><a href="#ref-3">[3]</a></sup>
+Consider two rays of light from the same distant world. One just grazes the Sun. The other passes a little farther out. The first bends more sharply and crosses the line behind the Sun sooner. So the focus stretches out along a line.<sup><a href="#ref-2">[2]</a></sup>
+
+It begins some 547 times as far from the Sun as we are, about fourteen times the distance to Pluto. In 1979 the physicist V. R. Eshleman recognised what was waiting for us there. A telescope.<sup><a href="#ref-3">[3]</a></sup>
 
 <Figure
   src={sglLensing}
-  alt="Diagram showing how the Sun's gravity bends light from a distant exoplanet into an Einstein ring"
-  caption="Starlight passing near the Sun traces curved spacetime into a focal line."
+  alt="A ray from a star bends as it passes the Sun. To an observer on Earth the star appears higher in the sky than it is."
+  caption="We see a star in the direction its light was travelling when it reached us."
 />
 
 <span id="the-numbers"></span>
 
 ### A Continent Through a Metre of Mirror
 
-At visible wavelengths, the Solar Gravitational Lens (SGL) can amplify light by a factor of ~10¹¹ near the optical axis<sup><a href="#ref-4">[4]</a></sup>. One metre of mirror. Fourteen times Pluto's distance. A continent, resolved, on a world a hundred light-years away.
+Close to that line, the Solar Gravitational Lens can amplify light from a point on a distant planet a hundred billion times.<sup><a href="#ref-4">[4]</a></sup>
 
-Matching this resolution with a conventional interferometer requires baselines hundreds of kilometres wide. The Sun already spans that.
+To pick out a continent at that distance with an ordinary array of telescopes, you would have to spread them hundreds of kilometres apart. Out there, with the Sun doing the bending, you could start with one metre of mirror.
 
 <Figure
   src={sglInfographic}
-  alt="Infographic showing the Solar Gravitational Lens concept and mission architecture"
-  caption="A telescope at 550 AU, roughly fourteen times Pluto's distance, aligns with the Sun's focal line."
+  alt="Rays from a distant planet pass on either side of the Sun. They cross at different distances along the focal line. An observer on the line sees a ring."
+  caption="The focal line begins about 547 astronomical units from the Sun. One astronomical unit is the distance from Earth to the Sun."
   wide={true}
 />
 
 ## II. Cosmic Cartography
 
-[*Perceptual Abundance*](/essays/perceptual-abundance) followed the instruments that made the universe visible. Exoplanets mark a limit we have yet to cross.
+In [*Perceptual Abundance*](/essays/perceptual-abundance) we watched starlight pass through the air of a distant planet. From the colours missing in that light, we could tell there was carbon dioxide in the air.
 
-We've confirmed thousands of exoplanets. We know their sizes, orbits, and something of their atmospheres. We can infer whether a world is temperate. We can detect carbon dioxide in its air.
-
-The Solar Gravitational Lens would turn an Earth-like planet from a point of light into a place we can map.
+We can do that and still have no idea what the planet looks like.
 
 ### From Pixels to Geography
 
-The SGL reconstructs worlds with light and computation.
+The ring is the image. Light from many parts of the planet overlaps in it. Move the spacecraft a few metres sideways and the mixture changes. Measure the ring again. Move again.
 
-What arrives is an Einstein ring: every point on it contains a blurred contribution from much of the planet's disk. The spacecraft steps laterally through the focal region, records how the ring's brightness shifts at each position, and builds a dataset. Then reconstruction inverts that dataset into a map.
-
-It's closer to medical imaging than photography.
+Now ask which arrangement of light and dark on the planet could have given us all those readings. Work backwards and a map begins to appear. It's closer to medical imaging than photography.
 
 <PullQuote>
 
@@ -82,9 +77,9 @@ The physics is the instrument. Computation is the camera.
 
 </PullQuote>
 
-A one-metre telescope near 650 AU could reconstruct continents on an Earth-like world a hundred light-years away. A 2026 simulation recovered features roughly two hundred kilometres across; the <a class="xref" href="#appendix-a">mission studies</a> explore what finer maps would take.<sup><a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a> <a href="#ref-6">[6]</a></sup>
+In a 2026 simulation, a one-metre telescope 650 astronomical units from the Sun recovered features roughly two hundred kilometres across on a globe the size of Earth, a hundred light-years away. The <a class="xref" href="#appendix-a">mission studies</a> ask how much finer the map could be.<sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup><sup><a href="#ref-6">[6]</a></sup>
 
-You could see *geography*. A slow reveal: continents, cloud systems, bright ice, assembled over months of light and computation. The marks of a world still changing, or one long frozen in place.
+You could see *geography*. A cloud passes over the edge of a continent. The planet turns. Next time round the cloud has gone. The coast is still there.
 
 <span id="iii-the-engineering-challenge"></span>
 
@@ -94,102 +89,92 @@ You could see *geography*. A slow reveal: continents, cloud systems, bright ice,
 
 ### A Generation to Reach the Lens
 
-547 AU is far. Pluto orbits at roughly 40 AU. Voyager 1, launched in 1977, is still short of 550 AU<sup><a href="#ref-7">[7]</a></sup>; at its pace, the focal line is more than a century away. Proposed solar sails would dive close to the Sun to gain speed. Laser propulsion could push faster still.<sup><a href="#ref-8">[8]</a><a href="#ref-9">[9]</a><a href="#ref-10">[10]</a></sup> The mission designs aim for 15–25 years.
+Voyager 1 travels about three and a half astronomical units a year. At that speed the journey from the Sun to the start of the focal line would take more than a century and a half.<sup><a href="#ref-7">[7]</a></sup>
+
+To get there in a generation, we might first have to fly the other way. Dive towards the Sun, spread a sail in the fierce light and let that light push us out.<sup><a href="#ref-8">[8]</a></sup> A laser could give a sail a further push.<sup><a href="#ref-9">[9]</a></sup><sup><a href="#ref-10">[10]</a></sup>
 
 <Figure
   src={solarSail}
-  alt="Solar sail spacecraft concept for high-speed deep space missions"
-  caption="Solar sail concept: diving close to the Sun and using intense photon pressure to reach 550 AU in roughly two decades."
+  alt="A broad triangular sail catches the light of the Sun above the bright rim of a planet."
+  caption="A solar sail. The nearer it passes to the Sun, the harder the light pushes."
 />
 
 <span id="the-hard-parts"></span>
 
 ### Holding a Moving World in Focus
 
-Navigation is the central operating problem. At 30 parsecs, the projected Earth is only about 1.3 kilometres wide in the image plane. The craft must know where it is within that moving plane while the planet, its star, and the Sun all move. Ion thrusters provide control. Metrology provides the map.
+At 650 astronomical units, the image of that whole Earth fits across 1.3 kilometres. Move ten metres and you've travelled a hundred kilometres across the world you're mapping.<sup><a href="#ref-6">[6]</a></sup>
 
-SGL imaging is computational astronomy. The inverse methods exist. The open test is whether they recover stable geography through photon noise, corona light, cloud change, calibration error, and imperfect navigation<sup><a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a> <a href="#ref-6">[6]</a></sup>.
+And the map won't hold still. The planet moves around its star. The star moves. Even our Sun sways under the pull of its planets. The craft has to follow all of them while keeping track of those ten-metre steps.<sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup><sup><a href="#ref-6">[6]</a></sup>
 
 <span id="the-mission"></span>
 
 ### One World, One Long Stare
 
-Mission studies favour modular spacecraft launched in sequence and assembled in flight. Each target needs its own optical axis, so a catalogue requires a fleet of missions rather than one steerable flagship<sup><a href="#ref-11">[11]</a></sup>.
+You choose your destination before you leave. To look towards another star you would need to be somewhere else on the far side of the Sun. One mission proposal sends small spacecraft in succession to assemble an observatory in flight. A catalogue of stars would take a fleet.<sup><a href="#ref-11">[11]</a></sup>
 
-Each carries a metre-class telescope, a coronagraph to block the Sun's glare<sup><a href="#ref-12">[12]</a></sup>, and ion propulsion for years of station-keeping. Radioisotope generators provide power. An optical link carries the data home: a thread of light across the dark.
-
-We've already identified suitable worlds beyond our solar system. We already have viable SGL concepts. What remains is engineering, funding, and will.
+A coronagraph screens out the bright face of the Sun.<sup><a href="#ref-12">[12]</a></sup> Ion thrusters keep the telescope on the move. Radioisotope generators supply power. An optical link carries the data home, a thread of light across the dark.
 
 ## IV. Cataloguing the Galaxy
 
-Over the coming decades, we could build a catalogue:
+Where would you send the first one? Proxima b. TRAPPIST-1e. LHS 1140 b.
 
-Continents resolved. Ice caps tracked across seasons. And the same ring that carries the light carries its spectrum: perhaps the chemical signs of life<sup><a href="#ref-4">[4]</a></sup>.
+At first, a continent. A season later, an ice cap in retreat. The ring carries a spectrum too. Perhaps, in the same light that gives us a coastline, the chemical signs of life.<sup><a href="#ref-4">[4]</a></sup>
 
-Each probe, a dedicated observatory: one star, one world, one long stare. So we'd prioritise the nearest candidates, temperate worlds with atmospheric hints worth following up. Proxima b. TRAPPIST-1e. LHS 1140 b.
+One star, one world, one long stare.
 
 <Figure
   src={exoplanetsArt}
-  alt="Artist's rendering of diverse exoplanets"
-  caption="Artist's impression of distant worlds. An SGL mission would spend years observing one chosen target."
+  alt="Rows of imagined planets, some banded, some almost black, some lit in crescents of pink, white and blue."
+  caption="An artist's gallery of exoplanets. Imagine turning the pages of a catalogue of real ones."
 />
 
 ## V. An Age of Wonders Lies Beyond
 
-The Solar Gravitational Lens has existed since the Sun formed. Every star creates one. The optics follow from general relativity. The price is institutional: decades of patience, billions of dollars, and a mission that pays off only once it's farther than any spacecraft we've ever flown.
+Every star makes a lens. Ours has been here since the Sun formed. What it asks of us is decades of patience, billions of dollars and the will to send a telescope farther than any spacecraft has ever flown.
 
-For most of history, knowledge required presence. Then telescopes made distance visible. The SGL would do something stranger: turn a star into an instrument and make geography visible at interstellar range.
+For most of history, if you wanted to draw a coast, somebody had to go there. We may have maps of other worlds before we have ships that can reach them.
+
+Imagine growing up knowing the outline of Africa, the curve of South America and the shape of a continent under another sun.
 
 And the maps have a vessel. [*The Free Starship*](/essays/the-free-starship) goes where the lens has looked.
 
-After planetfall, it sends a probe to the destination star's focal line. The station that mapped the world becomes one end of an interstellar link. Eshleman's title promised both: observations and communications.<sup><a href="#ref-3">[3]</a></sup>
+After planetfall it sends a probe to the other star's focal line. The station that mapped the world becomes one end of an interstellar link. Both uses were there in the title of Eshleman's paper. Observations and communications.<sup><a href="#ref-3">[3]</a></sup>
 
-At 650 AU, a small spacecraft stares at a thread-thin ring of light around the Sun, an Einstein ring carrying light from another world. Over months, a continent appears.
+Far beyond Pluto, a small spacecraft stares at a thread-thin ring of light around the Sun. Over months, a continent appears.
 
 **The Sun built the lens. We can build the mission.**
 
 <Share
   title="The Solar Gravitational Lens"
-  description="Photographing continents on distant worlds by turning the Sun into a telescope."
+  description="Photographing distant worlds by turning the Sun into a telescope."
 />
 
 ---
 
 <CollapsibleAppendix title="Technical Appendix">
 
-*Values are representative of published mission studies. Exact figures depend on wavelength, coronagraph design, and reconstruction assumptions.*
+### <span id="a-mission-physics"></span><span id="appendix-a" class="appendix-anchor"></span>A. How Much of a World Can We See?
 
-### <span id="appendix-a" class="appendix-anchor"></span>A. Mission Physics
+**Where to look.** A ray grazing the Sun bends by about 1.75 arcseconds. For solar radius $R_\odot$ and Schwarzschild radius $r_g$, the nearest focus lies at $f = R_\odot^2/(2r_g)$, about 547 astronomical units (AU). Rays passing farther out meet the axis farther away. The peak amplification for a point source at optical wavelengths is of order $10^{11}$. The telescope averages over part of that pattern.<sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-4">[4]</a></sup>
 
-*Deconvolution recovers the map—analogous to Event Horizon Telescope imaging.*
+For an ordinary telescope, divide the wavelength by the angle the feature spans to estimate the baseline. At 100 light-years, 1,000 km spans about $10^{-12}$ radians. In green light, at 500 nanometres, that puts two mirrors about 470 km apart. Gathering enough light is a separate problem.
 
-- **Focal distance:** The focal line begins at ~547 AU (where f = R☉²/2rg, with rg the Sun's Schwarzschild radius) and extends outward. Light grazing the Sun's limb is deflected by ~1.75 arcseconds. See [2], [4] for derivations.
+**How far to move.** In the 2026 simulation, the planet is 30 parsecs away, about 98 light-years. The telescope, 650 AU from the Sun, scans an image 1,338 metres across. Divide it into 128 steps and each step covers 10.46 metres at the telescope, or about 100 km on the planet.<sup><a href="#ref-6">[6]</a></sup>
 
-- **Optical gain:** ~10¹⁰–10¹¹ brightness amplification at optical/near-IR wavelengths [4]. This pushes the photon budget into a fundamentally different regime from conventional telescopes.
+**How long to look.** Half an hour at each of 128 × 128 positions adds up to 341 days of exposure, before travel between samples or repeat visits. The spacing of the samples sets a limit on detail. Noise and blur cost more. The reconstruction recovered patterns around 230 km across in the reference case and 200 km with more photons.<sup><a href="#ref-6">[6]</a></sup>
 
-- **Image formation:** The planet appears as an Einstein ring. At 30 parsecs and 650 AU, the projected Earth is about 1.3 kilometres wide. A ten-metre image-plane step corresponds to roughly a hundred kilometres on the source [6].
+Earlier studies asked what it would take to reach tens of kilometres.<sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup> The later test starts with a known map of Earth and asks how much survives a simulated observation. That gives us something an actual first visit cannot give us. We know what should be on the map.
 
-- **Integration time:** Months to a year. Earlier idealised models support megapixel-class maps [4, 5]. The 2026 end-to-end benchmark recovers 200–230-kilometre broadband structure under its stated assumptions [6]. Nearer targets require less time.
+### <span id="b-falsifier-register"></span><span id="appendix-b" class="appendix-anchor"></span>B. What Could Keep the Map from Appearing?
 
-- **Propulsion:** Solar sails with sundiver manoeuvres can achieve tens of AU/year exit velocities [8]. Laser propulsion could reduce times further [9].
+**B.1. Glare.** At visible wavelengths the solar plasma bends the light much less than at radio wavelengths.<sup><a href="#ref-12">[12]</a></sup> The corona still shines around the occulted Sun. A telescope must be able to pick the ring out of that light. If the ring is lost in the noise, the rest of the calculation buys us nothing.
 
-- **Navigation:** Metre-to-ten-metre transverse metrology and control maintained for years. The Sun, telescope, and target must remain aligned while all three move [6].
+**B.2. Navigation.** Can a probe track a moving image to within metres for years? A ten-metre error puts a reading about a hundred kilometres from where it belongs. The map degrades before the mission fails.<sup><a href="#ref-6">[6]</a></sup>
 
-- **Mission architecture:** Modular spacecraft launched in sequence provide redundancy and assemble in flight [11]. Each target requires a separate mission along its own focal line. Optical laser links return data from 550+ AU.
+**B.3. A moving target.** Try reconstructing a rotating, cloudy Earth as if it were a still photograph. The test fails. Compare repeated views at the same stage of rotation and persistent features begin to return. The 2026 experiment includes counting noise, changing brightness, errors in position and calibration, and residual sunlight. Real weather and a complete instrument remain to be tested.<sup><a href="#ref-6">[6]</a></sup>
 
-- **Why no alternative works:** Space interferometers need ~100 km baselines. Fast flybys spend only minutes at target with prohibitive communication challenges. Each non-SGL approach falls 2–5 orders of magnitude short [4].
-
-### <span id="appendix-b" class="appendix-anchor"></span>B. Falsifier Register
-
-*The essay's claims, and what would break them. The gates are physical rather than calendared: the lens waits on engineering, not on events with schedules.*
-
-**B.1 — The corona, at first mission-level study.** The claim: optical-wavelength imaging survives the Sun's glare behind a coronagraph, because corona noise that is severe at radio wavelengths is far weaker at optical ones [12]. This is the register's foundation stone. If mission-level modelling or a precursor coronagraph demonstration shows the ring's photon budget drowned at optical wavelengths for an Earth analogue at tens of parsecs, the imaging claim fails at its root. Every other entry assumes B.1 holds.
-
-**B.2 — Navigation, at first deep-space demonstration.** The claim: metre-to-ten-metre image-plane metrology and control held for years. If precursor flights cannot hold that class, the 200–230-kilometre reconstruction coarsens beyond continental geography. The map degrades before the mission fails.
-
-**B.3 — The reconstruction, checkable now.** Earlier idealised models support megapixel maps [4, 5]. A 2026 benchmark adds photon noise, temporal variability, coronal residuals, detector calibration, optical-model error, and navigation error. It recovers 200–230-kilometre broadband structure, not tens-of-kilometre detail [6]. The body therefore claims continental geography. Fine coastlines remain the stretch case.
-
-**B.4 — The transit, at first sundiver.** The 15–25 year timeline requires sundiver solar sails reaching tens of AU per year [8], or laser propulsion faster still [9, 10]. If the first flown sundiver-class sail falls an order of magnitude short, the focal line recedes to Voyager timescales and the mission slips a generation. The lens does not move. It waits.
+**B.4. The voyage.** To reach 547 AU in 15–25 years takes an average of 22–36 AU a year. Solar sails and laser propulsion are proposals for crossing that gap.<sup><a href="#ref-8">[8]</a></sup><sup><a href="#ref-9">[9]</a></sup><sup><a href="#ref-10">[10]</a></sup><sup><a href="#ref-11">[11]</a></sup> Fall an order of magnitude short and we're back on Voyager's timescale. The lens does not move. It waits.
 
 </CollapsibleAppendix>
 
@@ -198,41 +183,36 @@ At 650 AU, a small spacecraft stares at a thread-thin ring of light around the S
 <CollapsibleAppendix title="References">
 
 <span id="ref-1">[1]</span> Einstein, A. (1915). <a href="https://en.wikisource.org/wiki/Translation:The_Field_Equations_of_Gravitation" target="_blank" rel="noopener noreferrer">"Die Feldgleichungen der Gravitation" / "The Field Equations of Gravitation."</a> *Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften* (Berlin), 844–847.
-(Einstein's field equations establishing general relativity. Foundation for gravitational lensing.)
 
 <span id="ref-2">[2]</span> Einstein, A. (1936). <a href="https://doi.org/10.1126/science.84.2188.506" target="_blank" rel="noopener noreferrer">"Lens-Like Action of a Star by the Deviation of Light in the Gravitational Field."</a> *Science* 84(2188), 506–507.
-(Einstein's original calculation showing that a star can act as a gravitational lens.)
 
 <span id="ref-3">[3]</span> Eshleman, V.R. (1979). <a href="https://doi.org/10.1126/science.205.4411.1133" target="_blank" rel="noopener noreferrer">"Gravitational Lens of the Sun: Its Potential for Observations and Communications over Interstellar Distances."</a> *Science* 205(4411), 1133–1135.
-(First proposal to use the solar gravitational lens for astronomy and interstellar communications.)
 
-<span id="ref-4">[4]</span> Turyshev, S.G. & Toth, V.T. (2020). <a href="https://arxiv.org/abs/2002.11871" target="_blank" rel="noopener noreferrer">"Direct Multipixel Imaging and Spectroscopy of an Exoplanet with a Solar Gravity Lens Mission."</a> arXiv:2002.11871.
-(A 1-metre telescope at 550 AU could image an Earth analogue at 30 pc with ~10 km-scale resolution.)
+<span id="ref-4">[4]</span> Turyshev, S.G. et al. (2020). <a href="https://arxiv.org/abs/2002.11871" target="_blank" rel="noopener noreferrer">"Direct Multipixel Imaging and Spectroscopy of an Exoplanet with a Solar Gravity Lens Mission."</a> NASA NIAC Phase II report, arXiv:2002.11871. The 10 km estimate assumes a one-metre telescope and a planet at 30 parsecs.
 
 <span id="ref-5">[5]</span> Turyshev, S.G. & Toth, V.T. (2023). <a href="https://doi.org/10.1103/PhysRevD.107.104063" target="_blank" rel="noopener noreferrer">"Imaging faint sources with the extended solar gravitational lens."</a> *Physical Review D* 107, 104063.
-See also: <a href="https://arxiv.org/abs/2301.07495" target="_blank" rel="noopener noreferrer">open version, arXiv:2301.07495.</a>
-(Updated modelling of imaging faint sources, solar oblateness effects, and deconvolution feasibility.)
+<a href="https://arxiv.org/abs/2301.07495" target="_blank" rel="noopener noreferrer">Open version, arXiv:2301.07495.</a> Includes the effect of the Sun's departure from a perfect sphere.
 
 <span id="ref-6">[6]</span> Turyshev, S.G. (2026). <a href="https://arxiv.org/abs/2606.14899" target="_blank" rel="noopener noreferrer">"Direct High-Resolution Imaging of Earth-like Exoplanets with the Solar Gravitational Lens."</a> arXiv:2606.14899.
-(An end-to-end scalar benchmark including photon noise, temporal variability, coronal and calibration residuals, model mismatch, and navigation error; 200–230-kilometre recovered broadband structure for an Earth analogue at 30 pc with a one-metre telescope at 650 AU.)
+Simulated reconstruction using a map of Earth as the source. See the 128 × 128 scan and tests with time-varying clouds.
 
-<span id="ref-7">[7]</span> NASA Science / Jet Propulsion Laboratory. <a href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" target="_blank" rel="noopener noreferrer">"Where Are Voyager 1 and Voyager 2 Now?"</a>
-(Current probe distances, for context on deep-space timelines.)
+<span id="ref-7">[7]</span> NASA / Jet Propulsion Laboratory. <a href="https://science.nasa.gov/mission/voyager/fast-facts/" target="_blank" rel="noopener noreferrer">"Voyager Fast Facts."</a> Voyager 1's outward speed and the <a href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" target="_blank" rel="noopener noreferrer">positions of the two probes.</a>
 
 <span id="ref-8">[8]</span> Landis, G.A. (2016). <a href="https://arxiv.org/abs/1604.06351" target="_blank" rel="noopener noreferrer">"Mission to the Gravitational Focus of the Sun: A Critical Analysis."</a> arXiv:1604.06351.
-(Critical analysis of SGL mission feasibility and propulsion, including solar-sail architectures.)
+For the fast-sail proposal see Davoyan, A. et al., <a href="https://ntrs.nasa.gov/citations/20250008150" target="_blank" rel="noopener noreferrer">*Extreme Metamaterial Solar Sails for Breakthrough Space Exploration*</a>, NASA NIAC Phase II report.
 
 <span id="ref-9">[9]</span> Manchester, Z. & Loeb, A. (2017). <a href="https://arxiv.org/abs/1609.09506" target="_blank" rel="noopener noreferrer">"Stability of a Light Sail Riding on a Laser Beam."</a> *Astrophysical Journal Letters* 837, L20.
-(Laser-sail propulsion dynamics relevant to fast SGL delivery.)
 
 <span id="ref-10">[10]</span> Breakthrough Initiatives. <a href="https://breakthroughinitiatives.org/initiative/3" target="_blank" rel="noopener noreferrer">"Breakthrough Starshot."</a>
-(Laser-sail mission concept relevant to SGL delivery architectures.)
+A proposal to drive very light spacecraft with lasers. A metre-class observatory would make different demands on the sail.
 
 <span id="ref-11">[11]</span> NASA Innovative Advanced Concepts (NIAC) (2020). <a href="https://www.nasa.gov/general/direct-multipixel-imaging-and-spectroscopy-of-an-exoplanet-with-a-solar-gravitational-lens-mission/" target="_blank" rel="noopener noreferrer">"Direct Multipixel Imaging and Spectroscopy of an Exoplanet with a Solar Gravitational Lens Mission."</a>
-(NASA-funded mission concept development for the SGL observatory architecture.)
+The proposed fleet could study several bodies in a single planetary system. For motion of the image see <a href="https://arxiv.org/abs/2112.03019" target="_blank" rel="noopener noreferrer">the navigation study, arXiv:2112.03019.</a>
 
 <span id="ref-12">[12]</span> Turyshev, S.G. & Toth, V.T. (2018). <a href="https://arxiv.org/abs/1810.06627" target="_blank" rel="noopener noreferrer">"Diffraction of light by the gravitational field of the Sun and the solar corona."</a>
-(SGL modelling including solar-corona plasma effects: severe at radio wavelengths, far weaker at optical wavelengths, hence the coronagraph.)
+On the effect of solar plasma at different wavelengths. The coronagraph addresses a separate problem, the brightness of the solar disc.
+
+NASA (2022). <a href="https://science.nasa.gov/asset/webb/exoplanet-wasp-39-b-nirspec-transmission-spectrum/" target="_blank" rel="noopener noreferrer">"Exoplanet WASP-39 b (NIRSpec Transmission Spectrum)."</a> The carbon dioxide detection in section II was on a hot gas giant.
 
 </CollapsibleAppendix>
 

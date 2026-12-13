@@ -48,6 +48,38 @@ a:hover{ color:var(--accent); }
   overflow-wrap: anywhere;
 }
 
+.essay-prose :is(h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.essay-prose p {
+  text-wrap: pretty;
+}
+
+.essay-prose sup {
+  font-size: 0.68em;
+  line-height: 0;
+}
+
+.essay-prose sup a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.essay-prose sup a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.essay-prose [id] {
+  scroll-margin-top: 2rem;
+}
+
+.essay-prose > .share-section ~ hr {
+  margin: 0;
+  opacity: 1;
+}
+
 /* Internal cross-references (appendix sections and inter-essay links).
    One quiet visual language for every knowledge-graph edge: faint dotted
    underline by default, accent on hover. Keeps long woven links from reading
@@ -240,19 +272,25 @@ hr{
   line-height: 1.6;
   overflow-x: auto;
   display: block;
+  /* Let the edges of a wide table show which way it can still scroll. */
+  background:
+    linear-gradient(to right, #fafafa 30%, transparent) left center / 32px 100% local no-repeat,
+    linear-gradient(to left, #fafafa 30%, transparent) right center / 32px 100% local no-repeat,
+    radial-gradient(farthest-side at 0 50%, #0002, transparent) left center / 12px 100% no-repeat,
+    radial-gradient(farthest-side at 100% 50%, #0002, transparent) right center / 12px 100% no-repeat;
 }
 
 .prose thead th {
   text-align: left;
-  padding: 0 24px 12px 0;
+  vertical-align: bottom;
+  padding: 0 18px 12px 0;
   font-family: "Inter", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
+  line-height: 1.35;
+  text-wrap: balance;
   color: var(--muted);
   border-bottom: 1px solid var(--text);
-  white-space: nowrap;
 }
 
 .prose thead th:last-child {
@@ -268,7 +306,7 @@ hr{
 }
 
 .prose tbody td {
-  padding: 13px 24px 13px 0;
+  padding: 13px 18px 13px 0;
   vertical-align: top;
   color: var(--text);
 }
@@ -277,16 +315,26 @@ hr{
   padding-right: 0;
 }
 
-/* KaTeX */
-.katex-display{ 
-  overflow-x:auto; 
-  overflow-y:hidden; 
-  padding: 16px 0; 
-  margin: 28px 0;
+.prose table td > .xref {
+  white-space: nowrap;
 }
 
-.katex{
-  font-size: 1.1em;
+/* KaTeX keeps fractions and other indivisible terms together inside each base. */
+.essay-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.3em 0;
+  margin: 1.4em 0;
+}
+
+.essay-prose .katex-display > .katex {
+  white-space: normal;
+  font-size: 1em;
+  line-height: 1.7;
+}
+
+.essay-prose .katex {
+  font-size: 1em;
 }
 
 /* Essay card hover effects */
@@ -317,8 +365,26 @@ h2 {
   }
   
   .title{
-    font-size: 48px;
+    font-size: clamp(36px, 12vw, 48px);
     letter-spacing: 1px;
+  }
+
+  .wrap {
+    padding-block: 40px 64px;
+  }
+
+  .nav {
+    gap: 12px;
+    justify-content: space-between;
+    max-width: 360px;
+    margin-top: 22px;
+    padding-top: 14px;
+    font-size: clamp(13px, 3.6vw, 15px);
+  }
+
+  .nav a {
+    letter-spacing: normal;
+    padding-block: 5px;
   }
   
   .tagline{
@@ -326,7 +392,7 @@ h2 {
   }
   
   .prose h1{
-    font-size: 38px;
+    font-size: clamp(32px, 9.75vw, 38px);
   }
   
   .prose h2{
@@ -335,6 +401,23 @@ h2 {
   
   .prose h3{
     font-size: 24px;
+  }
+
+  .prose table {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .prose table :is(th, td):not(:last-child) {
+    padding-right: 14px;
+  }
+
+  .prose thead th {
+    font-size: 12px;
+  }
+
+  .essay-prose .katex-display > .katex {
+    font-size: 0.95em;
   }
   
   h2 {
