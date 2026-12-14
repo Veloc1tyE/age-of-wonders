@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <base href="/play/infinite-canvas/">
+  <title>Play Infinite Canvas — Age of Wonders</title>
+  <meta name="description" content="Carry light through eleven playable movements of the Age of Wonders.">
+  <link rel="icon" href="/favicon.svg">
+  <style>
+    :root{--paper:#fafafa;--ink:#18191d;--night:#05060a;--edge:clamp(12px,2vw,36px);color-scheme:light}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none}
+    body.night{color:#f6f5ea;background:var(--night);color-scheme:dark}
+    button,a{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0;text-decoration:none}
+    button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;border-radius:32px}
+    [hidden]{display:none!important}
+    :focus-visible{outline:2px solid #7bb4db;outline-offset:2px}
+    #panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);color:var(--ink);padding:50px 8vw;text-align:center}
+    h1{font:normal clamp(32px,5.6vw,66px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0 0 24px}
+    #panel p{margin:0;max-width:42ch}
+    #panel a{text-decoration:underline;text-underline-offset:4px;margin-top:18px}
+    progress{appearance:none;width:min(260px,50vw);height:3px;border:0;background:#e5e5e6;margin:24px 0;border-radius:2px;overflow:hidden}
+    progress::-webkit-progress-bar{background:#e2e4e7}
+    progress::-webkit-progress-value{background:#6a95bc;transition:width .25s}
+    #stage{position:absolute;inset:0;display:grid;place-items:center}
+    #canvas{display:block;width:min(100vw,200vh);height:min(100vh,80vw);width:min(100vw,200dvh);height:min(100dvh,80vw);outline:none;touch-action:none}
+    .playing #canvas{cursor:none}
+    header{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+    header button{pointer-events:auto}
+    header div{display:flex;gap:2px}
+    #back{padding:0 13px 0 9px}
+    header button:hover{background:#80808024}
+    svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:none}
+    .night header button{filter:drop-shadow(0 1px 4px #000);color:#fff}
+    .playing header{opacity:.72}
+    .playing header:hover,.playing header:focus-within{opacity:1}
+    #tip,#touch-menu{display:none}
+    @media(max-height:600px),(max-width:800px),(pointer:coarse){
+      body.paused #touch-menu{display:flex;position:absolute;inset:0;background:var(--night);color:#f6f5ea;color-scheme:dark;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:44px 12px 12px}
+      #touch-menu h2{font:normal clamp(32px,6vh,46px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 0 10px}
+      #touch-menu button,#moves{width:min(80vw,340px);padding:12px 18px;min-height:48px;font:inherit;border-radius:28px;font-size:16px}
+      #touch-menu button{color:var(--ink);background:#f6f5ea}
+      #moves{background:#11121a;color:#f6f5ea;border:1px solid #ffffff42}
+      .paused header{color:#f6f5ea}
+    }
+    @media(max-aspect-ratio:4/5){
+      body[data-movement="0"] #canvas{height:min(105vw,100dvh)}
+      #tip{display:block;position:absolute;bottom:max(5vh,env(safe-area-inset-bottom));width:100%;text-align:center;font-size:13px;letter-spacing:.01em;opacity:.78}
+    }
+    @media(max-height:520px){header{top:env(safe-area-inset-top)}header button{font-size:12px}#back{padding:0 6px}svg{width:18px}}
+    @media(hover:hover){.playing.idle header:not(:hover,:focus-within){opacity:0;transition:opacity .65s}}
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Infinite Canvas. Click, tap or press a key to begin. Move with the pointer, touch, WASD or arrows. Hold with a press or the space bar. Escape opens the menu."></canvas>
+    <div id="tip" hidden>Turn your screen sideways for a wider view.</div>
+  </main>
+  <div id="panel" role="status">
+    <h1>Infinite Canvas</h1>
+    <p id="message">Loading the game…</p>
+    <progress max="100" value="5" aria-label="Game loading"></progress>
+    <a id="retry" href="./" hidden>Try again</a>
+  </div>
+  <section id="touch-menu" aria-label="Pause menu">
+    <h2>Paused</h2>
+    <button id="resume">Resume</button>
+    <select id="moves" aria-label="Choose a movement"><option value="" disabled selected>Choose a movement</option></select>
+  </section>
+  <header>
+    <button id="back" aria-label="Back to Age of Wonders"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Back</button>
+    <div id="bar" hidden>
+      <button id="pause" title="Pause (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+      <button id="sound" title="Mute (M)" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+      <button id="expand" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+    </div>
+  </header>
+  <script type="module">
+    const $=id=>document.getElementById(id), canvas=$('canvas'), progress=document.querySelector('progress')
+    const embedded=parent!==window, body=document.body
+    const storage=(key,value)=>{
+      try {
+        const name='infiniteCanvas.'+key
+        if(value!==undefined)localStorage.setItem(name,String(value))
+        return Number(localStorage.getItem(name))||0
+      } catch { return 0 }
+    }
+    let game, ready=false, failed=false, idleTimer
+    const highest=()=>Math.max(1,Math.min(12,storage('reached')|0))
+    const tell=type=>{ if(embedded)parent.postMessage({game:'infinite-canvas',type},location.origin) }
+    function leave(){
+      if(embedded)tell('exit')
+      else location.assign('/game/')
+    }
+    $('back').onclick=leave
+    const resize=()=>{
+      const w=canvas.clientWidth,h=canvas.clientHeight
+      if(!w||!h)return
+      const scale=Math.min(devicePixelRatio||1,1920/w,1200/h)
+      const width=Math.max(2,Math.round(w*scale)),height=Math.max(2,Math.round(h*scale))
+      if(canvas.width!==width)canvas.width=width
+      if(canvas.height!==height)canvas.height=height
+    }
+    new ResizeObserver(resize).observe(canvas)
+    resize()
+    function describe(id,text){
+      $(id).setAttribute('aria-label',text)
+      $(id).title=text+' ('+({expand:'F',pause:'Esc',sound:'M'})[id]+')'
+    }
+    const full=()=>{
+      if(!document.fullscreenEnabled)return
+      const task=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+      task.catch(()=>{})
+    }
+    $('expand').hidden=!document.fullscreenEnabled
+    document.addEventListener('fullscreenchange',()=>{describe('expand',document.fullscreenElement?'Exit full screen':'Full screen');resize()})
+    function wake(){
+      body.classList.remove('idle')
+      clearTimeout(idleTimer)
+      idleTimer=setTimeout(()=>body.classList.add('idle'),3200)
+    }
+    for(const type of ['pointermove','pointerdown','keydown'])window.addEventListener(type,wake)
+    function failure(){
+      if(failed)return
+      failed=true
+      game?.releaseControls?.()
+      game?.canvasAudio?.pause?.(true)
+      body.className=''
+      $('bar').hidden=progress.hidden=true
+      $('panel').hidden=$('retry').hidden=false
+      $('message').textContent='The game couldn’t start. Check your connection and that WebGL 2 is enabled, or use a desktop download.'
+      tell('error')
+    }
+    canvas.addEventListener('webglcontextlost',failure)
+    window.addEventListener('error',event=>{if(event.error)failure()})
+    function report(index,paused,muted,reached){
+      if(failed)return
+      if(index>storage('reached'))storage('reached',index)
+      storage('muted',Number(muted))
+      body.dataset.movement=String(index)
+      body.classList.toggle('night',index>0)
+      body.classList.toggle('paused',paused)
+      if(paused){
+        for(const option of $('moves').options)option.disabled=!option.value||+option.value>reached
+        $('moves').value=''
+      }
+      body.classList.toggle('playing',index>0&&!paused)
+      $('bar').hidden=false
+      $('pause').hidden=index===12
+      describe('pause',paused?'Resume':'Pause')
+      document.querySelector('#pause path').setAttribute('d',paused?'M6 4 20 12 6 20Z':'M8 5v14m8-14v14')
+      describe('sound',muted?'Enable sound':'Mute')
+      document.querySelector('#sound path:last-child').setAttribute('d',muted?'M16 9l6 6m-6 0 6-6':'M16 8q4 4 0 8m3-11q7 7 0 14')
+      if(!ready){
+        ready=true
+        $('panel').hidden=true
+        $('tip').hidden=false
+        canvas.focus({preventScroll:true})
+        tell('ready')
+      }
+      wake()
+    }
+    try {
+      if(!window.WebGL2RenderingContext)throw Error('WebGL 2 unavailable')
+      const create=(await import('./canvas.mjs')).default
+      progress.value=20
+      const base=new URL('./',document.baseURI)
+      game=await create({
+        canvas, toggleScreen:full, failed:failure, leave, report,
+        movementTitle:(i,title)=>$('moves').add(new Option(i+' · '+title,String(i))),
+        locateFile:file=>new URL(file,base).href, canvasAudioRoot:new URL('assets/audio/',base).href,
+        reached:highest(), resumeGame:location.hash==='#continue'&&storage('reached')>0, quiet:!!storage('muted'),
+        onAbort:failure,
+        setStatus(message){
+          const match=message.match(/\((\d+)\s*\/\s*(\d+)\)/)
+          if(match)progress.value=Math.max(progress.value,20+Number(match[1])/Number(match[2])*65)
+          else if(!message){progress.value=90;$('message').textContent='Preparing the canvas…'}
+        }
+      })
+      $('moves').onchange=()=>{game._chooseMovement(Number($('moves').value));canvas.focus({preventScroll:true})}
+      for(const [id,action] of [['pause','escape'],['resume','escape'],['sound','mute'],['expand','fullscreen']]){
+        $(id).onclick=()=>{game.pushControl(action);canvas.focus({preventScroll:true})}
+      }
+    }catch(e){console.error(e);failure()}
+  </script>
+</body>
+</html>

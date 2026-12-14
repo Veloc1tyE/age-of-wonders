@@ -24,26 +24,30 @@ const downloads = [
       to where it has not yet reached. Eleven movements, one for each essay.
     </p>
 
-    <img
-      class="hero"
-      src="/images/game/infinite-canvas.jpg"
-      alt="The Solar Gravitational Lens movement: a bright ring of light around the Sun, and below it a small image of a distant world resolving from the glare."
-      width="1280"
-      height="720"
-      loading="eager"
-    />
-
+    <div class="launch">
+      <button type="button" id="start-game" aria-haspopup="dialog">
+        <img src="/images/game/infinite-canvas.jpg" alt="" width="1280" height="720" />
+        <span class="play">
+          <svg aria-hidden="true" width="15" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1 15 8 2 15z"/></svg>
+          Play in browser
+        </span>
+      </button>
+    </div>
+    <button type="button" id="continue-game" aria-haspopup="dialog" hidden>Continue playing</button>
+    <dialog id="game" aria-label="Play Infinite Canvas">
+      <button id="close-game" aria-label="Close game">← Back</button>
+    </dialog>
+    <p class="controls">
+      Move with the pointer, arrow keys, WASD or a controller. Hold the mouse button, space or A to carry light.
+      On a touchscreen, press and drag. Use Esc to pause and F for fullscreen.
+    </p>
+    <h2>Download for desktop</h2>
     <div class="downloads" id="downloads">
       {downloads.map((d) => (
         <a class="dl" data-os={d.id} href={`${RELEASE}/${d.file}`} download>{d.label}</a>
       ))}
     </div>
     <p class="meta note">Free. About 35 MB. Needs a graphics driver with OpenGL 4.1.</p>
-
-    <p class="controls">
-      Move with the pointer, WASD or a stick. Hold with the mouse, space or A.
-      F for fullscreen, Esc to pause.
-    </p>
 
     <details class="first-run">
       <summary>The first time you open it</summary>
@@ -54,27 +58,111 @@ const downloads = [
   </div>
 
   <style>
-    .game-content {
-      max-width: 640px;
-    }
-
     .game-content h1 {
-      margin: 0 0 32px 0;
+      margin: 0 0 16px;
     }
 
     .intro {
       font-size: 23px;
-      line-height: 1.7;
-      margin: 0 0 40px 0;
+      line-height: 1.55;
+      margin: 0 0 28px;
+      text-wrap: pretty;
     }
 
-    .hero {
+    .launch {
+      overflow: hidden;
+      border-radius: 5px;
+      background: #07070b;
+    }
+
+    #start-game {
+      position: relative;
+      padding: 0;
+      border: 0;
       display: block;
       width: 100%;
+      aspect-ratio: 16/9;
+      cursor: pointer;
+      background: none;
+      font: 500 15px/1.3 Inter, sans-serif;
+    }
+
+    #start-game img {
+      display: block;
+      margin: 0;
+      width: 100%;
       height: auto;
-      border-radius: 4px;
-      margin: 0 0 40px 0;
-      background: #05060a;
+      mask-image: linear-gradient(black 63%, transparent 78%);
+    }
+
+    .play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: absolute;
+      bottom: 11%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 16px 26px;
+      border-radius: 32px;
+      white-space: nowrap;
+      color: #15151a;
+      background: #fcfaf5;
+      transition: background .24s;
+    }
+
+    #start-game:hover .play { background: #f0debb; }
+    #start-game:focus-visible { outline: 2px solid #f9deb0; outline-offset: -5px; }
+    #continue-game {
+      font: 400 15px/1.5 Inter, sans-serif;
+      padding: 12px 0;
+      background: none;
+      border: 0;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    :global(body:has(#game[open])) { overflow: hidden; }
+    #game {
+      position: fixed;
+      inset: 0;
+      padding: 0;
+      border: none;
+      margin: 0;
+      background: #fafafa;
+      height: 100%;
+      width: 100%;
+      max-height: none;
+      max-width: none;
+    }
+    #game::backdrop { background: black; }
+    #close-game {
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      font: 400 15px Inter,sans-serif;
+      border: none;
+      background: none;
+      padding: 12px;
+      cursor: pointer;
+    }
+    #game :global(iframe) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      position: absolute;
+      inset: 0;
+    }
+    .game-content h2 {
+      font-size: 30px;
+      font-weight: 500;
+      border-top: 1px solid var(--rule);
+      margin: 42px 0 20px;
+      padding-top: 30px;
     }
 
     .downloads {
@@ -118,7 +206,8 @@ const downloads = [
       font-size: 19px;
       line-height: 1.7;
       color: var(--muted);
-      margin: 40px 0 0 0;
+      margin: 20px 0 0;
+      max-width: 66ch;
     }
 
     .first-run {
@@ -147,6 +236,8 @@ const downloads = [
         font-size: 21px;
       }
 
+      .play { padding: 13px 21px; bottom: 8%; font-size: 14px; }
+      .controls { font-size: 18px; }
       .dl {
         flex: 1 1 100%;
         text-align: center;
@@ -161,6 +252,60 @@ const downloads = [
       const os = /Windows/i.test(ua) ? "windows" : /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? "macos" : /Linux/i.test(ua) && !/Android/i.test(ua) ? "linux" : "";
       document.querySelectorAll<HTMLAnchorElement>(".dl").forEach((a) => a.classList.toggle("suggested", a.dataset.os === os));
     }
-    document.addEventListener("astro:page-load", markPlatform);
+    let session: AbortController | undefined;
+    function setupGame() {
+      session?.abort();
+      markPlatform();
+      const dialog = document.querySelector<HTMLDialogElement>("#game");
+      const start = document.querySelector<HTMLButtonElement>("#start-game");
+      const resume = document.querySelector<HTMLButtonElement>("#continue-game");
+      const back = document.querySelector<HTMLButtonElement>("#close-game");
+      if (!dialog || !start || !resume || !back) return;
+      session = new AbortController();
+      const { signal } = session;
+      let frame: HTMLIFrameElement | null = null;
+      const showProgress = () => {
+        try {
+          const reached = Number(localStorage.getItem("infiniteCanvas.reached"));
+          resume.hidden = !(reached >= 1 && reached <= 12);
+          resume.textContent = reached === 12 ? "Return to the open canvas" : "Continue from movement " + reached;
+        } catch { resume.hidden = true; }
+      };
+      function close() {
+        frame?.remove();
+        frame = null;
+        dialog?.close();
+        showProgress();
+      }
+      function play(continuing: boolean) {
+        if (frame || !dialog || !back) return;
+        back.hidden = false;
+        dialog.showModal();
+        frame = document.createElement("iframe");
+        frame.title = "Infinite Canvas";
+        frame.allow = "fullscreen; gamepad; autoplay";
+        frame.src = "/play/infinite-canvas/" + (continuing ? "#continue" : "");
+        dialog.append(frame);
+        frame.focus();
+      }
+      start.onclick = () => play(false);
+      resume.onclick = () => play(true);
+      back.onclick = close;
+      // Escape inside the game opens its own movement list.
+      dialog.oncancel = event => {
+        event.preventDefault();
+        if (!back.hidden) close();
+      };
+      window.addEventListener("message", event => {
+        if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow ||
+            event.data?.game !== "infinite-canvas") return;
+        if (event.data.type === "exit") close();
+        if (event.data.type === "ready" || event.data.type === "error") back.hidden = true;
+      }, { signal });
+      document.addEventListener("astro:before-swap", close, { signal, once: true });
+      window.addEventListener("pagehide", close, { signal });
+      showProgress();
+    }
+    document.addEventListener("astro:page-load", setupGame);
   </script>
 </SiteLayout>
