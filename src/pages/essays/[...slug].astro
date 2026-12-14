@@ -128,6 +128,12 @@ if (!import.meta.env.PROD) {
     <Content />
   </div>
 
+  <div class="essay-subscribe">
+    <h3>Explore More</h3>
+    <p>Read new essays exploring abundance, access, and the Age of Wonders ahead.</p>
+    <a href="/subscribe" class="subscribe-btn" aria-label="Subscribe to new essays">Subscribe</a>
+  </div>
+
   {(previousEssay || nextEssay) && (
     <nav class="essay-nav" aria-label="Essays in canonical order">
       {previousEssay && (
@@ -144,7 +150,6 @@ if (!import.meta.env.PROD) {
       )}
     </nav>
   )}
-  <a class="essay-subscribe" href="/subscribe">Subscribe to new essays</a>
 
   <!-- Edit Mode (localhost only) -->
   {!import.meta.env.PROD && rawContent && (
@@ -276,8 +281,7 @@ if (!import.meta.env.PROD) {
   }
 
   .essay-heading time,
-  .essay-nav-label,
-  .essay-subscribe {
+  .essay-nav-label {
     display: block;
     font: 400 14px/1.5 "Inter", sans-serif;
     color: var(--muted);
@@ -302,22 +306,59 @@ if (!import.meta.env.PROD) {
   }
 
   .essay-subscribe {
-    width: fit-content;
-    margin-top: 40px;
-    padding-block: 8px;
-    text-decoration-color: #ccc;
-    text-underline-offset: 4px;
+    margin-top: 64px;
+    padding: 28px 32px;
+    background: linear-gradient(to right, rgba(245, 245, 245, 0.8), rgba(250, 250, 250, 0.3) 35%, transparent 60%);
+    border-left: 2px solid #e0e0e0;
+    border-radius: 3px;
+  }
+
+  .essay-subscribe h3 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .essay-subscribe p {
+    margin: 0 0 20px;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .subscribe-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: #f8f8f8;
+    color: #666;
+    text-decoration: none;
+    border-radius: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    letter-spacing: 0.2px;
+    transition: all 0.25s ease;
+    border: 1px solid #e2e2e2;
+  }
+
+  .subscribe-btn:is(:hover, :focus-visible) {
+    background: #eee;
+    border-color: #ccc;
+    color: #333;
   }
 
   .essay-nav {
-    margin-top: 36px;
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 32px;
   }
 
   .essay-nav a {
+    flex: 1;
     text-decoration: none;
   }
 
@@ -327,32 +368,32 @@ if (!import.meta.env.PROD) {
   }
 
   .essay-nav-label {
-    font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
     transition: color 0.25s ease;
   }
 
   .essay-nav-title {
-    font-size: 1.1em;
+    font-size: 20px;
     font-weight: 500;
-    line-height: 1.3;
     text-wrap: balance;
     display: block;
   }
 
-  .essay-subscribe:is(:hover, :focus-visible),
   .essay-nav a:is(:hover, :focus-visible),
   .essay-nav a:is(:hover, :focus-visible) .essay-nav-label {
     color: var(--accent);
-    text-decoration-color: currentColor;
   }
 
   @media (max-width: 640px) {
     .essay-nav {
-      flex-direction: column;
       gap: 24px;
+      align-items: flex-start;
+    }
+
+    .essay-nav-title {
+      line-height: 1.3;
     }
 
     .essay-heading time {

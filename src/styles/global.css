@@ -75,11 +75,6 @@ a:hover{ color:var(--accent); }
   scroll-margin-top: 2rem;
 }
 
-.essay-prose > .share-section ~ hr {
-  margin: 0;
-  opacity: 1;
-}
-
 /* Internal cross-references (appendix sections and inter-essay links).
    One quiet visual language for every knowledge-graph edge: faint dotted
    underline by default, accent on hover. Keeps long woven links from reading
