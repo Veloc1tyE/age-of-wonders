@@ -117,6 +117,15 @@ if (!import.meta.env.PROD) {
     <time datetime={publishedTime.slice(0, 10)}>
       {entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
     </time>
+    {slug === 'bridge-to-infinity' && (
+      <a class="film-link" href="/films/bridge-to-infinity/" data-astro-reload>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10.5" stroke="currentColor" />
+          <path d="M10 7.8 16.5 12 10 16.2Z" fill="currentColor" />
+        </svg>
+        Watch the film or explore in 3D
+      </a>
+    )}
   </header>
   {supersedingEntry && (
     <aside class="supersession-note">
@@ -289,6 +298,20 @@ if (!import.meta.env.PROD) {
 
   .essay-heading time {
     margin-top: 16px;
+  }
+
+  .film-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 12px;
+    padding: 8px 0;
+    font: 400 14px/1.5 "Inter", sans-serif;
+    text-decoration: none;
+  }
+
+  .film-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
   }
 
   .supersession-note {

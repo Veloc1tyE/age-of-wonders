@@ -1,0 +1,324 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Bridge to Infinity · A City Between Two Worlds</title><style>*{box-sizing:border-box}
+:root{--edge:clamp(22px,4.4vw,96px);--gold:#ebc99f;--ink:#fffaf0}
+body{margin:0;overflow:hidden;background:#02050b;font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);user-select:none}
+canvas,#shade,#lab{position:fixed;inset:0;width:100%;height:100%}
+canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#space{display:none}
+#shade{background:linear-gradient(#01040d80,transparent 20%,transparent 62%,#01050dbc);pointer-events:none;transition:opacity .6s}
+.cover #shade{background:linear-gradient(90deg,#0208187a,transparent 67%),linear-gradient(#02061140,transparent 25%,transparent 64%,#010511bb)}
+button{padding:0;display:flex;gap:12px;align-items:center;color:inherit;cursor:pointer;background:none;border:0;font:inherit;transition:color .25s,opacity .25s;min-height:40px}
+button:hover,button:focus-visible{color:var(--gold)}button:focus-visible{outline:1px solid var(--gold);outline-offset:5px}button:disabled{opacity:.35}
+button,small,.eyebrow,#hint,time{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round}
+.row,header{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,2vw,38px)}
+header,footer,#scene{position:fixed;left:var(--edge);right:var(--edge)}
+header{top:4vh}#brand{font:500 15px Baskerville,"Times New Roman",serif;letter-spacing:.16em}#brand svg{width:40px;height:40px;stroke-width:1.15}
+#cc[aria-pressed=true]{color:var(--gold);border-bottom:2px solid}
+#sound[aria-pressed=false] svg{opacity:.55;transform:scaleY(.4)}
+#intro{position:fixed;top:49%;left:8.5vw;transform:translateY(-50%);text-shadow:0 2px 20px #0005}
+.eyebrow,small{color:var(--gold);letter-spacing:.24em}.eyebrow:before{content:'';display:inline-block;vertical-align:middle;width:46px;height:1px;background:currentColor;margin-right:17px}
+h1,h2,#title{font-family:Baskerville,"Times New Roman",serif;font-weight:400;margin:0}
+h1{font-size:clamp(72px,min(9.7vw,16vh),192px);letter-spacing:-.046em;line-height:.83;margin:.25em 0 .28em -.035em}
+h1 i{font-weight:400}
+p{font-weight:350;font-size:clamp(14px,1.16vw,22px);line-height:1.65;color:#f2f5fbeb}
+#begin{margin-top:4vh;gap:19px;letter-spacing:.18em;font-weight:600}
+#begin b{width:clamp(50px,4.6vw,75px);aspect-ratio:1;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;transition:.35s;background:#ffffff0b;backdrop-filter:blur(6px)}
+#begin:hover b{background:var(--ink);color:#081222;transform:scale(1.06)}
+#begin small{letter-spacing:.1em;border-left:1px solid #ffffff60;padding-left:17px;color:#e3eaf3b8;font-variant-numeric:tabular-nums}
+#pin{position:absolute;display:grid;grid-template-columns:32px 1fr;gap:4px 12px;text-align:left;transform:translate(-16px,-50%);text-shadow:0 1px 6px #000}
+#pin i{grid-row:1/3;width:32px;height:32px;display:grid;place-items:center;border:1px solid #fffc;border-radius:50%;box-shadow:0 0 25px #ffd19466;transition:.3s}
+#pin:hover i{transform:scale(1.25)}#pin i:after{content:'';width:6px;height:6px;background:white;border-radius:50%;box-shadow:0 0 9px #ffcc78}
+#pin small{font-size:10px;letter-spacing:.12em}
+footer{bottom:3.7vh}#timeline{position:relative;height:24px;width:100%}#bars{position:absolute;inset:11px 0;display:flex;gap:5px}#bars div{background:#ffffff50;position:relative}#bars div:before{position:absolute;content:'';background:var(--gold);inset:0;transform-origin:left;transform:scaleX(var(--p,0))}
+#seek{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+#timeline:focus-within #bars,#timeline:hover #bars{inset:10px 0}
+#hint{position:absolute;bottom:115%;background:#070d18ea;padding:10px 14px;border-radius:4px;display:none;white-space:nowrap;pointer-events:none;letter-spacing:.06em}
+#controls{position:absolute;left:50%;transform:translateX(-50%)}#controls button{width:32px;justify-content:center}
+#scene{bottom:calc(4vh + 95px);pointer-events:none}#title{font-size:clamp(32px,3.25vw,76px);margin-top:7px;line-height:1}
+#caption{position:fixed;left:50%;bottom:12%;transform:translateX(-50%);font-size:clamp(17px,1.45vw,30px);padding:6px 12px;text-align:center;line-height:1.45;border-radius:5px;background:#000b;width:max-content;max-width:80vw;pointer-events:none}
+#caption:empty,.cover :is(#scene,#controls,#clock,#timeline),body:not(.cover) :is(#intro,#pin),.cover #inspect,body:not(.showStation) #inspect,.inlab :is(.chrome,#caption,#shade),.subtitles #scene{display:none}
+
+.chrome{transition:opacity .55s}.quiet .chrome,.quiet #shade{opacity:0;pointer-events:none}.quiet{cursor:none}.quiet canvas{cursor:none}
+#inspect{position:fixed;bottom:calc(4vh + 103px);right:var(--edge);background:#041223a8;border:1px solid #ffffff73;border-radius:40px;padding:0 18px}
+#lab{pointer-events:none;padding:5vh var(--edge);background:linear-gradient(transparent 69%,#030811ab)}#lab button{pointer-events:auto}#lab div,#lab aside{position:absolute;bottom:6vh}#lab aside{right:var(--edge);display:flex;gap:12px}#lab aside button,#close{font-size:26px;border-radius:50%;width:42px;justify-content:center;border:1px solid #ffffff60}
+h2{font-size:clamp(37px,4vw,70px)}#lab p{margin:0;font-size:13px}
+dialog{margin:0 0 0 auto;width:min(555px,100vw);max-width:100%;height:100%;max-height:100%;border:none;border-left:1px solid #ffffff26;background:#07101bea;color:inherit;backdrop-filter:blur(25px);padding:0 34px 36px}
+dialog::backdrop{background:#0005}dialog>.row{position:sticky;top:0;background:#09121e;z-index:1;padding:25px 0}dialog h2{font-size:44px}#list>button{width:100%;padding:14px 0;border-top:1px solid #ffffff22;text-transform:none;font:24px/1.1 Baskerville,"Times New Roman";letter-spacing:0;text-align:left}
+#list img{width:88px;height:52px;object-fit:cover;border-radius:3px}#list time{margin-left:auto;opacity:.65;font-size:10px}#list p{font-size:15px}#list article{padding:24px 0;border-top:1px solid #ffffff33}#list article img{float:right;width:30%;height:auto;margin:0 0 15px 20px}#list article button{color:var(--gold)}#list article{display:flow-root}
+@media(max-width:730px){#pin span,#pin small,#sound span{display:none}#brand{font-size:11px;gap:7px}#brand svg{width:31px}header{top:2.5vh}#intro{left:7vw;top:54%}h1{font-size:min(19vw,13vh)}#intro p{font-size:13px;max-width:88vw}#intro br:not(h1 br){display:none}#intro p{max-width:290px}#begin{gap:11px}#begin small{padding-left:10px}button,small,time{font-size:10px}#clock{letter-spacing:0}#controls{gap:6px}#caption{bottom:18%}#inspect{bottom:auto;top:16%;padding:0 9px}#lab aside{top:5vh;bottom:auto}#lab h2{font-size:34px}#scene small{letter-spacing:.12em}dialog{padding:0 18px 20px}#list>button{font-size:20px}#list img{width:64px}}
+@media(max-height:530px){#intro{left:6vw;top:52%}h1{font-size:15vh}#intro p,.eyebrow,#pin,#sound span{display:none}header{top:1vh}footer{bottom:1vh}#begin b{width:42px}#scene{bottom:76px}#caption{bottom:22%}}
+[hidden]{display:none!important}
+@media(max-width:730px){#intro p br{display:none}#intro p br:after{content:' '}#caption{max-width:93vw;font-size:16px}#lab aside{top:4vh}#pin{grid-template-columns:32px}}
+@media(max-width:370px){#controls{left:53%;gap:0}#chapters{gap:5px}#pin{display:none}#clock{font-size:9px}#brand{font-size:10px;letter-spacing:.1em}}
+/* The live edition uses only installed typefaces. */
+#intro{top:47%}h1{font-size:min(8.8vw,14.6vh);line-height:.92;margin:.23em 0 .22em -.028em}
+#brand{font-size:16px}#intro p{font-weight:400}
+#pin{left:69%;top:63%;text-shadow:0 1px 6px #020717}
+#pin i{background:#17213333}#pin small{color:white}#begin b{background:#ffffff12}
+#modebar,#telemetry{position:fixed;left:var(--edge);display:flex;gap:24px;align-items:center}
+#modebar{top:calc(4vh + 54px)}#modebar button{opacity:.94;font-size:10px;gap:9px;letter-spacing:.13em}
+#gauge:before,#speed:before{content:'';width:6px;height:6px;background:#a5ead8;box-shadow:0 0 9px #a5ead888;border-radius:50%}
+#gauge[aria-pressed=false]:before{background:#888}
+#speed:before{background:var(--gold)}
+#speed{min-width:107px}
+#telemetry{left:auto;right:var(--edge);top:calc(4vh + 65px);text-align:right;flex-direction:column;align-items:end;gap:16px;text-shadow:0 1px 5px black,0 2px 13px #000e;pointer-events:none;transition:opacity .5s}
+#telemetry label{display:block;text-transform:uppercase;color:#fffdf1;font-size:9px;letter-spacing:.17em}
+#telemetry strong{display:block;font:400 clamp(15px,1.34vw,23px)/1.35 "SF Mono",Menlo,monospace;letter-spacing:-.04em;color:#fff}
+.cover :is(#modebar,#telemetry,#clock),.inlab :is(#intro,#pin,#telemetry),.nosensors #telemetry{display:none}
+#scene,.subtitles #scene{display:block;bottom:calc(4vh + 92px);max-width:65vw;text-shadow:0 2px 12px #000c}
+#caption{bottom:5.8vh;font:400 clamp(21px,2.1vw,38px)/1.28 Baskerville,Georgia,serif;letter-spacing:-.01em;background:none;text-shadow:0 1px 8px black,0 1px 25px black;max-width:min(78vw,980px);width:max-content;transition:bottom .4s}
+body:not(.quiet) #caption{bottom:calc(4vh + 94px);max-width:min(67vw,920px);font-size:clamp(20px,1.85vw,32px);left:var(--edge);transform:none;text-align:left;padding:0}
+.subtitles #scene{opacity:0}
+body:not(.cover) #shade{background:linear-gradient(180deg,#0108139e,transparent 27%,transparent 56%,#000718b8),linear-gradient(-90deg,#01041242,transparent 24%);opacity:1}
+.quiet:not(.cover) #shade{background:linear-gradient(0deg,#00071385,transparent 26%),linear-gradient(-90deg,#01041242,transparent 24%)}
+.quiet:not(.subtitles).nosensors #shade{opacity:0}
+#voice[aria-pressed=true],#cc[aria-pressed=true]{border:0;color:var(--gold)}
+#clock{position:absolute;left:var(--edge);bottom:calc(4vh + 62px);display:none}
+footer .row{gap:24px}
+body:not(.cover) #clock{display:inline-block;position:static;letter-spacing:.05em;color:#dedee0;font:11px Menlo,monospace}
+body:not(.cover) #notes{order:5;margin-left:auto}
+#controls{position:static;transform:none;margin:auto;gap:12px}
+#inspect{bottom:calc(4vh + 85px)}
+dialog{width:min(540px,100%);background:#070e18f5;backdrop-filter:blur(14px);color:#fcfaf6;overscroll-behavior:contain}
+dialog.tech{width:min(660px,100%);user-select:text}
+dialog>.row{background:#08111b;position:static}
+dialog h2{font-size:41px}
+#close{flex-shrink:0}
+#list>button{padding:19px 0;gap:16px;font-size:23px}
+#list>button small{font:11px Menlo,monospace;letter-spacing:0;color:var(--gold)}
+#list>button time{font:11px Menlo,monospace;letter-spacing:0}
+#list p,.manuscript{font:400 15px/1.66 -apple-system,BlinkMacSystemFont,sans-serif;color:#cdd5de}
+#list h3{font:32px Baskerville,Georgia,serif;margin:8px 0 17px}
+#list small{display:block;font-size:10px;margin-top:22px}
+#list>button small{margin:0}
+#list .tabs,#list .refs{display:flex;flex-wrap:wrap;gap:6px 14px;border-block:1px solid #ffffff24;justify-content:flex-start;padding:6px 0}
+#list .tabs{position:sticky;top:0;background:#08111bf9;z-index:2}
+#list nav button,#reset{font-weight:500;letter-spacing:.04em;color:#bfd0db;text-transform:none;font-size:13px;min-height:30px}
+#list .tabs button[aria-pressed=true],#list .refs button,#reset{color:var(--gold)}
+#list .tabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--gold)}
+#list nav button:hover{color:white}
+#list .refs{border:none;margin-bottom:24px}
+#inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+#inputs .select,#inputs .slider{font-size:13px;display:flex;align-items:baseline;flex-wrap:wrap;color:#becddb;gap:4px}
+#inputs output{margin-left:auto;color:#fff;font-variant-numeric:tabular-nums}
+#inputs input,#inputs select{width:100%;accent-color:#ecc491}
+#inputs input{margin:5px 0 0;cursor:pointer}#inputs select{border:1px solid #ffffff30;background:#172330;color:white;border-radius:5px;font:14px -apple-system,BlinkMacSystemFont,sans-serif;padding:8px}
+#inputs .select:only-child{grid-column:1/-1}#reset{margin-top:10px}
+#results .tiles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff30;margin:18px 0}
+#results .tiles>div{padding:11px 0;border-bottom:1px solid #ffffff24}
+#results .tiles label{font-size:12px;color:#adbfcc}
+#results b{display:block;font-size:24px;font-weight:400;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin-top:5px}
+#results dl{display:grid;grid-template-columns:1fr auto;font-size:14px;line-height:1.6;margin-top:14px}
+#results dt,#results dd{padding:7px 0;border-bottom:1px solid #ffffff1c;margin:0}#results dd{text-align:right;font:13px/1.6 Menlo,monospace;color:#eacaab}
+#results figure{margin:19px 0}
+#results figure svg{display:block;width:100%;height:auto;background:#0e1c2a;stroke:none;fill:none;font:12px Menlo,monospace}
+#results figcaption{font-size:13px;line-height:1.45;color:#aebfce;margin:10px 0}
+#results .warning{border-left:2px solid #fd926a;color:#ffc2ad;padding-left:14px}
+#results a{color:#efc79d}#results table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:13px}
+#results td,#results th{padding:7px;border-bottom:1px solid #ffffff29;text-align:left}
+#results th{color:#fff}
+#results math[display=block]{display:block;overflow:auto;padding:12px 0}
+#results.manuscript{overflow-wrap:anywhere}
+#results span[id]{scroll-margin-top:100px}
+#failure{position:fixed;left:4vw;right:4vw;top:9vh;line-height:1.5;max-width:600px;background:#08111b}
+@media(max-width:760px){
+ #brand{font-size:11px;letter-spacing:.12em}header>.row{gap:14px}
+ #intro{top:49%;left:7vw}h1{font-size:min(16vw,13vh)}#intro p{max-width:69vw}
+ #pin{display:none}#modebar{top:calc(2vh + 42px);gap:6px;align-items:start;flex-direction:column}#modebar button{min-height:29px}
+ #telemetry{top:calc(2vh + 54px);gap:11px}#telemetry strong{font-size:14px}
+ #telemetry label{font-size:8px}#controls{gap:4px}
+ footer .row{gap:5px}footer #chapters,footer #notes{font-size:0;gap:0;width:35px;justify-content:center}
+ .cover footer #chapters,.cover footer #notes{font-size:10px;gap:8px;width:auto}
+ #inspect{bottom:calc(4vh + 155px);top:auto;right:var(--edge)}
+ body:not(.quiet) #caption{max-width:92vw;font-size:19px}#caption{max-width:92vw;font-size:21px}
+ dialog{padding-inline:18px}#list>button{font-size:20px}#list .tabs{gap:1px 11px}
+ #inputs{gap:15px 12px}#inputs .slider{font-size:11px}#results b{font-size:20px}#results dd{font-size:12px}
+ #lab h2{font-size:32px}
+}
+@media(max-height:560px){
+ #intro{top:53%}#intro h1{font-size:15vh}#telemetry{top:14vh;gap:7px}
+ #modebar{top:12vh;flex-direction:row;gap:12px}
+ #telemetry strong{font-size:13px}#telemetry label{font-size:8px}
+ #inspect{bottom:66px}body:not(.quiet) #caption{bottom:68px;font-size:17px;max-width:62vw}
+}
+#anchors{position:fixed;inset:0;pointer-events:none}
+#lab .tag{position:absolute;left:0;top:0;display:grid;place-items:center;pointer-events:auto;width:28px;height:28px;min-height:28px;border-radius:100%;background:#05121db8;border:1px solid #ffe1b9dd;box-shadow:0 0 0 5px #0716223d;color:#fff3dc;font:11px Menlo,monospace;letter-spacing:0}
+#lab .tag:hover,#lab .tag[aria-pressed=true]{background:#f7d7a3;color:#08101c}
+#lab #detail{position:absolute;top:5vh;right:var(--edge);max-width:min(310px,40vw);background:#07131fe8;padding:18px;border-left:2px solid var(--gold)}
+#lab #detail p{margin-top:8px}
+#back{position:relative;text-shadow:0 1px 6px #000}
+#list>#reset{display:inline-flex;border:0;width:auto;font:13px -apple-system,sans-serif;letter-spacing:0;padding:5px 0;color:var(--gold);text-transform:none}
+@media(max-width:760px){
+ #lab #detail{top:11vh;max-width:90vw;padding:12px}
+ #inputs:has(select[data-param="wing"]){grid-template-columns:1fr}
+ #lab #detail p{font-size:12px}
+}
+/* The second entry opens directly into the uninterrupted flight. */
+#ringEntry{margin-top:1.6vh;font-size:11px;letter-spacing:.19em;color:var(--gold);gap:19px}
+#ringEntry b{width:clamp(50px,4.6vw,75px);display:grid;place-items:center}
+#ringEntry svg{width:36px;height:33px;stroke-width:1}
+#ringEntry:hover{color:white}
+#ringEntry:disabled{visibility:hidden}
+#flyover{position:fixed;inset:0;color:white;pointer-events:none;background:linear-gradient(#02071194,transparent 18%,transparent 56%,#020813ce);transition:opacity .85s}
+#flyover.gone{opacity:0}
+.visiting #lab,#flyover[hidden]{display:none}
+#flyover button{pointer-events:auto;text-shadow:0 1px 9px #001}
+#flyover.gone button{pointer-events:none}
+#flighttop{position:absolute;top:4.4vh;left:var(--edge);right:var(--edge);display:flex;justify-content:space-between}
+#destination{position:absolute;left:var(--edge);bottom:16vh;max-width:min(520px,63vw);text-shadow:0 2px 14px #010718}
+#place{font-size:clamp(35px,5.6vw,104px);line-height:1.02;margin:.14em 0;letter-spacing:-.032em}
+#story{font:400 clamp(14px,1.19vw,21px)/1.45 -apple-system,sans-serif;margin:0}
+#stops{pointer-events:auto;position:absolute;bottom:4.8vh;left:var(--edge);right:var(--edge);display:grid;grid-template-columns:repeat(8,1fr)}
+#stops button{font-size:clamp(9px,.71vw,13px);letter-spacing:.14em;gap:13px;display:flex;flex-direction:column;align-items:center;padding:11px 0}
+#stops i{width:8px;height:8px;border:1px solid #fffb;border-radius:50%;background:#102235;position:relative}
+#stops:before{content:'';position:absolute;top:14px;left:6.25%;right:6.25%;height:1px;background:#fff6}
+#stops [aria-current=true]{color:#ffe1a3}
+#stops [aria-current=true] i{background:#ffe0a5;box-shadow:0 0 0 5px #ffedc229,0 0 15px #ffd393}
+#steer{position:absolute;right:var(--edge);bottom:16vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:end;width:32vw;gap:9px}
+#steer p{width:100%;text-align:right;font-size:12px;margin:4px 0 0;text-shadow:0 2px 14px black}
+#steer :is(#climb,#dive,#orient){width:42px;height:42px;justify-content:center;font-size:21px;border:1px solid #fff7;border-radius:100%;background:#03162855}
+#steer #glide{margin-right:10px}
+@media (max-width:850px){#stops{bottom:2vh}#stops button span{display:none}#steer{width:auto;left:var(--edge);bottom:9vh}#steer p{display:none}#destination{bottom:18vh;max-width:84vw}#place{font-size:41px}#story{font-size:14px}#flighttop .row{gap:15px}#flighttop button{font-size:9px}#ringEntry{margin-top:6px}#intro{max-width:90vw}}
+@media (max-height:540px){#intro{top:47%}#ringEntry b{width:45px}#destination{bottom:28vh}#story{display:none}#place{font-size:34px}#steer{bottom:21vh}#stops{bottom:2vh}#steer p{display:none}}
+
+@media(max-width:640px){#intro .eyebrow{font-size:9px;letter-spacing:.17em}#intro .eyebrow:before{width:21px;margin-right:8px}}
+@media(max-width:365px){#intro .eyebrow{letter-spacing:.10em}#intro .eyebrow:before{display:none}}
+
+#turnControls{pointer-events:auto;position:absolute;left:50%;bottom:5.6vh;transform:translateX(-50%);display:flex;gap:14px;align-items:center}
+#turnControls label{display:grid;gap:5px;width:clamp(238px,25vw,420px)}
+#turnControls button{justify-content:center;width:40px;height:40px;border:1px solid #ffffff70;border-radius:50%;background:#03081130}
+#turnControls svg{width:16px;height:16px;stroke:none;fill:currentColor}
+#turnFrame{width:100%;margin:0;cursor:pointer;height:26px;accent-color:var(--gold)}
+#angles{font-size:10px;letter-spacing:.11em;color:var(--ink);font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #040d20}
+@media(max-width:1050px){
+ #turnControls{left:var(--edge);transform:none;bottom:3vh}
+ #lab:has(#turnControls:not([hidden])) div{bottom:calc(3vh + 54px)}
+ #lab:has(#turnControls:not([hidden])) #hintLab{display:none}
+}
+@media(max-height:530px){#lab:has(#turnControls:not([hidden])) div{display:none}}
+
+#lab #summitView{font-size:10px;letter-spacing:.13em;width:auto;border-radius:25px;padding:0 17px;background:#040c1852}
+@media(max-width:680px){#lab #summitView{position:absolute;right:0;top:51px;white-space:nowrap;min-height:34px}}
+</style></head>
+<body class="cover nosensors">
+<canvas id="world" aria-hidden="true"></canvas><div id="shade"></div>
+<header class="chrome"><button id="brand" title="Return to title" aria-label="Age of Wonders · Return to title"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15"/><ellipse cx="21" cy="21" rx="22" ry="6" transform="rotate(-38 21 21)"/><circle cx="33" cy="12" r="2.3" fill="currentColor"/></svg>Age of Wonders</button>
+<div class="row"><button id="sound" title="Sound (M)" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-8v6"/></svg><span>Sound on</span></button>
+<button id="voice" aria-pressed="false" aria-label="Local narration" title="Read aloud with an installed voice (V)"><svg viewBox="0 0 24 24"><rect x="9" y="2" height="13" width="6" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4M8 22h8"/></svg></button>
+<button id="cc" aria-pressed="true" aria-label="Captions" title="Captions (C)"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="3"/><path d="M10 10q-5-4-5 2t5 2m9-4q-5-4-5 2t5 2"/></svg></button>
+<button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button></div></header>
+<main id="intro"><div class="eyebrow">Essay VI &nbsp; / &nbsp; <span>A city between two worlds</span></div><h1>Bridge to<br><i>Infinity</i></h1>
+<p>The 20th century tried to reach space with fire. <br>The 21st century builds a bridge.</p>
+<button id="begin" disabled><b><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke-linejoin="round"/></svg></b><span>Building the world…</span><small>02:33</small></button>
+<button id="ringEntry" disabled><b><svg viewBox="0 0 40 32"><ellipse cx="20" cy="16" rx="19" ry="7" transform="rotate(-24 20 16)"/><ellipse cx="20" cy="13" rx="19" ry="7" transform="rotate(-24 20 13)"/><circle cx="20" cy="14.5" r="2" fill="currentColor"/></svg></b>Explore the ring</button></main>
+<section id="flyover" hidden>
+<div id="flighttop"><button id="land">← &nbsp; Return</button><div class="row"><button id="ambience">Sound on</button><button id="wide">Full screen</button></div></div>
+<div id="destination"><small id="number"></small><h2 id="place"></h2><p id="story"></p></div>
+<div id="steer"><button id="glide">Pause flight</button><button id="orient" aria-label="Face forward" title="Face forward (R)">◎</button><button id="dive" aria-label="Descend" title="Descend (Q)">↓</button><button id="climb" aria-label="Climb" title="Climb (E)">↑</button><p>Drag to look around &nbsp; · &nbsp; Scroll to change height</p></div>
+<nav id="stops" aria-label="Districts"></nav></section>
+<button id="pin" title="Explore Meridian in 3D"><i></i><span>Meridian</span><small>20 km</small></button>
+<div id="caption" aria-live="polite"></div>
+<div id="telemetry"></div>
+<div id="modebar" class="chrome"><button id="speed" title="Switch between cinema and true flight time (R)">Cinema time</button><button id="gauge" aria-pressed="false" title="Toggle readings (T)">Telemetry</button></div>
+<div id="failure" hidden>Enable WebGL 2 to view the live scenes. The engineering models and source text are available below.</div>
+<div id="scene" class="chrome"><small id="where"></small><div id="title"></div></div>
+<button id="inspect" class="chrome"><svg viewBox="0 0 24 24"><path d="M12 1L2 6v12l10 5 10-5V6zM2 6l10 5 10-5M12 11v12"/></svg><span>Orbit view</span></button>
+<footer class="chrome">
+<div id="timeline"><div id="bars"></div><input type="range" min="0" max="153" step=".05" value="0" aria-label="Seek through journey" id="seek"><output id="hint"></output></div>
+<div class="row"><button id="chapters"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>Chapters</button>
+<div id="controls" class="row"><button id="prev" aria-label="Previous chapter" title="Previous chapter"><svg viewBox="0 0 24 24"><path d="M17 5L7 12l10 7"/></svg></button><button id="play" aria-label="Play or pause" title="Play or pause (Space)"></button><button id="next" aria-label="Next chapter" title="Next chapter"><svg viewBox="0 0 24 24"><path d="M7 5l10 7-10 7"/></svg></button></div>
+<button id="notes" aria-label="Engineering" title="Engineering (I)"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Engineering</button><time id="clock"></time></div></footer>
+<section id="lab" hidden><nav id="anchors"></nav><article id="detail" hidden></article><button id="back">← &nbsp; Back to journey</button><div><small>Interactive geometry</small><h2 id="labTitle"></h2><p id="hintLab">Drag to orbit &nbsp; · &nbsp; Select a number to inspect</p></div><section id="turnControls" hidden>
+<button id="turnPlay" aria-label="Play the turn" title="Play the turn"><svg viewBox="0 0 24 24"><path/></svg></button>
+<label><small id="angles"></small><input id="turnFrame" aria-label="Frame in the turn" type="range" min="0" max="359" step="1" value="0"></label>
+</section><aside><button id="summitView" hidden>Inspect summit</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></aside></section>
+<dialog id="panel" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="list"></div></dialog>
+<script>// Only runs after an explicit request from the film page.
+const packedMeshes={},scoreClips=[]
+const sizes=[12777468,6813010,4200895,7451915,3692863,123308,159308,37772,140876,162476,140876,148652,167372,99980,110348], meshes=["garden","meridian","halcyon","habitat"]
+const signal=(event,progress)=>parent.postMessage({world:event,progress},location.origin)
+const leaveWorld=()=>window===parent?location.assign('/films/bridge-to-infinity/'):signal('close')
+async function boot(){
+  const total=sizes.reduce((a,b)=>a+b,0)
+  if(typeof DecompressionStream==='undefined'||!window.WebGL2RenderingContext)throw Error('unsupported')
+  // Use the actual canvas so devices with disabled WebGL can fall back before downloading meshes.
+  const gl=document.getElementById('world').getContext('webgl2',{powerPreference:'high-performance',alpha:false,antialias:false})
+  if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))throw Error('unsupported')
+  const response=await fetch('/media/bridge-to-infinity/world/world-ae646bba45.bin')
+  if(!response.ok)throw Error('unavailable')
+  const bytes=new Uint8Array(total),reader=response.body.getReader()
+  let pos=0,percent=0
+  while(true){
+    const {done,value}=await reader.read()
+    if(done)break
+    bytes.set(value,pos)
+    pos+=value.length
+    const valueNow=Math.floor(95*pos/total)
+    if(valueNow!==percent)signal('loading',percent=valueNow)
+  }
+  if(pos!==total)throw Error('incomplete')
+  pos=0
+  for(let i=0;i<sizes.length;i++){
+    const block=bytes.subarray(pos,pos+=sizes[i])
+    if(i<meshes.length)packedMeshes[meshes[i]]=block
+    else scoreClips.push(block.slice())
+  }
+  const brand=document.getElementById('brand'),failure=document.getElementById('failure')
+  const isTitle=()=>document.body.classList.contains('cover')&&!document.body.classList.contains('inlab')
+  const defaultBrand=brand.innerHTML
+  let ready=false,wasTitle
+  function changed(){
+    if(!failure.hidden){signal('error');return}
+    if(!ready&&document.body.classList.contains('ready')){
+      ready=true
+      requestAnimationFrame(()=>signal('ready'))
+    }
+    if(wasTitle===isTitle())return
+    wasTitle=isTitle()
+    brand.innerHTML=wasTitle?'← &nbsp; Back':defaultBrand
+    brand.title=wasTitle?'Back to film page':'Return to title'
+    brand.setAttribute('aria-label',brand.title)
+  }
+  const observer=new MutationObserver(changed)
+  observer.observe(document.body,{attributeFilter:['class']})
+  observer.observe(failure,{attributeFilter:['hidden']})
+  brand.addEventListener('click',event=>{
+    if(isTitle()){event.stopImmediatePropagation();leaveWorld()}
+  },true)
+  window.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&isTitle()&&!document.querySelector('dialog[open]')&&!document.fullscreenElement){
+      event.stopImmediatePropagation()
+      leaveWorld()
+    }
+  },true)
+  const script=document.createElement('script')
+  script.src='/media/bridge-to-infinity/world/stage-9dfd3d6600.js'
+  script.onerror=()=>signal('error')
+  document.body.appendChild(script)
+}
+boot().catch(()=>signal('error'))
+</script></body></html>
+
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
