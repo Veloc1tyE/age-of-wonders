@@ -271,6 +271,26 @@ const downloads = [
   </style>
 
   <script>
+    type GameFrame = HTMLIFrameElement & { canvasAudioContext?: AudioContext };
+
+    // Continue skips the title screen. Unlock the audio device during the
+    // actual click, before the embedded game exists to receive input.
+    function prepareSound(frame: GameFrame) {
+      const Context = window.AudioContext ||
+        (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Context) return;
+      try {
+        const context = frame.canvasAudioContext = new Context();
+        void context.resume().catch(() => {});
+        const pulse = context.createBufferSource();
+        pulse.buffer = context.createBuffer(1, 1, context.sampleRate);
+        pulse.connect(context.destination);
+        pulse.start();
+      } catch {
+        // If the device is unavailable the game can retry on its next input.
+      }
+    }
+
     // Mark the visitor's platform. The HTML ships with all three equal, so nothing shifts on load.
     function markPlatform() {
       const ua = navigator.userAgent;
@@ -288,7 +308,7 @@ const downloads = [
       if (!dialog || !start || !resume || !back) return;
       session = new AbortController();
       const { signal } = session;
-      let frame: HTMLIFrameElement | null = null;
+      let frame: GameFrame | null = null;
       const showProgress = () => {
         try {
           const reached = Number(localStorage.getItem("infiniteCanvas.reached"));
@@ -298,6 +318,8 @@ const downloads = [
         start.querySelector("span")!.textContent = resume.hidden ? "Play in browser" : "Play from the beginning";
       };
       function close() {
+        const context = frame?.canvasAudioContext;
+        if (context && context.state !== "closed") void context.close().catch(() => {});
         frame?.remove();
         frame = null;
         dialog?.close();
@@ -308,6 +330,7 @@ const downloads = [
         back.hidden = false;
         dialog.showModal();
         frame = document.createElement("iframe");
+        if (continuing) prepareSound(frame);
         frame.title = "Infinite Canvas";
         frame.allow = "fullscreen; gamepad; autoplay";
         frame.src = "/play/infinite-canvas/" + (continuing ? "#continue" : "");
