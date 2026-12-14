@@ -1,0 +1,77 @@
+---
+// A quiet version of the first movement's sky. Bake the stars into four paths
+// so the cover needs neither a render loop nor the game engine.
+let seed = 317;
+function random() {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+}
+const stars = [670, 250, 55, 14].map(count =>
+  Array.from({ length: count }, () => {
+    const x = Math.floor(random() * 1000);
+    const y = Math.floor(random() * 510);
+    return `M${x} ${y}h.01`;
+  }).join("")
+);
+---
+
+<svg class="dawn" viewBox="0 0 1000 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#05060c"/>
+      <stop offset=".5" stop-color="#0c1020"/>
+      <stop offset="1" stop-color="#252d48"/>
+    </linearGradient>
+    <radialGradient id="air" cx="50%" cy="50%" r="50%">
+      <stop offset=".88" stop-color="#ffeed9"/>
+      <stop offset=".881" stop-color="#d3e0ff"/>
+      <stop offset=".882" stop-color="#82b2ff"/>
+      <stop offset=".884" stop-color="#668bd0" stop-opacity=".68"/>
+      <stop offset=".89" stop-color="#5882c8" stop-opacity=".45"/>
+      <stop offset=".914" stop-color="#4c659c" stop-opacity=".32"/>
+      <stop offset=".957" stop-color="#3b4970" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#293862" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunrise">
+      <stop stop-color="#ffffef"/>
+      <stop offset=".045" stop-color="#ffedd3"/>
+      <stop offset=".14" stop-color="#ffbf89" stop-opacity=".83"/>
+      <stop offset=".38" stop-color="#fb9353" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#cf6946" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop stop-color="#141321"/>
+      <stop offset=".14" stop-color="#070811"/>
+      <stop offset=".6" stop-color="#04050a"/>
+    </linearGradient>
+    <clipPath id="earth"><circle cx="575" cy="2224" r="1760"/></clipPath>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="580" fill="url(#night)"/>
+  <g stroke="#e8efff" stroke-linecap="round">
+    {stars.map((path,i) => <path d={path} stroke-width={[.85,1.1,1.6,2.1][i]} opacity={[.24,.47,.65,.92][i]}/>)}
+  </g>
+  <circle cx="575" cy="2224" r="2000" fill="url(#air)"/>
+  <ellipse cx="575" cy="464" rx="365" ry="130" fill="url(#sunrise)" style="mix-blend-mode:screen"/>
+  <g clip-path="url(#earth)">
+    <rect y="464" width="1000" height="116" fill="url(#shadow)"/>
+  </g>
+  <g style="mix-blend-mode:screen">
+    <ellipse cx="575" cy="464" rx="275" ry="9" fill="url(#sunrise)"/>
+    <ellipse cx="575" cy="464" rx="72" ry="34" fill="url(#sunrise)"/>
+    <ellipse cx="575" cy="464" rx="16" ry="3" fill="#fffde7"/>
+  </g>
+  <rect width="1000" height="580" filter="url(#grain)" opacity=".05" style="mix-blend-mode:screen"/>
+</svg>
+<style>
+  .dawn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>

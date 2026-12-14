@@ -1,4 +1,5 @@
 ---
+import CanvasDawn from "../components/CanvasDawn.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
 export const prerender = true;
@@ -14,116 +15,144 @@ const downloads = [
 
 <SiteLayout
   title="Infinite Canvas — Age of Wonders"
-  description="The essays as a game. You are one small light, carrying light from where it is abundant to where it has not yet reached."
+  description="Play Infinite Canvas in your browser. Carry a single light through eleven movements, one for each Age of Wonders essay."
 >
   <div class="game-content">
-    <h1>Infinite Canvas</h1>
-
-    <p class="intro">
-      The essays as a game. You are one small light, carrying light from where it is abundant
-      to where it has not yet reached. Eleven movements, one for each essay.
-    </p>
-
-    <div class="launch">
-      <button type="button" id="start-game" aria-haspopup="dialog">
-        <img src="/images/game/infinite-canvas.jpg" alt="" width="1280" height="720" />
-        <span class="play">
-          <svg aria-hidden="true" width="15" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1 15 8 2 15z"/></svg>
-          Play in browser
-        </span>
-      </button>
-    </div>
-    <button type="button" id="continue-game" aria-haspopup="dialog" hidden>Continue playing</button>
+    <section class="launch" aria-labelledby="game-title">
+      <CanvasDawn />
+      <div class="cover">
+        <h1 id="game-title">Infinite Canvas</h1>
+        <p>Carry a single light through eleven movements.</p>
+        <div class="actions">
+          <button type="button" id="continue-game" aria-haspopup="dialog" hidden>Continue playing</button>
+          <button type="button" id="start-game" class="play" aria-haspopup="dialog">
+            <svg aria-hidden="true" width="13" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1 15 8 2 15z"/></svg>
+            <span>Play in browser</span>
+          </button>
+        </div>
+      </div>
+    </section>
     <dialog id="game" aria-label="Play Infinite Canvas">
       <button id="close-game" aria-label="Close game">← Back</button>
     </dialog>
-    <p class="controls">
-      Move with the pointer, arrow keys, WASD or a controller. Hold the mouse button, space or A to carry light.
-      On a touchscreen, press and drag. Use Esc to pause and F for fullscreen.
-    </p>
-    <h2>Download for desktop</h2>
-    <div class="downloads" id="downloads">
-      {downloads.map((d) => (
-        <a class="dl" data-os={d.id} href={`${RELEASE}/${d.file}`} download>{d.label}</a>
-      ))}
-    </div>
-    <p class="meta note">Free. About 35 MB. Needs a graphics driver with OpenGL 4.1.</p>
-
-    <details class="first-run">
-      <summary>The first time you open it</summary>
-      <p><strong>macOS.</strong> Unzip, then right-click the app and choose Open. This is needed once; the app is not yet signed with an Apple developer certificate.</p>
-      <p><strong>Windows.</strong> Unzip the folder and run InfiniteCanvas.exe. If Windows says it protected your PC, choose More info, then Run anyway.</p>
-      <p><strong>Linux.</strong> Extract the archive and run <code>./InfiniteCanvas.sh</code>.</p>
+    <details class="help">
+      <summary>How to play</summary>
+      <div class="instructions">
+        <p>Each movement follows one of the eleven essays. Carry light from where it’s abundant to where it hasn’t reached.</p>
+        <dl>
+          <dt>Mouse</dt><dd>Move the pointer and hold the mouse button to carry light.</dd>
+          <dt>Touch</dt><dd>Press and drag. Turn your screen sideways for a wider view.</dd>
+          <dt>Keyboard</dt><dd>Move with the arrow keys or WASD. Hold Space to carry light.</dd>
+          <dt>Controller</dt><dd>Move with the stick and hold A to carry light.</dd>
+        </dl>
+        <p>Press Esc to pause, F for fullscreen or M to mute. You can return to any movement you’ve reached in this browser.</p>
+      </div>
     </details>
+
+    <div class="desktop" id="downloads">
+      <details class="help">
+        <summary>Desktop downloads</summary>
+        <div class="instructions">
+          <p>Free to download. About 35 MB. Requires OpenGL 4.1.</p>
+          <dl>
+            <dt>macOS</dt><dd>Unzip, then right-click the app and choose Open the first time. The app is unsigned.</dd>
+            <dt>Windows</dt><dd>Unzip the folder and run <code>InfiniteCanvas.exe</code>. If Windows displays a warning, choose More info to review the app before opening it.</dd>
+            <dt>Linux</dt><dd>Extract the archive and run <code>./InfiniteCanvas.sh</code>.</dd>
+          </dl>
+        </div>
+      </details>
+      <div class="downloads" aria-label="Download Infinite Canvas" role="group">
+        {downloads.map((d) => (
+          <a class="dl" data-os={d.id} href={`${RELEASE}/${d.file}`} aria-label={`Download for ${d.label}`} download>{d.label}</a>
+        ))}
+      </div>
+    </div>
   </div>
 
   <style>
-    .game-content h1 {
-      margin: 0 0 16px;
-    }
-
-    .intro {
-      font-size: 23px;
-      line-height: 1.55;
-      margin: 0 0 28px;
-      text-wrap: pretty;
-    }
-
     .launch {
-      overflow: hidden;
-      border-radius: 5px;
-      background: #07070b;
-    }
-
-    #start-game {
       position: relative;
-      padding: 0;
-      border: 0;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16/9;
-      cursor: pointer;
-      background: none;
-      font: 500 15px/1.3 Inter, sans-serif;
+      isolation: isolate;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #080a13;
+      color: #faf9f5;
+      text-align: center;
+      margin-bottom: clamp(20px, 4vw, 34px);
     }
 
-    #start-game img {
-      display: block;
-      margin: 0;
-      width: 100%;
-      height: auto;
-      mask-image: linear-gradient(black 63%, transparent 78%);
-    }
-
-    .play {
-      display: inline-flex;
+    .cover {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      position: absolute;
-      bottom: 11%;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 16px 26px;
-      border-radius: 32px;
-      white-space: nowrap;
-      color: #15151a;
-      background: #fcfaf5;
-      transition: background .24s;
+      min-height: clamp(380px, 52vw, 452px);
+      padding: 30px 14px 116px;
     }
 
-    #start-game:hover .play { background: #f0debb; }
-    #start-game:focus-visible { outline: 2px solid #f9deb0; outline-offset: -5px; }
-    #continue-game {
-      font: 400 15px/1.5 Inter, sans-serif;
-      padding: 12px 0;
-      background: none;
-      border: 0;
-      color: var(--text);
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    .cover h1 {
+      color: inherit;
+      font-size: clamp(38px, 8vw, 72px);
+      line-height: 1.06;
+      font-weight: 300;
+      letter-spacing: .005em;
+      margin: 0;
     }
+
+    .cover p {
+      color: #d2d4dd;
+      font-size: clamp(19px, 2.75vw, 23px);
+      line-height: 1.4;
+      text-wrap: balance;
+      margin: 14px 0 0;
+    }
+
+    .cover > * { z-index: 1; }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+      margin-top: clamp(26px, 4vw, 36px);
+    }
+
+    .actions button {
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 0 25px;
+      min-height: 48px;
+      cursor: pointer;
+      font: 500 14px/1.4 Inter, sans-serif;
+      border: none;
+      border-radius: 32px;
+      color: #171a22;
+      background: #faf9f5;
+      transition: background .25s;
+    }
+
+    .actions button:not([hidden]) { display: inline-flex; }
+    /* The artwork launches the primary action. Keep replay above its hit area. */
+    #continue-game:not([hidden])::after,
+    #continue-game[hidden] + .play::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .actions button:hover { background: #ffe6c8; }
+    .actions button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+    #continue-game:not([hidden]) + .play {
+      position: relative;
+      margin-top: 2px;
+      min-height: 44px;
+      color: white;
+      font-size: 13px;
+      font-weight: 400;
+      background: transparent;
+    }
+    #continue-game:not([hidden]) + .play svg { display: none; }
+    #continue-game:not([hidden]) + .play:hover { text-decoration: underline; text-underline-offset: 4px; }
 
     :global(body:has(#game[open])) { overflow: hidden; }
     #game {
@@ -157,91 +186,87 @@ const downloads = [
       position: absolute;
       inset: 0;
     }
-    .game-content h2 {
-      font-size: 30px;
-      font-weight: 500;
+
+    .desktop {
+      display: grid;
+      grid-template-columns: 1fr auto;
       border-top: 1px solid var(--rule);
-      margin: 42px 0 20px;
-      padding-top: 30px;
     }
 
-    .downloads {
+    .game-content { --row: 72px; }
+    .desktop .help { grid-area: 1 / 1 / 2 / -1; }
+    summary {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .dl {
-      display: inline-block;
-      padding: 14px 28px;
-      font-size: 17px;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 500;
-      color: #888;
-      background-color: #f8f8f8;
-      border: 1px solid #e2e2e2;
-      border-radius: 24px;
-      text-decoration: none;
-      transition: all 0.25s ease;
-    }
-
-    .dl:hover,
-    .dl:focus-visible {
-      background-color: #eee;
-      border-color: #ccc;
-      color: #333;
-    }
-
-    .dl.suggested {
-      color: #666;
-      border-color: #ccc;
-    }
-
-    .note {
-      margin: 16px 0 0 0;
-      padding-left: 4px;
-    }
-
-    .controls {
-      font-size: 19px;
-      line-height: 1.7;
-      color: var(--muted);
-      margin: 20px 0 0;
-      max-width: 66ch;
-    }
-
-    .first-run {
-      margin-top: 40px;
-      font-size: 17px;
-      color: var(--muted);
-    }
-
-    .first-run summary {
+      align-items: center;
+      min-height: var(--row);
       cursor: pointer;
-      color: #888;
-      transition: color 0.25s ease;
+      list-style: none;
+      font-size: 23px;
+      font-weight: 500;
+      gap: 16px;
     }
 
-    .first-run summary:hover {
-      color: #333;
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background:
+        linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,
+        linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat;
+      color: var(--muted);
     }
-
-    .first-run p {
-      margin: 14px 0 0 0;
-      line-height: 1.6;
+    details[open] summary::before { background-size: 100% 1px, 0 0; }
+    summary:hover::before { color: var(--text); }
+    summary:focus-visible, .dl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .instructions {
+      font-size: 19px;
+      padding: 0 4px 26px 30px;
+      max-width: 64ch;
     }
+    .instructions p, dl { margin: 0; line-height: 1.55; }
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 11px 28px;
+      margin: 22px 0;
+    }
+    dl:last-child { margin-bottom: 0; }
+    dt, .downloads { font: 400 14px/1.6 Inter, sans-serif; }
+    dt { padding-top: 4px; color: var(--muted); }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    .instructions code { padding: 0; background: none; font-size: .8em; }
+    .downloads {
+      grid-area: 1 / 2;
+      align-self: start;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      column-gap: clamp(16px, 4vw, 32px);
+      min-height: var(--row);
+    }
+    .dl {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--muted);
+      text-decoration-color: #ccc;
+      text-underline-offset: 5px;
+      transition: color .2s, text-decoration-color .2s;
+    }
+    .dl:is(:hover, :focus-visible) { color: var(--text); text-decoration-color: currentColor; }
+    .dl.suggested { color: var(--text); }
 
-    @media (max-width: 640px) {
-      .intro {
-        font-size: 21px;
-      }
-
-      .play { padding: 13px 21px; bottom: 8%; font-size: 14px; }
-      .controls { font-size: 18px; }
-      .dl {
-        flex: 1 1 100%;
-        text-align: center;
-      }
+    @media (max-width: 600px) {
+      .cover h1 { font-size: clamp(36px, 11.8vw, 56px); }
+      .cover p { max-width: 25ch; }
+      .game-content { --row: 62px; }
+      summary { font-size: 21px; gap: 13px; }
+      .instructions { padding-inline: 0; font-size: 18px; }
+      dl { grid-template-columns: 1fr; gap: 2px; }
+      dt:not(:first-child) { margin-top: 10px; }
+      .desktop .instructions { padding-top: 60px; }
+      .downloads { grid-column: 1 / -1; margin: 54px 0 0 27px; min-height: 44px; column-gap: 22px; }
     }
   </style>
 
@@ -270,6 +295,7 @@ const downloads = [
           resume.hidden = !(reached >= 1 && reached <= 12);
           resume.textContent = reached === 12 ? "Return to the open canvas" : "Continue from movement " + reached;
         } catch { resume.hidden = true; }
+        start.querySelector("span")!.textContent = resume.hidden ? "Play in browser" : "Play from the beginning";
       };
       function close() {
         frame?.remove();
