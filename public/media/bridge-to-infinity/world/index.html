@@ -59,18 +59,24 @@ dialog::backdrop{background:#0005}dialog>.row{position:sticky;top:0;background:#
 #gauge:before,#speed:before{content:'';width:6px;height:6px;background:#a5ead8;box-shadow:0 0 9px #a5ead888;border-radius:50%}
 #gauge[aria-pressed=false]:before{background:#888}
 #speed:before{background:var(--gold)}
-#speed{min-width:107px}
+#speed{min-width:107px}#sound span{min-width:7.6em}
 #telemetry{left:auto;right:var(--edge);top:calc(4vh + 65px);text-align:right;flex-direction:column;align-items:end;gap:16px;text-shadow:0 1px 5px black,0 2px 13px #000e;pointer-events:none;transition:opacity .5s}
 #telemetry label{display:block;text-transform:uppercase;color:#fffdf1;font-size:9px;letter-spacing:.17em}
 #telemetry strong{display:block;font:400 clamp(15px,1.34vw,23px)/1.35 "SF Mono",Menlo,monospace;letter-spacing:-.04em;color:#fff}
 .cover :is(#modebar,#telemetry,#clock),.inlab :is(#intro,#pin,#telemetry),.nosensors #telemetry{display:none}
 #scene,.subtitles #scene{display:block;bottom:calc(4vh + 92px);max-width:65vw;text-shadow:0 2px 12px #000c}
-#caption{bottom:5.8vh;font:400 clamp(21px,2.1vw,38px)/1.28 Baskerville,Georgia,serif;letter-spacing:-.01em;background:none;text-shadow:0 1px 8px black,0 1px 25px black;max-width:min(78vw,980px);width:max-content;transition:bottom .4s}
-body:not(.quiet) #caption{bottom:calc(4vh + 94px);max-width:min(67vw,920px);font-size:clamp(20px,1.85vw,32px);left:var(--edge);transform:none;text-align:left;padding:0}
-.subtitles #scene{opacity:0}
+#caption{bottom:calc(4vh + 75px);text-wrap:balance;font:400 clamp(21px,2.1vw,38px)/1.28 Baskerville,Georgia,serif;letter-spacing:-.01em;background:none;text-shadow:0 1px 8px black,0 1px 25px black;max-width:min(78vw,980px);width:max-content}
+/* The reading line stays still as controls fade. Chapter names live in the pause view and menu. */
+
+.subtitles #scene,.rolling #scene{display:none}
+body:not(.cover) #inspect{bottom:auto;top:calc(4vh + 60px)}
+body:not(.cover):not(.nosensors) #inspect{top:calc(4vh + 260px)}
+@media(min-width:900px){body:not(.cover) #inspect,body:not(.cover):not(.nosensors) #inspect{top:4vh;right:50%;transform:translateX(50%)}}
+@media(max-height:560px){body:not(.cover) #inspect,body:not(.cover):not(.nosensors) #inspect{top:1vh;right:50%;transform:translateX(50%)}}
+@media(max-width:760px){body:not(.cover) #inspect span{display:none}body:not(.cover) #inspect{padding:0 10px}}
 body:not(.cover) #shade{background:linear-gradient(180deg,#0108139e,transparent 27%,transparent 56%,#000718b8),linear-gradient(-90deg,#01041242,transparent 24%);opacity:1}
 .quiet:not(.cover) #shade{background:linear-gradient(0deg,#00071385,transparent 26%),linear-gradient(-90deg,#01041242,transparent 24%)}
-.quiet:not(.subtitles).nosensors #shade{opacity:0}
+.quiet.nosensors #shade{opacity:.36}
 #voice[aria-pressed=true],#cc[aria-pressed=true]{border:0;color:var(--gold)}
 #clock{position:absolute;left:var(--edge);bottom:calc(4vh + 62px);display:none}
 footer .row{gap:24px}
@@ -128,8 +134,8 @@ dialog h2{font-size:41px}
  #telemetry label{font-size:8px}#controls{gap:4px}
  footer .row{gap:5px}footer #chapters,footer #notes{font-size:0;gap:0;width:35px;justify-content:center}
  .cover footer #chapters,.cover footer #notes{font-size:10px;gap:8px;width:auto}
- #inspect{bottom:calc(4vh + 155px);top:auto;right:var(--edge)}
- body:not(.quiet) #caption{max-width:92vw;font-size:19px}#caption{max-width:92vw;font-size:21px}
+ #inspect{bottom:calc(4vh + 174px);top:auto;right:var(--edge)}
+ #caption{max-width:92vw;font-size:20px;bottom:calc(4vh + 76px)}
  dialog{padding-inline:18px}#list>button{font-size:20px}#list .tabs{gap:1px 11px}
  #inputs{gap:15px 12px}#inputs .slider{font-size:11px}#results b{font-size:20px}#results dd{font-size:12px}
  #lab h2{font-size:32px}
@@ -138,7 +144,7 @@ dialog h2{font-size:41px}
  #intro{top:53%}#intro h1{font-size:15vh}#telemetry{top:14vh;gap:7px}
  #modebar{top:12vh;flex-direction:row;gap:12px}
  #telemetry strong{font-size:13px}#telemetry label{font-size:8px}
- #inspect{bottom:66px}body:not(.quiet) #caption{bottom:68px;font-size:17px;max-width:62vw}
+ #inspect{bottom:66px}#caption{font-size:17px;bottom:108px}
 }
 #anchors{position:fixed;inset:0;pointer-events:none}
 #lab .tag{position:absolute;left:0;top:0;display:grid;place-items:center;pointer-events:auto;width:28px;height:28px;min-height:28px;border-radius:100%;background:#05121db8;border:1px solid #ffe1b9dd;box-shadow:0 0 0 5px #0716223d;color:#fff3dc;font:11px Menlo,monospace;letter-spacing:0}
@@ -245,7 +251,7 @@ dialog h2{font-size:41px}
 <dialog id="panel" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="list"></div></dialog>
 <script>// Only runs after an explicit request from the film page.
 const packedMeshes={},scoreClips=[]
-const sizes=[12777468,9598417,4200895,7451915,3692863,123308,112844,37772,472844,568844,140876,148652,167372,99980,110348], meshes=["garden","meridian","halcyon","habitat"]
+const sizes=[12777468,9618524,4200895,7451915,3692863,123308,112844,37772,472844,568844,140876,148652,167372,99980,110348], meshes=["garden","meridian","halcyon","habitat"]
 const signal=(event,progress)=>parent.postMessage({world:event,progress},location.origin)
 const leaveWorld=()=>window===parent?location.assign('/films/bridge-to-infinity/'):signal('close')
 async function boot(){
@@ -255,7 +261,7 @@ async function boot(){
   const gl=document.getElementById('world').getContext('webgl2',{powerPreference:'high-performance',alpha:false,antialias:false})
   if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))throw Error('unsupported')
   // The bundle URL is content-addressed. Keep received bytes across network resets.
-  const url='/media/bridge-to-infinity/world/world-7fb689b765.bin'
+  const url='/media/bridge-to-infinity/world/world-8383ea9d55.bin'
   const bytes=new Uint8Array(total)
   let pos=0,percent=0,failures=0
   while(pos<total){
@@ -326,7 +332,7 @@ async function boot(){
     }
   },true)
   const script=document.createElement('script')
-  script.src='/media/bridge-to-infinity/world/stage-8efaf835c9.js'
+  script.src='/media/bridge-to-infinity/world/stage-f971ae0569.js'
   script.onerror=()=>signal('error')
   document.body.appendChild(script)
 }
