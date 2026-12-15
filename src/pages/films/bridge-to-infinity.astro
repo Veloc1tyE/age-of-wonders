@@ -8,7 +8,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const title = 'Bridge to Infinity — Age of Wonders';
 const description = 'Fly from the heart of a mountain to a city built from the Moon. Watch the short film or explore the orbital habitat in 3D.';
 const poster = new URL(media + 'orbit.jpg', Astro.site);
-const filmPath = media + 'film.mp4?v=19abf41bdb';
+const filmPath = media + 'film.mp4?v=210f8b5af1';
 const film = new URL(filmPath, Astro.site);
 const schema = {
   '@context': 'https://schema.org',
@@ -93,7 +93,7 @@ const schema = {
     </div>
     <dialog id="player" aria-label="Bridge to Infinity">
       <video id="film" controls preload="none" playsinline hidden data-src={filmPath} aria-label="Bridge to Infinity, narrated film">
-        <track kind="captions" label="English" srclang="en" src={media+'english.vtt'} />
+        <track kind="captions" label="English" srclang="en" src={media+'english.vtt?v=e809682da3'} />
       </video>
       <div id="loading" hidden role="status" aria-live="polite">
         <p id="state">Loading the world…</p>

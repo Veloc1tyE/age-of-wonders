@@ -45,10 +45,10 @@ dialog{margin:0 0 0 auto;width:min(555px,100vw);max-width:100%;height:100%;max-h
 dialog::backdrop{background:#0005}dialog>.row{position:sticky;top:0;background:#09121e;z-index:1;padding:25px 0}dialog h2{font-size:44px}#list>button{width:100%;padding:14px 0;border-top:1px solid #ffffff22;text-transform:none;font:24px/1.1 Baskerville,"Times New Roman";letter-spacing:0;text-align:left}
 #list img{width:88px;height:52px;object-fit:cover;border-radius:3px}#list time{margin-left:auto;opacity:.65;font-size:10px}#list p{font-size:15px}#list article{padding:24px 0;border-top:1px solid #ffffff33}#list article img{float:right;width:30%;height:auto;margin:0 0 15px 20px}#list article button{color:var(--gold)}#list article{display:flow-root}
 @media(max-width:730px){#pin span,#pin small,#sound span{display:none}#brand{font-size:11px;gap:7px}#brand svg{width:31px}header{top:2.5vh}#intro{left:7vw;top:54%}h1{font-size:min(19vw,13vh)}#intro p{font-size:13px;max-width:88vw}#intro br:not(h1 br){display:none}#intro p{max-width:290px}#begin{gap:11px}#begin small{padding-left:10px}button,small,time{font-size:10px}#clock{letter-spacing:0}#controls{gap:6px}#caption{bottom:18%}#inspect{bottom:auto;top:16%;padding:0 9px}#lab aside{top:5vh;bottom:auto}#lab h2{font-size:34px}#scene small{letter-spacing:.12em}dialog{padding:0 18px 20px}#list>button{font-size:20px}#list img{width:64px}}
-@media(max-height:530px){#intro{left:6vw;top:52%}h1{font-size:15vh}#intro p,.eyebrow,#pin,#sound span{display:none}header{top:1vh}footer{bottom:1vh}#begin b{width:42px}#scene{bottom:76px}#caption{bottom:22%}}
+@media(max-height:530px){#intro{left:6vw;top:52%}h1{font-size:15vh}#intro p,.eyebrow,#sound span{display:none}header{top:1vh}footer{bottom:1vh}#begin b{width:42px}#scene{bottom:76px}#caption{bottom:22%}}
 [hidden]{display:none!important}
 @media(max-width:730px){#intro p br{display:none}#intro p br:after{content:' '}#caption{max-width:93vw;font-size:16px}#lab aside{top:4vh}#pin{grid-template-columns:32px}}
-@media(max-width:370px){#controls{left:53%;gap:0}#chapters{gap:5px}#pin{display:none}#clock{font-size:9px}#brand{font-size:10px;letter-spacing:.1em}}
+@media(max-width:370px){#controls{left:53%;gap:0}#chapters{gap:5px}#clock{font-size:9px}#brand{font-size:10px;letter-spacing:.1em}}
 /* The live edition uses only installed typefaces. */
 #intro{top:47%}h1{font-size:min(8.8vw,14.6vh);line-height:.92;margin:.23em 0 .22em -.028em}
 #brand{font-size:16px}#intro p{font-weight:400}
@@ -123,7 +123,7 @@ dialog h2{font-size:41px}
 @media(max-width:760px){
  #brand{font-size:11px;letter-spacing:.12em}header>.row{gap:14px}
  #intro{top:49%;left:7vw}h1{font-size:min(16vw,13vh)}#intro p{max-width:69vw}
- #pin{display:none}#modebar{top:calc(2vh + 42px);gap:6px;align-items:start;flex-direction:column}#modebar button{min-height:29px}
+ #modebar{top:calc(2vh + 42px);gap:6px;align-items:start;flex-direction:column}#modebar button{min-height:29px}
  #telemetry{top:calc(2vh + 54px);gap:11px}#telemetry strong{font-size:14px}
  #telemetry label{font-size:8px}#controls{gap:4px}
  footer .row{gap:5px}footer #chapters,footer #notes{font-size:0;gap:0;width:35px;justify-content:center}
@@ -200,6 +200,15 @@ dialog h2{font-size:41px}
 @media(max-width:680px){#lab #summitView{position:absolute;right:0;top:51px;white-space:nowrap;min-height:34px}}
 
 @media(max-width:680px){#lab:has(#summitView:not([hidden])) #detail{top:calc(5vh + 96px)}}
+
+@media(max-width:810px), (max-height:530px) {
+ #pin{left:77%;top:66%;width:84px;min-height:64px;grid-template-columns:1fr;justify-items:center;gap:6px;transform:translate(-50%,-36%);text-shadow:0 1px 4px #132439}
+ #pin i{grid-row:1;width:34px;height:34px;background:#101d3180}
+ #pin span{display:block;font-size:9px;letter-spacing:.15em}
+ #pin small{display:none}
+}
+@media(max-aspect-ratio:3/5) {#intro .eyebrow{letter-spacing:.095em}#intro .eyebrow:before{display:none}#intro p{max-width:62vw}#pin{left:78%;top:66%}}
+@media(min-aspect-ratio:4/5) and (max-width:810px), (max-height:530px) {#pin{left:69%;top:64%}}
 </style></head>
 <body class="cover nosensors">
 <canvas id="world" aria-hidden="true"></canvas><div id="shade"></div>
@@ -217,7 +226,7 @@ dialog h2{font-size:41px}
 <div id="destination"><small id="number"></small><h2 id="place"></h2><p id="story"></p></div>
 <div id="steer"><button id="glide">Pause flight</button><button id="orient" aria-label="Face forward" title="Face forward (R)">◎</button><button id="dive" aria-label="Descend" title="Descend (Q)">↓</button><button id="climb" aria-label="Climb" title="Climb (E)">↑</button><p>Drag to look around &nbsp; · &nbsp; Scroll to change height</p></div>
 <nav id="stops" aria-label="Districts"></nav></section>
-<button id="pin" title="Explore Meridian in 3D"><i></i><span>Meridian</span><small>20 km</small></button>
+<button id="pin" title="Explore Meridian in 3D"><i></i><span>Meridian</span><small>18 km</small></button>
 <div id="caption" aria-live="polite"></div>
 <div id="telemetry"></div>
 <div id="modebar" class="chrome"><button id="speed" title="Switch between cinema and true flight time (R)">Cinema time</button><button id="gauge" aria-pressed="false" title="Toggle readings (T)">Telemetry</button></div>
@@ -236,7 +245,7 @@ dialog h2{font-size:41px}
 <dialog id="panel" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="list"></div></dialog>
 <script>// Only runs after an explicit request from the film page.
 const packedMeshes={},scoreClips=[]
-const sizes=[12777468,6926384,4200895,7451915,3692863,123308,159308,37772,140876,162476,140876,148652,167372,99980,110348], meshes=["garden","meridian","halcyon","habitat"]
+const sizes=[12777468,9598417,4200895,7451915,3692863,123308,112844,37772,472844,568844,140876,148652,167372,99980,110348], meshes=["garden","meridian","halcyon","habitat"]
 const signal=(event,progress)=>parent.postMessage({world:event,progress},location.origin)
 const leaveWorld=()=>window===parent?location.assign('/films/bridge-to-infinity/'):signal('close')
 async function boot(){
@@ -246,7 +255,7 @@ async function boot(){
   const gl=document.getElementById('world').getContext('webgl2',{powerPreference:'high-performance',alpha:false,antialias:false})
   if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))throw Error('unsupported')
   // The bundle URL is content-addressed. Keep received bytes across network resets.
-  const url='/media/bridge-to-infinity/world/world-066fe1306c.bin'
+  const url='/media/bridge-to-infinity/world/world-7fb689b765.bin'
   const bytes=new Uint8Array(total)
   let pos=0,percent=0,failures=0
   while(pos<total){
@@ -317,7 +326,7 @@ async function boot(){
     }
   },true)
   const script=document.createElement('script')
-  script.src='/media/bridge-to-infinity/world/stage-8e61cf46ba.js'
+  script.src='/media/bridge-to-infinity/world/stage-8efaf835c9.js'
   script.onerror=()=>signal('error')
   document.body.appendChild(script)
 }
