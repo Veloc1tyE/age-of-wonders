@@ -8,7 +8,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const title = 'Bridge to Infinity — Age of Wonders';
 const description = 'Fly from the heart of a mountain to a city built from the Moon. Watch the short film or explore the orbital habitat in 3D.';
 const poster = new URL(media + 'orbit.jpg', Astro.site);
-const film = new URL(media + 'film.mp4', Astro.site);
+const filmPath = media + 'film.mp4?v=19abf41bdb';
+const film = new URL(filmPath, Astro.site);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
@@ -77,7 +78,7 @@ const schema = {
             Watch film <time datetime="PT2M33S">2:33</time>
           </button>
         </div>
-        <noscript><a href={media+'film.mp4'}>Watch the film</a><style>.actions{display:none!important}</style></noscript>
+        <noscript><a href={filmPath}>Watch the film</a><style>.actions{display:none!important}</style></noscript>
       </main>
       <footer>
         <button type="button" id="motion" aria-label="Pause rotation" hidden>
@@ -91,7 +92,7 @@ const schema = {
       </footer>
     </div>
     <dialog id="player" aria-label="Bridge to Infinity">
-      <video id="film" controls preload="none" playsinline hidden data-src={media+'film.mp4'} aria-label="Bridge to Infinity, narrated film">
+      <video id="film" controls preload="none" playsinline hidden data-src={filmPath} aria-label="Bridge to Infinity, narrated film">
         <track kind="captions" label="English" srclang="en" src={media+'english.vtt'} />
       </video>
       <div id="loading" hidden role="status" aria-live="polite">

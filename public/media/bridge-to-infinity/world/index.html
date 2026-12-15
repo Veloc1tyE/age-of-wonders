@@ -198,6 +198,8 @@ dialog h2{font-size:41px}
 
 #lab #summitView{font-size:10px;letter-spacing:.13em;width:auto;border-radius:25px;padding:0 17px;background:#040c1852}
 @media(max-width:680px){#lab #summitView{position:absolute;right:0;top:51px;white-space:nowrap;min-height:34px}}
+
+@media(max-width:680px){#lab:has(#summitView:not([hidden])) #detail{top:calc(5vh + 96px)}}
 </style></head>
 <body class="cover nosensors">
 <canvas id="world" aria-hidden="true"></canvas><div id="shade"></div>
@@ -234,7 +236,7 @@ dialog h2{font-size:41px}
 <dialog id="panel" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="list"></div></dialog>
 <script>// Only runs after an explicit request from the film page.
 const packedMeshes={},scoreClips=[]
-const sizes=[12777468,6813010,4200895,7451915,3692863,123308,159308,37772,140876,162476,140876,148652,167372,99980,110348], meshes=["garden","meridian","halcyon","habitat"]
+const sizes=[12777468,6926384,4200895,7451915,3692863,123308,159308,37772,140876,162476,140876,148652,167372,99980,110348], meshes=["garden","meridian","halcyon","habitat"]
 const signal=(event,progress)=>parent.postMessage({world:event,progress},location.origin)
 const leaveWorld=()=>window===parent?location.assign('/films/bridge-to-infinity/'):signal('close')
 async function boot(){
@@ -243,7 +245,7 @@ async function boot(){
   // Use the actual canvas so devices with disabled WebGL can fall back before downloading meshes.
   const gl=document.getElementById('world').getContext('webgl2',{powerPreference:'high-performance',alpha:false,antialias:false})
   if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))throw Error('unsupported')
-  const response=await fetch('/media/bridge-to-infinity/world/world-ae646bba45.bin')
+  const response=await fetch('/media/bridge-to-infinity/world/world-066fe1306c.bin')
   if(!response.ok)throw Error('unavailable')
   const bytes=new Uint8Array(total),reader=response.body.getReader()
   let pos=0,percent=0
@@ -291,7 +293,7 @@ async function boot(){
     }
   },true)
   const script=document.createElement('script')
-  script.src='/media/bridge-to-infinity/world/stage-9dfd3d6600.js'
+  script.src='/media/bridge-to-infinity/world/stage-8e61cf46ba.js'
   script.onerror=()=>signal('error')
   document.body.appendChild(script)
 }
