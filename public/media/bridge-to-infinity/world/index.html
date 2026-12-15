@@ -245,19 +245,43 @@ async function boot(){
   // Use the actual canvas so devices with disabled WebGL can fall back before downloading meshes.
   const gl=document.getElementById('world').getContext('webgl2',{powerPreference:'high-performance',alpha:false,antialias:false})
   if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))throw Error('unsupported')
-  const response=await fetch('/media/bridge-to-infinity/world/world-066fe1306c.bin')
-  if(!response.ok)throw Error('unavailable')
-  const bytes=new Uint8Array(total),reader=response.body.getReader()
-  let pos=0,percent=0
-  while(true){
-    const {done,value}=await reader.read()
-    if(done)break
-    bytes.set(value,pos)
-    pos+=value.length
-    const valueNow=Math.floor(95*pos/total)
-    if(valueNow!==percent)signal('loading',percent=valueNow)
+  // The bundle URL is content-addressed. Keep received bytes across network resets.
+  const url='/media/bridge-to-infinity/world/world-066fe1306c.bin'
+  const bytes=new Uint8Array(total)
+  let pos=0,percent=0,failures=0
+  while(pos<total){
+    const start=pos,controller=new AbortController()
+    let timer
+    const arm=()=>{
+      clearTimeout(timer)
+      timer=setTimeout(()=>controller.abort(),20000)
+    }
+    try{
+      arm()
+      const headers=start?{Range:'bytes='+start+'-'}:{}
+      const response=await fetch(url,{headers,signal:controller.signal})
+      if(response.status===206){
+        const range='bytes '+start+'-'+(total-1)+'/'+total
+        if(response.headers.get('Content-Range')!==range)throw Error('wrong range')
+      }else if(response.status===200){
+        pos=0 // Some servers respond with the complete file even for a range.
+      }else throw Error('unavailable')
+      const reader=response.body.getReader()
+      while(pos<total){
+        arm()
+        const {done,value}=await reader.read()
+        if(done)throw Error('incomplete')
+        bytes.set(value,pos)
+        pos+=value.length
+        const valueNow=Math.floor(95*pos/total)
+        if(valueNow>percent)signal('loading',percent=valueNow)
+      }
+    }catch(error){
+      controller.abort()
+      if(++failures>5)throw error
+      await new Promise(resolve=>setTimeout(resolve,500*failures))
+    }finally{clearTimeout(timer)}
   }
-  if(pos!==total)throw Error('incomplete')
   pos=0
   for(let i=0;i<sizes.length;i++){
     const block=bytes.subarray(pos,pos+=sizes[i])
