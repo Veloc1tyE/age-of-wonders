@@ -176,6 +176,11 @@ const schema = {
         element('state').textContent = 'The 3D world couldn’t open on this device.';
         element('fallback').focus();
       }
+      // Keep waiting while the world is arriving, even over a slow connection.
+      function watchDownload() {
+        clearTimeout(deadline);
+        deadline = window.setTimeout(unavailable, 120000);
+      }
       element('watch').onclick = element('fallback').onclick = watch;
       element('enter').onclick = () => {
         show();
@@ -189,7 +194,7 @@ const schema = {
         frame.src = '/media/bridge-to-infinity/world/';
         frame.style.visibility = 'hidden';
         dialog.appendChild(frame);
-        deadline = window.setTimeout(unavailable, 120000);
+        watchDownload();
       };
       window.addEventListener('message', event => {
         if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
@@ -201,6 +206,7 @@ const schema = {
             frame.focus();
             break;
           case 'loading':
+            if (event.data.progress > progress.value) watchDownload();
             progress.value = event.data.progress;
             if (progress.value >= 95) element('state').textContent = 'Preparing the first scene…';
             break;
