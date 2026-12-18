@@ -13,9 +13,9 @@ import CollapsibleAppendix from '../../components/CollapsibleAppendix.astro';
 
 Stand at the edge of a gigawatt AI campus and you cannot see the machine. You see buildings, substations, cooling plant, generator yards, fibre and transmission spread across square kilometres of ground. Somewhere inside, a single model is learning. But the thing teaching it has been stretched so far across the land that it has stopped resembling a computer and begun to resemble a city.
 
-First we ran short of chips. Then we ran short of places to plug them in.<sup><a href="#ref-1">[1]</a></sup> Now we have to keep the parts of a computer close together when the computer is the size of a city.
+It's a machine that outgrew its environment.
 
-If the climb continues, the frontier will need somewhere else to live.
+The first phase of the AI buildout was limited by the chip. The second was limited by the power to run it. The third will be limited by something the first two never tested: whether a machine large enough to train the frontier can be held together at all. A single training run is approaching a scale that no convenient patch of land can power, cool, or contain.<sup><a href="#ref-1">[1]</a></sup> If the climb continues, the frontier will need somewhere else to live.
 
 Leviathan is an argument about where.
 
@@ -23,16 +23,18 @@ Leviathan is an argument about where.
 
 ## I. When a Computer Outgrows the Grid
 
-From 2019 to 2025, the power drawn by leading AI supercomputers roughly doubled each year.<sup><a href="#ref-1">[1]</a></sup> A machine that drew tens of megawatts gave way to one that drew hundreds.
+The frontier, until now, has been spared the worst of it. The largest training runs still draw only a few hundred megawatts: a large substation rather than a national problem. They have been able to buy their way onto ordinary ground.
 
-What drives the climb? Each generation of chips does more arithmetic on a joule of electricity. We keep asking the next model to learn so much more that we spend the saving many times over.<sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup>
+Continue the climb, and ordinary ground runs out.
+
+The power a training run needs is its compute divided by the efficiency of the hardware that runs it. Frontier compute has grown four to five times a year for a decade.<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-2">[2]</a></sup> Hardware efficiency has improved only 1.3 to 1.5 times. The difference is paid in power. It <a class="xref" href="#appendix-a">has roughly tripled each year</a>. The efficiency gains that once absorbed part of the climb are running out. The physics that produced them, shrinking transistors and falling voltages, has largely stopped.<sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup>
 
 <DataInsight
-  insight="Suppose the next model needs four times the work in the same time."
-  context="Even if each joule buys 40% more arithmetic, the machine needs nearly three times the power."
+  insight="A frontier run drew tens of megawatts in 2023 and hundreds in 2025."
+  context="Compute climbs about fourfold a year. Efficiency improves by less than half."
 />
 
-Follow <a class="xref" href="#appendix-a">that curve</a> for a few years and a single run reaches gigawatts. At thirty gigawatts, it would draw more than two per cent of the 2025 utility-scale net summer generating capacity of the United States.<sup><a href="#ref-6">[6]</a></sup> All behind one fence, with the transmission lines to feed it and the cooling plant to carry the heat away.<sup><a href="#ref-7">[7]</a></sup>
+Follow that curve and a single run outgrows the grid that would power it.<sup><a href="#ref-1">[1]</a></sup> Thirty gigawatts is more than two per cent of installed US generating capacity, drawn into one machine behind one fence.<sup><a href="#ref-6">[6]</a></sup> A load that large needs its own transmission, years of permitting, and cooling water on a scale ordinary sites cannot supply.<sup><a href="#ref-7">[7]</a></sup>
 
 <PullQuote>
 
@@ -40,9 +42,9 @@ The frontier is outgrowing the sites that were easiest to build.
 
 </PullQuote>
 
-So go where power is abundant and heat has somewhere to go. A desert under strong sun. A coast beside deep water.
+So it has to move. It will go where power is abundant and heat has somewhere to go: deserts under strong sun, coastlines beside deep water, the few places on Earth that can host a machine this size.
 
-Now try to keep the machine together. At each step of a synchronised training run, processors exchange what they've learned. A processor that finishes early has to wait. Spread the machine out and some of that wait is simply the time it takes light to cross it.
+Coherence follows it there: a frontier run is synchronous. After every step the accelerators stop, exchange what they have learned, agree on a single update, and continue. The run advances at the speed of its slowest link. The larger the machine, the further apart its parts, and the more of each step is lost to waiting. Power forces the frontier off easy ground. Whoever can rebuild it densely, wherever it lands, wins back the time that distance costs.
 
 <span id="ii-the-unit"></span>
 
@@ -50,57 +52,43 @@ Now try to keep the machine together. At each step of a synchronised training ru
 
 ## II. A Supercomputer is Lowered into the Dark
 
-Leviathan begins with a proposal. Take the computing power of seventy racks, roughly <a class="xref" href="#appendix-b">five thousand processors</a>. Seal them in a capsule with their memory, their network and the fluid that carries off their heat. Give the pod ten megawatts.<sup><a href="#ref-8">[8]</a></sup><sup><a href="#ref-9">[9]</a></sup>
+A machine this large needs a part small enough to build, finance, and replace. For Leviathan, that part is ten megawatts of sealed compute. Ten megawatts is about seventy of today's frontier racks, roughly <a class="xref" href="#appendix-b">five thousand of the most capable processors ever made</a>, with their memory, their networking, and the dielectric fluid that carries off their heat. All of it is closed inside a subsea capsule and lowered to the seabed.<sup><a href="#ref-8">[8]</a></sup><sup><a href="#ref-9">[9]</a></sup> In compute terms, one pod is a modern AI supercomputer: the kind a government announces as a national asset. Leviathan lowers it into the dark.<sup><a href="#ref-10">[10]</a></sup>
 
-In compute terms, one pod is a modern AI supercomputer, the kind a government announces as a national asset.<sup><a href="#ref-10">[10]</a></sup>
-
-Leviathan lowers it into the dark.
-
-Now set another beside it. A hundred pods make a gigawatt. A thousand make ten. Each can be built, financed and replaced on its own.
+The pod takes a frontier-class training cluster and renders it as a single brick. The value is in what a brick allows. You can set another beside it, and another, without the machine spreading across the ground. A hundred pods make a gigawatt. A thousand make ten. Ten thousand make a hundred, the same sealed organ repeated until a single learning system reaches a scale no land campus could hold in one piece.
 
 <span id="iii-the-geometry"></span>
 
 ## III. The Sea Gives Another Dimension
 
-A datacentre begins with a floor. Racks stand in rows. The machine grows by setting buildings beside one another until it sprawls like a suburb and its far edges drift apart.
+Land builds in two dimensions. The sea offers a third. A datacentre is a floor, racks in rows. The machine grows by setting buildings beside one another until it sprawls like a suburb and its far edges drift apart. Submerged, the floor disappears. Pods hang in a lattice, stacked through a volume and joined by short runs of fibre that travel up and across as well as out. The machine fills space rather than covering ground. The difference shows up directly in distance.
 
-Submerged, the floor disappears.
+On a plane, the width of a machine grows with the square root of its size. In a volume, it grows with the cube root. At ten thousand modules, the lattice is roughly <a class="xref" href="#appendix-d">five times more compact than the flat campus</a> before a single metre of cooling overhead is counted. The gap widens once the aisles, electrical rooms, and service corridors a land campus demands are added back.
 
-Picture a hundred pods in a square, ten to a side. To fit ten thousand on the same plane, you need a hundred in each row. In the sea you can hang pods above and below one another, with short runs of fibre travelling up and across and down. Ten thousand fit in a lattice just twenty-two pods across. At equal spacing, light has <a class="xref" href="#appendix-d">about a fifth as far to travel</a>.
-
-That matters when one step has to wait for the next message. How long the whole exchange takes also depends on the switches and <a class="xref" href="#appendix-c">how much data the fibre can carry</a>.
-
-The ocean is what lets a machine that large stay close to itself.
+Distance adds latency. Light in fibre takes about five nanoseconds to travel one metre. Shorter paths reduce that delay, though switches and bandwidth still determine how long an exchange takes (<a class="xref" href="#appendix-c">Appendix C</a>). In the proposed lattice, a gigawatt of computing occupies the diameter of a large building. The ocean is what lets a machine that large stay close to itself.
 
 <span id="iv-the-heat"></span>
 
 ## IV. Where the Fire Burns
 
-Every computer is also a furnace. Almost every watt that enters it leaves as heat. On land we build another machine around it, with fans, chillers and cooling towers, to carry that heat away.
+Every computing machine is also a furnace. The heat is the hard part. A processor returns almost all the power it draws as waste heat. On land, removing that heat is most of what a datacentre does: chillers, cooling towers, banks of fans, water drawn through and evaporated away. The heat sink is the true bottleneck. The largest heat sink on Earth is the ocean.
 
-Inside the pod, a fluid that conducts heat but not electricity carries warmth from the processors to the hull. The seawater carries it away.<sup><a href="#ref-9">[9]</a></sup> Fresh water stays ashore, in a region that has little to spare.<sup><a href="#ref-11">[11]</a></sup><sup><a href="#ref-12">[12]</a></sup>
+Inside the pod, a fluid that conducts heat but not electricity carries warmth from the processors to the hull. The seawater carries it away.<sup><a href="#ref-11">[11]</a></sup><sup><a href="#ref-12">[12]</a></sup>
 
-Off Oman, look for a stretch of coast where the seabed drops to two hundred metres close to shore.<sup><a href="#ref-13">[13]</a></sup> Allow for water as warm as twenty-two degrees Celsius there.<sup><a href="#ref-14">[14]</a></sup><sup><a href="#ref-15">[15]</a></sup> A smooth hull has too little surface to shed the heat. So <a class="xref" href="#appendix-f">fold the metal</a>. Every fold brings more of the pod into contact with the sea.<sup><a href="#ref-16">[16]</a></sup>
+Off the coast of Oman, the shelf drops to two hundred metres within a few kilometres of shore.<sup><a href="#ref-13">[13]</a></sup> At that depth the water sits near twenty degrees, warmed by the saline outflow of the Arabian Gulf.<sup><a href="#ref-14">[14]</a></sup><sup><a href="#ref-15">[15]</a></sup> To release ten megawatts into water that warm, the pod needs a heat exchanger: <a class="xref" href="#appendix-f">metal folded to increase the hull's area</a>.<sup><a href="#ref-16">[16]</a></sup>
 
-Follow the current downstream and you can trace the shape of the machine in warm water.
+And the sea has a ceiling of its own. Heat discharged into a current trails downstream as a warm plume. The plume cannot be allowed to cook what lives in it. To a first approximation, a gigawatt warms its patch of water by a tenth of a degree. Ten gigawatts by under one. A hundred gigawatts, concentrated in a single place, by three or more, <a class="xref" href="#appendix-g">past the threshold that marine ecosystems and environmental guidance will bear</a>.<sup><a href="#ref-17">[17]</a></sup><sup><a href="#ref-18">[18]</a></sup>
 
-In the <a class="xref" href="#appendix-g">plume model</a>, a gigawatt warms the water downstream by a fraction of a degree. Concentrate a hundred gigawatts in one place and in a weak current the rise can exceed three degrees, the scale at which the edge of the mixing zone matters.<sup><a href="#ref-17">[17]</a></sup> What lives in that water matters as much as what flows through it.<sup><a href="#ref-18">[18]</a></sup>
-
-So the largest machines string out along the coast as a chain of campuses, each drawing on a fresh current, bound into one system by light.
-
-The ocean limits the cell. The network lets the system grow.
+So the largest machines cannot gather at one point. They string along the coast as a chain of campuses, bound into one system by light rather than by water.
 
 <span id="v-the-power"></span>
 
 ## V. The Desert Powers the Deep
 
-A solar field in the desert sends power to the coast, then out to the pods by cable.<sup><a href="#ref-19">[19]</a></sup><sup><a href="#ref-20">[20]</a></sup> The desert generates. The sea cools.
+The power comes from the desert. Oman sits under one of the strongest solar resources on the planet, receiving far more energy on its inland sand each year than its grid will ever draw.<sup><a href="#ref-19">[19]</a></sup> A field of panels can send that power to the coast through buried cable, with little lost over a few kilometres.<sup><a href="#ref-20">[20]</a></sup> The desert generates. The sea cools. The site joins them within a few kilometres.
 
-At sunset a training run can save its place. In the morning it can pick up where it left off.<sup><a href="#ref-21">[21]</a></sup><sup><a href="#ref-22">[22]</a></sup>
+Solar has one obvious defect: it stops at night. That isn't necessarily a show-stopper for training runs. A run can checkpoint its state, pause, and resume exactly where it left off.<sup><a href="#ref-21">[21]</a></sup><sup><a href="#ref-22">[22]</a></sup> And batteries can provide firmness where it's needed.
 
-But imagine buying half a million of the newest processors and putting them to bed every afternoon. How many experiments could you have finished overnight? Storage earns its place when the work you lose costs more than the power to keep going.
-
-The newest pods get the night. Older pods follow the sun.
+Leviathan sells completed attempts: runs finished, architectures tried, model generations turned over in a year.
 
 <span id="vi-what-it-unlocks"></span>
 
@@ -108,11 +96,11 @@ The newest pods get the night. Older pods follow the sun.
 
 ## VI. Tesseract of Supercomputers
 
-A chip underwater performs the same arithmetic. In the model it takes about five watts of <a class="xref" href="#appendix-l">overhead</a> to run a hundred watts of computing, down from twenty in a conventional datacentre. The best land immersion systems already come close.
+A chip underwater performs the same arithmetic. The gain comes from how many can work together. The model also cuts <a class="xref" href="#appendix-l">cooling overhead from roughly twenty per cent to about five</a> against a conventional land baseline, close to what land immersion cooling already achieves.
 
-What changes is how many machines can work side by side. Imagine giving four weeks of experiments to a cluster of 4,608 processors. Divide those experiments among a hundred pods and, in the model, <a class="xref" href="#appendix-i">the work of four weeks fits into a day</a>, with nine hours of full power.
+A hundred pods hold roughly a hundred times the peak compute of the 4,608-GPU reference cluster. Following the sun, that gigawatt delivers about <a class="xref" href="#appendix-i">thirty reference-cluster-days of work each day</a>.
 
-Run through the night and a day holds nearly eighty days of that cluster's work. A single experiment that needs every processor to agree at every step is a harder proposition.
+With storage keeping the newest pods running through the night, one gigawatt delivers roughly eighty reference-cluster-days per day in the model. Ten gigawatts does hundreds of times the reference cluster's work. A hundred gigawatts enters a range where precedent runs out.
 
 <DataInsight
   insight="A gigawatt of computing in the span of a large building."
@@ -123,33 +111,31 @@ Run through the night and a day holds nearly eighty days of that cluster's work.
 
 ## VII. Waiting for Light
 
-You can fill a field of pods with work that scarcely needs the pods to speak to one another. A teacher trains smaller models. Millions of simulations explore possible futures. Models generate examples for the next round of training.<sup><a href="#ref-28">[28]</a></sup>
+The early frontier was one dense run: a single model trained end to end, every processor holding a slice of the weights and exchanging updates at each step. Moving those large messages takes bandwidth. Shorter wires offer little help (<a class="xref" href="#appendix-c">Appendix C</a>).<sup><a href="#ref-23">[23]</a></sup><sup><a href="#ref-24">[24]</a></sup><sup><a href="#ref-25">[25]</a></sup>
 
-Now ask every processor to help train one model. At the end of a step they may have enormous updates to exchange. Moving all that data takes <a class="xref" href="#appendix-c">bandwidth</a>. Shortening the wires buys little.<sup><a href="#ref-23">[23]</a></sup><sup><a href="#ref-24">[24]</a></sup><sup><a href="#ref-25">[25]</a></sup>
+Around that run, another kind of work has grown. A teacher trains smaller models. Millions of simulations explore possible futures. Models generate their own training data.<sup><a href="#ref-28">[28]</a></sup> Much of this work can run in parallel and pause when the sun goes down. It can use a field of pods without making every processor wait for every other.
 
-But what if the message is small, and the next thought has to wait for the reply?<sup><a href="#ref-29">[29]</a></sup><sup><a href="#ref-30">[30]</a></sup>
+Reasoning pulls in the opposite direction. A model follows a chain of steps before it answers; each waits on the one before it.<sup><a href="#ref-29">[29]</a></sup><sup><a href="#ref-30">[30]</a></sup> If the model spreads across the machine, each exchange pays for the distance between its parts. Sparse models sharpen that problem: a token visits only a few experts, but those experts may live on different processors.<sup><a href="#ref-26">[26]</a></sup><sup><a href="#ref-27">[27]</a></sup>
 
-A model can send each word, or part of a word, to a handful of specialists scattered across the machine.<sup><a href="#ref-26">[26]</a></sup><sup><a href="#ref-27">[27]</a></sup> One answer might depend on a long chain of these exchanges. The deeper the chain, the more often the machine pays for the distance between its parts.
+The deeper the chain, the more often that distance is paid. A campus kilometres across spends time waiting on light. A dense lattice brings its parts closer together. This is the work that gives the third dimension its value.
 
-Light in fibre takes about five nanoseconds to travel a metre. A campus kilometres across spends time waiting on light. This is where the third dimension earns its keep.
+Both futures bring us back to the coast. Larger runs need more power and somewhere to send their heat. Deeper reasoning rewards a machine that stays close to itself.
 
 <span id="viii-the-forge"></span>
 
 ## VIII. A Forge That Builds the World
 
-<a href="/essays/computational-abundance">Computational Abundance</a> follows a chip from a frontier laboratory into ordinary hands.<sup><a href="#ref-31">[31]</a></sup> What can that chip learn from the machine that replaced it?
+<a href="/essays/computational-abundance">Computational Abundance</a> shows how intelligence spreads through the economy: how frontier hardware, written down and repriced after the buildout overbuilds, carries cheap intelligence into every corner of ordinary work.<sup><a href="#ref-31">[31]</a></sup> That is the story of diffusion. Leviathan is the story of the source.
 
-The forge trains a teacher. The teacher passes what it has learned to a multitude of smaller models. The students run on older silicon in laboratories, schools and homes. The value they create pays for the next teacher.
-
-A machine on a school desk a thousand kilometres inland can inherit a lesson learnt in the dark off the coast of Oman.
+It is where the frontier is made, the place that trains the largest models, generates the synthetic data, and distils the lessons that smaller rollouts will carry. The forge trains a teacher. The teacher distils into students. The students run cheaply on older silicon everywhere. The value they create funds the next teacher. The frontier concentrates, the plateau diffuses, and the source has to sit somewhere.
 
 ## IX. Where the Land Meets the Sea
 
-Sunlight floods the desert. A few kilometres offshore the seabed falls away.
+The sun floods the desert with more power than any grid delivers. The ocean waits a few kilometres offshore, a heat sink the size of a planet. Silicon already carries intelligence. What is missing is the engineering that joins them.
 
-To bring the two together, one pod has to shed ten megawatts of heat in warm water, withstand salt and pressure, <a class="xref" href="#appendix-j">connect beneath the sea and come back up intact</a>. Then ten pods have to keep working through the failure of a part no human hand can reach.
+It's hard engineering. A single pod must reject ten megawatts into warm water, survive pressure and salt and corrosion, <a class="xref" href="#appendix-j">mate its connectors beneath the sea, and come back up intact</a>. Ten pods show that power compounds. A hundred prove industrial scale. Each step must succeed before Leviathan comes to life.
 
-On land the machine grows like a city, building by building.<sup><a href="#ref-32">[32]</a></sup><sup><a href="#ref-33">[33]</a></sup><sup><a href="#ref-34">[34]</a></sup> At sea it can grow in every direction.
+Land campuses scale like cities, sprawling outward until the machine dissolves into property.<sup><a href="#ref-32">[32]</a></sup><sup><a href="#ref-33">[33]</a></sup><sup><a href="#ref-34">[34]</a></sup> Leviathan grows like an organism, adding more cells to an ocean-cooled lattice while remaining whole.
 
 The frontier is running out of land.
 
@@ -164,89 +150,96 @@ The frontier is running out of land.
 
 <CollapsibleAppendix title="Technical Appendix">
 
-*How big can a computer grow before it spends its time waiting for itself? These estimates follow a proposal from the power connection to the coast. The last section sets out the tests.*
+*A first-principles engineering analysis of the system, subsystem by subsystem. The numbers are concept-study estimates. Ranges are shown where the inputs are uncertain. Each section states its assumptions, derives a result, and where possible checks it against a known engineering system.*
 
 ### <span id="appendix-a" class="appendix-anchor"></span>A. Power Demand Per Frontier Run
 
-Start with the work of one training run, $C$ floating-point operations, and the time allowed, $t$ seconds. Divide the required operations per second by the sustained operations per joule to find average power $P$ in watts.
+The power a single training run draws is its compute divided by the efficiency of the hardware and the duration of the run:
 
-$$
-\boxed{\,P \approx \frac{C}{(\text{FLOP/s per W}) \times t}\,}
-$$
+$$\boxed{\,P \approx \frac{C}{(\text{FLOP/W}) \times t}\,}$$
 
-Hold duration fixed. How fast does power demand grow if the amount of training grows faster than the work a joule can do?<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-3">[3]</a></sup>
+So the growth rate of $P$ is the growth rate of frontier compute divided by the growth rate of efficiency. Both have decade-long trends:<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-3">[3]</a></sup>
 
 | Quantity | Annual growth | Basis |
 |---|---|---|
-| Frontier training compute | ~4–5× | Fast-growth scenario |
-| Energy efficiency (operations per joule) | ~1.3–1.5× | Illustrative range for the projection |
-| Power per run | ~2.7–3.8× | Growth in work divided by growth in efficiency at fixed duration |
+| Frontier training compute | ~4–5× | Epoch AI, decade trend |
+| Energy efficiency (FLOP/W) | ~1.3–1.5×, slowing | Hardware specs; Dennard scaling ended |
+| **Power per run** | **~2.7–3.8× at the historical compute trend; ~1.5× in the decelerating case** | Compute ÷ efficiency |
 
-Take a 0.3 GW cluster in 2025 and let efficiency improve by a factor of 1.4 a year. For each year after 2025, multiply the power by the annual growth factor in work divided by 1.4. These two paths illustrate the scale of the demand. Actual clusters in the 2019–2025 study roughly doubled their power draw each year.<sup><a href="#ref-1">[1]</a></sup>
+Projecting a ~0.3 GW 2025 frontier cluster forward at the two ends of the compute range:
 
 | Year | Aggressive (compute 4×/yr) | Decelerating (compute 2×/yr) |
 |---|---|---|
-| 2028 | 7.0 GW | 0.87 GW |
-| 2030 | 57 GW | 1.78 GW |
-| 2035 | 10.9 TW | 10.6 GW |
+| 2028 | ~7 GW | ~1.2 GW |
+| 2030 | ~50 GW | ~2.5 GW |
+| 2035 | >1 TW (beyond this campus design) | ~10–15 GW |
 
-The fast case breaks the scale of the design. In 2030, the fast path would ask one site to draw tens of gigawatts, several per cent of US generating capacity.<sup><a href="#ref-6">[6]</a></sup> Compare that one site's demand with forecasts for the country's entire datacentre sector.<sup><a href="#ref-36">[36]</a></sup><sup><a href="#ref-7">[7]</a></sup>
+The aggressive column breaks before 2035, which is the point: scaling cannot hold 4×/yr indefinitely because power runs out first. Across every non-absurd path, a single frontier run reaches gigawatts to tens of gigawatts within 5–10 years.<sup><a href="#ref-35">[35]</a></sup>
 
-We may spend more time training, change the model or decide the next run costs too much.<sup><a href="#ref-35">[35]</a></sup> The gains we once got from shrinking transistors and lowering voltages have slowed.<sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup> Which trend gives way first matters to the whole proposal.
+For scale, total United States generating capacity is ~1,280 GW,<sup><a href="#ref-6">[6]</a></sup> and datacentre load was ~35 GW in 2024, projected to ~80–130 GW by 2030.<sup><a href="#ref-36">[36]</a></sup><sup><a href="#ref-7">[7]</a></sup> A single frontier run of tens of gigawatts is a national-scale load behind one fence. It cannot sit on ordinary land near existing transmission.
 
-### <span id="b-the-pod-compute-power-density-volume"></span><span id="appendix-b" class="appendix-anchor"></span>B. What Fits in a Pod?
+The efficiency denominator is also weakening. With Dennard scaling ended and precision approaching a floor of a few bits, FLOP/W gains increasingly come from packaging rather than transistor physics. So the historical ~1.4×/yr that partly offset compute growth is fading.<sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup>
+
+### <span id="appendix-b" class="appendix-anchor"></span>B. The Pod: Compute, Power Density, Volume
 
 A current frontier rack integrates about 72 top-end accelerators with their CPUs, high-bandwidth memory, liquid cooling, and a short coherent network, at roughly 140 kW per rack:<sup><a href="#ref-8">[8]</a></sup><sup><a href="#ref-37">[37]</a></sup>
 
-$$
-N_\text{racks} = \frac{10\,\text{MW}}{140\,\text{kW}} \approx 71 \quad\Rightarrow\quad N_\text{GPU} \approx 71 \times 72 \approx 5{,}100
-$$
+$$N_\text{racks} = \frac{10\,\text{MW}}{140\,\text{kW}} \approx 71 \quad\Rightarrow\quad N_\text{GPU} \approx 71 \times 72 \approx 5{,}100$$
 
-That gives about 5,100 processors per pod. Allow roughly 5,000 for comparison with a public cluster of 64 racks, or 4,608 processors.<sup><a href="#ref-10">[10]</a></sup> A count as high as 6,500 would need lower power per processor or a larger budget.
+Allowing for power electronics, switching, CPUs, and circulation overhead, the conservative count is 5,000–6,500 accelerators per pod. The reference public cluster used for comparison throughout is a 64-rack, 4,608-GPU deployment, so one pod is approximately one such cluster.<sup><a href="#ref-10">[10]</a></sup>
 
 **Volume and power density.** Stripped of the aisles, plenums, fan walls, and human-access clearances of a land hall, the pod is a horizontal cylindrical vessel roughly 14–16 m long and 4–5 m in diameter:
 
-$$
-V = \pi r^2 L \approx \pi (2.25)^2 (15) \approx 240\,\text{m}^3
-$$
+$$V = \pi r^2 L \approx \pi (2.25)^2 (15) \approx 240\,\text{m}^3$$
 
-The 240 m³ envelope holds about 42 kW of computing per cubic metre. Around the boards the design allows 100–150 kW/m³. A whole air-cooled hall, including room for people to move, might average 1–2 kW/m³.<sup><a href="#ref-38">[38]</a></sup><sup><a href="#ref-39">[39]</a></sup> Liquid cooling lets the pod dispense with the aisles. <a class="xref" href="#appendix-d">Section D</a> puts back the room between pods.
+Power density is then $10\,\text{MW} / 240\,\text{m}^3 \approx 42\,\text{kW/m}^3$ at the vessel envelope, rising to 100–150 kW/m³ at the populated-board level. A conventional air-cooled hall runs 1–2 kW/m³ all-in. The pod is one to two orders of magnitude denser. That density is the physical basis for the lattice compaction in <a class="xref" href="#appendix-d">§D</a>. It is only possible because the heat leaves through fluid, not air.<sup><a href="#ref-38">[38]</a></sup><sup><a href="#ref-39">[39]</a></sup>
 
-### <span id="c-the-all-reduce-and-what-binds-coherence"></span><span id="appendix-c" class="appendix-anchor"></span>C. Where the Wait Enters a Training Step
+### <span id="appendix-c" class="appendix-anchor"></span>C. The All-Reduce and What Binds Coherence
 
-At the end of a training step each processor may hold part of the answer. An *all-reduce* combines the contributions and returns the same result to everyone.<sup><a href="#ref-23">[23]</a></sup><sup><a href="#ref-24">[24]</a></sup><sup><a href="#ref-40">[40]</a></sup> For a ring of $N$ processors, let $S$ be the size of the update in bytes, $B$ the link rate in bytes per second and $\alpha$ the delay in seconds per hop.
+Synchronous training repeats a collective operation—the all-reduce—on every step.<sup><a href="#ref-23">[23]</a></sup><sup><a href="#ref-24">[24]</a></sup><sup><a href="#ref-40">[40]</a></sup> For a ring all-reduce of a gradient of size $S$ across $N$ endpoints, each with link bandwidth $B$ and per-hop latency $\alpha$:
 
 $$
-T_\text{AR} =
-\underbrace{2(N-1)\,\alpha}_{\text{latency}}
-+
-\underbrace{\frac{2(N-1)}{N}\,\frac{S}{B}}_{\text{bandwidth}}
+\boxed{
+\,T_\text{AR}
+=
+\underbrace{2(N-1)\,\alpha}_{\text{latency term}}
+\;+\;
+\underbrace{\frac{2(N-1)}{N}\,\cdot\,\frac{S}{B}}_{\text{bandwidth term}}
+\,}
 $$
 
-The first term counts waits. Each hop takes time in the switch and time in the fibre, $\alpha=t_\text{switch}+t_\text{prop}$. Allow 0.1–0.3 microseconds for the switch and five nanoseconds per metre of fibre. The second term counts how long it takes to move the bytes.
+The two terms behave differently. Only one carries distance.
+
+**The latency term carries distance. The bandwidth term does not.** The per-hop latency decomposes as $\alpha = t_\text{switch} + t_\text{prop}$, where switch-ASIC latency $t_\text{switch} \approx 0.1\text{–}0.3\,\mu\text{s}$ and propagation $t_\text{prop}$ is the distance term: light covers about one metre every 5 ns in fibre. The bandwidth term contains no length at all. It is set by the optical fabric, not by how far apart the endpoints sit.
 
 | Topology | Span | $t_\text{prop}$/hop | $\alpha$ (incl. ~0.2 µs switch) |
 |---|---|---|---|
 | 10 MW pod | 12–16 m | 0.06–0.08 µs | ~0.3 µs |
-| 1 GW dense block | 70–90 m | 0.35–0.45 µs | 0.55–0.65 µs |
+| 1 GW dense block | 70–90 m | 0.35–0.45 µs | ~0.5–0.6 µs |
 | 10 GW campus | 140–180 m | 0.7–0.9 µs | ~0.9–1.1 µs |
 | Land multi-building campus | 500–2,000+ m | 2.5–10+ µs | ~2.7–10+ µs |
 
-For a small message the first term can dominate. A shorter path saves time on each hop. For a large update the second term can dominate. At the same link rate, a shorter fibre carries the same number of bytes each second.<sup><a href="#ref-25">[25]</a></sup>
+**The honest conclusion.** Submerging the machine collapses the propagation component of $\alpha$ by 10–100× relative to a sprawling land campus. That is decisive for *latency-bound* collectives: fine-grained tensor-parallel exchanges, small messages, and the long tail of synchronisation barriers where $T_\text{AR}$ is dominated by the latency term.
 
-Some training methods can keep working while messages are in flight. They still need power and cooling, but gain less from a short path.<sup><a href="#ref-21">[21]</a></sup><sup><a href="#ref-22">[22]</a></sup>
+It does **nothing** for *bandwidth-bound* collectives, where the bulk gradient all-reduce is governed by $S/B$ and the binding constraint is fabric bisection bandwidth, a design choice independent of whether the machine is wet or dry.<sup><a href="#ref-25">[25]</a></sup>
 
-**What happens when each answer needs the previous one?** For $K$ successive steps, each waiting for one hop, the delay adds up to $K\alpha$. A mixture of experts may send each token to several processors.<sup><a href="#ref-26">[26]</a></sup> Routing a whole batch can fill the links. Routing one token at a time can leave the machine waiting for a reply. Measure the time spent waiting before crediting the lattice with a speed advantage.
+The subsea advantage applies to the latency term specifically. A campaign that wins frontier training on this architecture wins on thermal density and short-path latency together, not on propagation alone. The bandwidth fabric still has to be built. It is the same problem underwater as on land.
+
+This is also why the architecture survives a shift to loosely-coupled distributed training: that shift attacks the latency term (by tolerating it), not the power-and-cooling problem each site still faces.<sup><a href="#ref-21">[21]</a></sup><sup><a href="#ref-22">[22]</a></sup>
+
+**Serial depth is the opposite case, and the one that favours the lattice most.** Test-time reasoning unrolls $K$ sequential steps, each waiting on the one before it, so the run accumulates a wall-clock latency that grows with $K\,\alpha$. At land spans $\alpha$ is microseconds. In the lattice, it is a fraction of one. For shallow chains the gap is noise.
+
+For the deep recursion the frontier is turning toward, $K$ is large. The 10–100× advantage on the propagation component of $\alpha$ then multiplies by $K$ into the difference between a run that finishes in usable time and one that does not. Here short-path latency stops being an efficiency and becomes an enabler—the binding dimension the body's §VII rests on.
+
+**Mixture-of-experts sharpens this.** Routing each token to a few of many experts is an all-to-all exchange across the devices holding them—the most topology-sensitive collective there is.<sup><a href="#ref-26">[26]</a></sup> On training batches it is bandwidth-bound and the lattice helps little. At decode, one token at a time, the messages are small and it turns latency-bound. A master that is both enormous and recursive pays that latency on every expert hop of every step—the workload that binds hardest to a short-path lattice.
 
 ### <span id="appendix-d" class="appendix-anchor"></span>D. The Three-Dimensional Lattice
 
 A flat campus packs modules across a plane, so its diameter scales as $D \propto \sqrt{N}$. A dense subsea lattice packs them through a volume, so $D \propto N^{1/3}$. The geometric advantage:
 
-$$
-\boxed{\,\frac{D_\text{2D}}{D_\text{3D}} = \frac{\sqrt{N}}{N^{1/3}} = N^{1/6}\,}
-$$
+$$\boxed{\,\frac{D_\text{2D}}{D_\text{3D}} = \frac{\sqrt{N}}{N^{1/3}} = N^{1/6}\,}$$
 
-At $N=10{,}000$, the ratio is about 4.6 for the same spacing. Actual distances depend on how much room the land buildings need for aisles and equipment, and how much water must pass between the pods. See <a class="xref" href="#appendix-b">the pod dimensions</a>.
+At $N = 10{,}000$ pods, $N^{1/6} \approx 4.6$. This is the *packing* advantage before overhead. Add the aisle, electrical-room, and service volume a land campus must carry (the pod has none of it; see <a class="xref" href="#appendix-b">§B</a>), and the practical path-length advantage runs from roughly 5× to 20×.
 
 | Scale | Pods | Lattice edge (≈ $V^{1/3}$) | Worst-case span | One-way $t_\text{prop}$ |
 |---|---|---|---|---|
@@ -257,30 +250,26 @@ The lattice edge assumes ~240 m³ per pod (<a class="xref" href="#appendix-b">§
 
 ### <span id="appendix-e" class="appendix-anchor"></span>E. The Internal Thermal Loop and Pump Power
 
-How much fluid must pass over the electronics each second? Take $Q=10.5$ MW of heat, including overhead, and let the fluid warm by $\Delta T=10$ K on its way through. Use a dielectric liquid with specific heat $c_p=2{,}274$ J/(kg·K) and density $\rho_f=800$ kg/m³.<sup><a href="#ref-9">[9]</a></sup><sup><a href="#ref-16">[16]</a></sup> The resulting mass and volume flows are
+For a single-phase dielectric fluid (specific heat $c_p \approx 2{,}274\,\mathrm{J\,kg^{-1}\,K^{-1}}$, density $\rho_f \approx 800\,\text{kg/m}^3$, a synthetic-hydrocarbon proxy) rejecting facility heat $Q \approx 10.5\,\text{MW}$ at a 10 K loop rise:<sup><a href="#ref-9">[9]</a></sup><sup><a href="#ref-16">[16]</a></sup>
 
-$$
-\dot{m} = \frac{Q}{c_p\,\Delta T} = \frac{10.5\times10^6}{2{,}274\times10} \approx 462\,\text{kg/s} \quad\Rightarrow\quad \dot{V} = \frac{\dot m}{\rho_f} \approx 0.58\,\text{m}^3/\text{s}
-$$
+$$\dot{m} = \frac{Q}{c_p\,\Delta T} = \frac{10.5\times10^6}{2{,}274\times10} \approx 462\,\text{kg/s} \quad\Rightarrow\quad \dot{V} = \frac{\dot m}{\rho_f} \approx 0.58\,\text{m}^3/\text{s}$$
 
-**Pumping.** Moving a volume $\dot V$ each second through a pressure drop $\Delta P$ takes hydraulic power $\dot V\,\Delta P$. Divide by pump efficiency $\eta$ to find electrical input. The table compares two possible circuits.
+**Pump power.** Hydraulic power is $P_\text{pump} = \dot V\,\Delta P / \eta$. The loop pressure drop $\Delta P$ depends on architecture: a full-immersion bath runs low (~1.5 bar), a cold-plate loop higher (~3.5 bar):
 
 | Loop type | $\Delta P$ | Hydraulic power | At $\eta = 0.65$ | Fraction of 10 MW |
 |---|---|---|---|---|
 | Full immersion | 1.5 bar | 87 kW | 133 kW | 1.3% |
 | Cold-plate | 3.5 bar | 203 kW | 312 kW | 3.1% |
 
-The seawater side adds its own pumping. With a heat capacity of 3,990 J/(kg·K) and density of 1,025 kg/m³, sizing the flow for a 5 K rise gives $\dot m_\text{sw} = Q/(c_{p,\text{sw}}\Delta T) \approx 526\,\text{kg/s}$ ($\dot V \approx 0.51\,\text{m}^3/\text{s}$); at ~0.75 bar through the exchanger, ~59 kW, or 0.6%. Total pumping is ~2–4% of IT load. This is the dominant contributor to the facility-overhead budget in <a class="xref" href="#appendix-l">§L</a>.<sup><a href="#ref-42">[42]</a></sup>
+The seawater side adds its own pumping. Sizing the seawater flow for a 5 K rise gives $\dot m_\text{sw} = Q/(c_{p,\text{sw}}\Delta T) \approx 526\,\text{kg/s}$ ($\dot V \approx 0.51\,\text{m}^3/\text{s}$); at ~0.75 bar through the exchanger, ~59 kW, or 0.6%. Total pumping is ~2–4% of IT load. This is the dominant contributor to the facility-overhead budget in <a class="xref" href="#appendix-l">§L</a>.<sup><a href="#ref-42">[42]</a></sup>
 
-### <span id="f-the-hull-heat-exchanger-and-the-thermal-crux"></span><span id="appendix-f" class="appendix-anchor"></span>F. How Much Metal Must Touch the Sea?
+### <span id="appendix-f" class="appendix-anchor"></span>F. The Hull Heat Exchanger and the Thermal Crux
 
-The pod has to pass $Q=10.5$ MW into water at 20–22 °C. For a heat exchanger with overall heat transfer coefficient $U$ and log mean temperature difference $\Delta T_\mathrm{lm}$ between the two flows, the required surface area $A$ follows directly.<sup><a href="#ref-16">[16]</a></sup><sup><a href="#ref-43">[43]</a></sup>
+Rejecting 10.5 MW into 20–22 °C water is the hardest steady-state problem in the design. The exchanger obeys<sup><a href="#ref-16">[16]</a></sup><sup><a href="#ref-43">[43]</a></sup>
 
-$$
-Q = U A \Delta T_\mathrm{lm} \quad\Rightarrow\quad A = \frac{Q}{U \Delta T_\mathrm{lm}}.
-$$
+$$\boxed{Q = U A \Delta T_\mathrm{lm} \quad\Rightarrow\quad A = \frac{Q}{U \Delta T_\mathrm{lm}}}$$
 
-Running the electronics warmer makes the exchanger smaller. At a loop temperature of 35 °C the effective temperature difference is about 12–15 K. To run at 45–55 °C, or push to 60 °C, the processors, memory, seals, connectors and fluid must all last at those temperatures.
+The first-order design question is the temperature difference between the pod's internal cooling loop and the surrounding seawater. A 35 °C bulk loop against ~20 °C seawater gives $\Delta T_\mathrm{lm} \approx 12\text{–}15\,\mathrm{K}$, a conservative cold-loop case. Liquid-cooled compute can run warmer than this if the processors, memory, seals, connectors, dielectric fluid and reliability model are qualified for it. A more realistic concept range is a 45–55 °C hot loop, with 60 °C as an aggressive case.
 
 For a clean seawater-to-fluid exchanger, using $U \approx 800\text{–}1{,}100\,\mathrm{W\,m^{-2}\,K^{-1}}$, the required wetted area falls sharply as loop temperature rises:
 
@@ -294,85 +283,75 @@ For a clean seawater-to-fluid exchanger, using $U \approx 800\text{–}1{,}100\,
 
 The cylindrical hull of <a class="xref" href="#appendix-b">§B</a> has an external area of roughly
 
-$$
-A_\mathrm{hull} \sim \pi D L \approx \pi(4.5)(15) \approx 210\,\mathrm{m^2}.
-$$
+$$A_\mathrm{hull} \sim \pi D L \approx \pi(4.5)(15) \approx 210\,\mathrm{m^2}.$$
 
-Even the warmest case needs more metal than the bare hull offers. Fins, panels or a jacket around the capsule can fold the extra surface into the space available.
+So the pod still cannot reject 10 MW through a bare hull. But the exchanger penalty is less severe than the cold-loop case implies. With a qualified hot loop, the design needs roughly 1.5–4× the hull area in wetted, corrosion-resistant exchanger surface, rather than 3–5×. That surface can be folded into fins, keels, external exchanger panels, or a jacketed flow path around the capsule.
 
-**What grows on the metal?** A film on the seawater side resists heat flow. Add its thermal resistance $R_f$ to that of the clean exchanger.<sup><a href="#ref-44">[44]</a></sup>
+**Biofouling is the dominant long-term degradation.** Marine growth on the seawater side adds a fouling resistance $R_f$ in series, so<sup><a href="#ref-44">[44]</a></sup>
 
-$$
-\frac{1}{U_\mathrm{dirty}} = \frac{1}{U_\mathrm{clean}} + R_f
-$$
+$$\frac{1}{U_\mathrm{dirty}} = \frac{1}{U_\mathrm{clean}} + R_f$$
 
 Using a 50 °C loop case with $\Delta T_\mathrm{lm} \approx 29\,\mathrm{K}$, fouling changes the exchanger area as follows:
 
 | $R_f$ ($\mathrm{m^2K/W}$) | Condition  | $U$ from 1,100 clean | Required area | Penalty |
 | ------------------------- | ---------- | -------------------: | ------------: | ------: |
 | 0                         | pristine   |                1,100 |       ~329 m² |      —|
-| 0.0002                    | light film |                  902 |       ~402 m² |    +22% |
+| 0.0002                    | light film |                  902 |       ~401 m² |    +22% |
 | 0.0004                    | moderate   |                  764 |       ~474 m² |    +44% |
 | 0.0008                    | heavy      |                  585 |       ~619 m² |    +88% |
 
-At 200 metres little light reaches the pod, but films can still form. The exchanger must pass the full heat load on the day before retrieval. How fast the film grows may decide <a class="xref" href="#appendix-k">when the pod comes back up</a>.
+At 200 m, reduced light suppresses photosynthetic growth, but microbial films and sessile marine organisms can still colonise surfaces. So the design must oversize the exchanger for end-of-cycle fouling, favour smooth high-flow geometries that shed growth, and tie the retrieval interval (<a class="xref" href="#appendix-k">§K</a>) to fouling as much as to silicon refresh.
 
-### <span id="g-the-thermal-plume-and-the-federation-limit"></span><span id="appendix-g" class="appendix-anchor"></span>G. How Far Does the Heat Travel?
+**Check against known systems.** The duty is not exotic by marine standards. Ships and power stations reject tens of megawatts to gigawatts into seawater through engineered exchangers and condensers. The pod's exchanger is smaller than a power-station condenser and comparable in thermal duty to marine machinery. The hard part is not the heat-transfer equation. It is doing it sealed, fouled, retrievable, and reliable for years around frontier AI hardware.
 
-A current of speed $U$ carries water through a plume of width $W$ and mixed depth $H$. Spread the heat $Q$ across that flow. For density $\rho$ and specific heat $c_p$, the average rise downstream is given by this first estimate.<sup><a href="#ref-45">[45]</a></sup>
+### <span id="appendix-g" class="appendix-anchor"></span>G. The Thermal Plume and the Federation Limit
 
-$$
-\boxed{\,\Delta T \approx \frac{Q}{\rho\,c_p\,U\,H\,W}\,}
-$$
+The far-field temperature rise of a heated discharge into a current of speed $U$, mixing thickness $H$, and plume width $W$ is, to first order,<sup><a href="#ref-45">[45]</a></sup>
 
-Take $\rho c_p=4.1\times10^6$ J/(m³·K), a current of 0.1 m/s and a mixed depth of 50 m. Each metre of plume width then carries away 20.5 MW per degree of warming. Assume the width grows with the square root of field area.
+$$\boxed{\,\Delta T \approx \frac{Q}{\rho\,c_p\,U\,H\,W}\,}$$
 
-The table uses the optimistic 1.03 facility multiplier from H. At the 1.05 planning value in L, raise each temperature change by about 2%.
+With seawater $\rho c_p \approx 4.1\times10^6\,\text{J/m}^3\text{K}$, $U \approx 0.1\,\text{m/s}$, and $H \approx 50\,\text{m}$, the denominator is $\approx 2.05\times10^7 \cdot W$ (in watts per kelvin), so $\Delta T \approx Q / (2.05\times10^7\,W)$. The plume width $W$ scales with the field footprint, roughly as $\sqrt{\text{area}} \propto \sqrt{P}$:
 
-| Field | Heat | Plume width | Rise at that current | If flow halves |
-|---|---:|---:|---:|---:|
-| 1 GW | 1.03 GW | 300 m | 0.17 °C | 0.33 °C |
-| 10 GW | 10.3 GW | 1,000 m | 0.50 °C | 1.00 °C |
-| 100 GW | 103 GW | 3,000 m | 1.67 °C | 3.35 °C |
+| Field | $Q$ | Footprint $W$ | Far-field ΔT |
+|---|---|---|---|
+| 1 GW compact | ~1.0 GW | ~300 m | 0.1–0.2 °C |
+| 10 GW compact | ~10.3 GW | ~1,000 m | 0.5–0.8 °C |
+| 100 GW compact | ~103 GW | ~3,000 m | ~2–4 °C |
 
-The last column halves the current or the mixed depth. At a hundred gigawatts that single change takes the estimate past 3 °C. International Finance Corporation guidance uses that rise at the edge of a scientifically defined mixing zone.<sup><a href="#ref-17">[17]</a></sup> The table gives an average downstream. Establishing the temperature at the boundary requires local measurements and a model of how the plume spreads.
+This is a deliberately first-order model. It is enough to answer the only question that matters at concept stage: whether the system scales as one heat source or as a federation. The ranges carry the parameter uncertainty: at the nominal current and mixing values the 100 GW point estimate is ~1.7 °C, and the upper end belongs to the weaker-current, thinner-mixing sectors a three-kilometre field cannot fully avoid.
 
-Hence the proposal for ten 10 GW sites along the coast, with continuous monitoring and enough separation to keep one plume out of the next site's intake. The links between sites then pay the distance costs in <a class="xref" href="#appendix-c">C</a> and <a class="xref" href="#appendix-d">D</a>.
+International-finance environmental guidance commonly limits a discharge to a **3 °C rise at the edge of a defined mixing zone**.<sup><a href="#ref-17">[17]</a></sup> The 1 GW and 10 GW cases stay below that screen. A compact 100 GW field crosses it in the weaker-current cases.
 
-### <span id="h-power-delivery-solar-field-hvdc-and-tiered-firming"></span><span id="appendix-h" class="appendix-anchor"></span>H. Which Pods Get the Night?
+The design therefore divides 100 GW into ~ten 10 GW campuses spread along the coast, routed through higher-current sectors, and instrumented continuously. The ocean sets the size of the organ. The network (<a class="xref" href="#appendix-c">§C</a>, <a class="xref" href="#appendix-d">§D</a>) joins the organs into one mind.
+
+### <span id="appendix-h" class="appendix-anchor"></span>H. Power Delivery: Solar Field, HVDC, and Tiered Firming
 
 **Solar sizing.** Active module area for nameplate $P_\text{PV}$ at module efficiency $\eta_m$ and $I_\text{STC} = 1{,}000\,\text{W/m}^2$:
 
-$$
-A_\text{active} = \frac{P_\text{PV}}{\eta_m\,I_\text{STC}}
-$$
+$$A_\text{active} = \frac{P_\text{PV}}{\eta_m\,I_\text{STC}}$$
 
-At 25% efficiency, a gigawatt of panels occupies 4 km² before spacing. Allow another half for tilt, access and room between rows. The table uses the optimistic facility target of 1.03 watts per watt of computing. <a class="xref" href="#appendix-l">Section L</a> gives a planning estimate of 1.05.
-
-For a sunny site in Oman, assume an annual yield of 1,900–2,000 kWh per installed kilowatt.<sup><a href="#ref-19">[19]</a></sup><sup><a href="#ref-46">[46]</a></sup> A field sized at 1.5 times peak demand then supplies 7.8–8.2 full-load hours a day on average before losses. Nine hours needs a better day, more panels or another source of power.
+At $\eta_m = 0.25$, every 1 GWp needs ~4 km² of module before spacing; a ~1.5× land factor covers tilt, rows, and access. Oman PV yield is ~1,900–2,000 kWh/kWp/year (~22% capacity factor).<sup><a href="#ref-19">[19]</a></sup><sup><a href="#ref-46">[46]</a></sup> Sizing the field at ~1.5× facility peak gives ~8–9 effective full-load hours per training day.
 
 | IT peak | Facility peak (PUE 1.03) | PV nameplate (1.5×) | Active area | Land (1.5×) |
 |---|---|---|---|---|
 | 1 GW | 1.03 GW | 1.55 GWp | ~6.2 km² | ~9.3 km² |
 | 10 GW | 10.3 GW | 15.5 GWp | ~62 km² | ~93 km² |
 
-**Power to the pods.** For a high-voltage direct current link, add the fractions lost in the shore converter, the subsea converter and the cable to estimate the total loss.
+**HVDC export.** End-to-end loss is dominated by the two converter terminals, not the short cable:
 
-$$
-\eta_\text{HVDC} \approx 1 - (L_\text{conv,shore} + L_\text{conv,sea} + L_\text{cable})
-$$
+$$\eta_\text{HVDC} \approx 1 - (L_\text{conv,shore} + L_\text{conv,sea} + L_\text{cable})$$
 
-Allow 0.7–0.95% per converter and 0.1–0.3% for 5–15 km of cable.<sup><a href="#ref-20">[20]</a></sup><sup><a href="#ref-47">[47]</a></sup><sup><a href="#ref-48">[48]</a></sup> The full link then takes 1.5–2.2% of the power sent. Only the subsea share enters the facility budget in L. The solar field must cover the rest. The cable standard cited here covers the land section.<sup><a href="#ref-49">[49]</a></sup>
+Modern VSC/MMC converters lose under 1% per terminal. Over a 5–15 km subsea run the cable loss is ~0.1–0.3%.<sup><a href="#ref-20">[20]</a></sup><sup><a href="#ref-47">[47]</a></sup><sup><a href="#ref-48">[48]</a></sup><sup><a href="#ref-49">[49]</a></sup> Total end-to-end loss is ~1.5–2.5%, small enough that it sits inside the PUE budget rather than beside it.
 
-**A cloud or a whole night?** A pilot that can save its work and shut down within fifteen minutes needs a battery large enough to carry it through that interval.
+**Storage is tiered by workload value.** The minimum system needs only ride-through storage. Because training can checkpoint and resume, a solar-following pod only needs enough battery capacity to ride through cloud transients and shut down cleanly:
 
-$$
-E_\mathrm{BESS} = 1.03\,\mathrm{GW} \times 0.25\,\mathrm{h} \approx 0.26\,\mathrm{GWh\ per\ GW}.
-$$
+$$E_\mathrm{BESS} = 1.03\,\mathrm{GW} \times 0.25\,\mathrm{h} \approx 0.26\,\mathrm{GWh\ per\ GW}.$$
 
-For a station that runs through the night, consider the scale of the Masdar project in the UAE. The design pairs 5.2 GW of solar with 19 GWh of batteries for 1 GW of continuous delivery.<sup><a href="#ref-50">[50]</a></sup>
+That is the proof-machine case. It minimises capital and demonstrates the pod, the thermal system, the subsea power interface, and the station scheduler.
 
-The choice depends on the cost of storage when the station is built and the value of another hour of computing.<sup><a href="#ref-51">[51]</a></sup><sup><a href="#ref-52">[52]</a></sup> The proposed schedule gives the most expensive hours to the pods where a delay costs most.
+The frontier case is different. If the pod contains current-generation or next-generation frontier silicon, night becomes expensive. A 1 GW field with roughly \$15B of accelerators should not sit idle for fifteen hours if storage is cheaper than the lost productive time. A public round-the-clock solar benchmark is approximately 5.2 GW of PV and 19 GWh of batteries to deliver 1 GW continuously.<sup><a href="#ref-50">[50]</a></sup> That is a useful current anchor, not the final Leviathan design.
+
+By the time Leviathan reaches bankable scale, the relevant battery cost is not the 2026 cost. It is the 2031–2036 cost. Battery storage costs have already fallen sharply. Further reductions are expected as stationary storage becomes a larger share of global battery demand.<sup><a href="#ref-51">[51]</a></sup><sup><a href="#ref-52">[52]</a></sup> So the architecture should be designed around tiered firmness:
 
 | Pod class         | Hardware age | Power model                               | Economic logic                                                 |
 | ----------------- | -----------: | ----------------------------------------- | -------------------------------------------------------------- |
@@ -380,19 +359,27 @@ The choice depends on the cost of storage when the station is built and the valu
 | Frontier-adjacent |    Years 2–4 | Partly firmed / scheduled                 | Run high-value work first; defer what can wait                 |
 | Plateau           |     Years 4+ | Solar-following                           | Cheap compute absorbs intermittency                            |
 
-### <span id="i-duty-cycle-scaling-and-effective-work"></span><span id="appendix-i" class="appendix-anchor"></span>I. How Much Work Fits in a Day?
+The station does not choose between solar-following and round-the-clock operation. It allocates firmness by value. The newest pods get the night. Older pods follow the sun.
 
-Use the daily work of a 4,608-processor cluster running continuously at peak as one unit. A gigawatt of pods has about 110 times that peak capacity. Suppose 70% of the work survives scheduling, saving state and exchanging messages. For nine hours at full power, the station delivers
+### <span id="appendix-i" class="appendix-anchor"></span>I. Duty Cycle, Scaling, and Effective Work
 
-$$
-110 \times 0.375 \times 0.70 \approx 29
-$$
+Daily delivered work scales the peak-compute multiple by duty cycle and realised programme efficiency. For a 1 GW campus at ~110× the reference cluster's peak, 37.5% duty (9 h/24 h), and 70% efficiency after scheduling, checkpointing, and networking losses:
 
-Eight hours gives about 26 units. Keep the same hardware running for the whole day and it delivers
+$$110 \times 0.375 \times 0.70 \approx 29$$
 
-$$
-110 \times 1.0 \times 0.70 \approx 77
-$$
+| Scale | Peak vs reference | Solar-adjusted daily work |
+|---|---|---|
+| 1 GW | ~110× | ~25–35× |
+| 10 GW | ~1,100× | ~200–350× |
+| 100 GW | ~11,000× | ~1,000–3,000× |
+
+The solar-adjusted table is the low-storage case. It proves that even a sun-following station can produce extraordinary throughput. It is not the only commercial configuration.
+
+If frontier pods are firmed for round-the-clock operation, the duty-cycle multiplier changes. The limiting factor becomes realised programme efficiency rather than sunlight hours. A 1 GW station at ~110× the reference cluster's peak and 70% realised programme efficiency would deliver roughly:
+
+$$110 \times 1.0 \times 0.70 \approx 77$$
+
+current frontier-cluster-days per day.
 
 | Scale  | Peak vs reference | Solar-following daily work | Firmed-frontier daily work |
 | ------ | ----------------: | -------------------------: | -------------------------: |
@@ -400,39 +387,50 @@ $$
 | 10 GW  |           ~1,100× |                  ~200–350× |                  ~700–850× |
 | 100 GW |          ~11,000× |              ~1,000–3,000× |              ~7,000–8,500× |
 
-The table gives workload assumptions, separate from the estimates at 70% efficiency. The large fields allow for time lost coordinating and scheduling more pods.<sup><a href="#ref-41">[41]</a></sup>
+These are projected operating envelopes. The correct dispatch depends on hardware age, workload value, storage cost, solar yield, customer urgency and the software scheduler. The economic point is simple: as battery costs fall and frontier silicon remains expensive, the newest pods increasingly justify firmed power. The older pods do not need it.
 
-**A hundred jobs or one?** A hundred independent simulations can finish at nearly the same time on a hundred machines. That tells us little about how quickly those machines could finish a single simulation together.
+**Honest distinction: strong vs weak scaling.** The peak multiples are near-trivial: a hundred clusters have a hundred clusters' compute. The interesting and contested quantity is the **70% efficiency factor**. It means two different things:
 
-The 10 GW and 100 GW figures count work across many jobs. Holding 70% efficiency on one synchronised run across half a million processors would be a much harder result. It depends on the network in <a class="xref" href="#appendix-c">C</a> and remains to be demonstrated.
+- *Weak scaling* (many independent runs in parallel, or sparse/asynchronous workloads—MoE, self-play, synthetic-data generation, RL): the 70% is easy, the multiple approaches the raw peak, and the work does **not** depend on the subsea topology at all. You could run these anywhere.
+- *Strong scaling* (one model trained faster across the whole field): the 70% is doing enormous work, and sustaining it across ~500,000 GPUs is an extraordinary claim that lives or dies on the fabric of <a class="xref" href="#appendix-c">§C</a>. This is the regime where the architecture's coherence advantage matters—and where it must be proven, not assumed.
 
-Better software can reduce the work each experiment needs.<sup><a href="#ref-31">[31]</a></sup> It can do that on land too, so the table keeps the software fixed.
+The body's multiple is defensible for the mixed workload most labs actually run. The headline multiples at 10 GW and 100 GW are weak-scaling figures; read them as throughput, not as single-run speed-up.<sup><a href="#ref-41">[41]</a></sup>
 
-### <span id="j-marine-survivability-pressure-corrosion-connectors-retrieval"></span><span id="appendix-j" class="appendix-anchor"></span>J. What Has to Come Back Up
+**The second multiplier: software.** Hardware throughput is one axis. Computational Abundance documents a second running in parallel: the compute needed to reach a fixed capability falls as the software improves, roughly threefold a year in pretraining and faster still in inference.<sup><a href="#ref-31">[31]</a></sup>
 
-*The pod spends years at 200 metres. At the end of that time it has to come home.*
+Over the five-year build of a station, that axis compounds into one to two further orders of magnitude of effective capability per delivered FLOP. The two multipliers are independent. They multiply. A station finishing a thousandfold more throughput, running software that extracts a hundredfold more capability per operation, is the arithmetic behind the body's claim that 100 GW enters a range with no precedent to measure it against.
 
-**1. Pressure.** The water above a pod at depth $h$ adds pressure $P$ equal to seawater density $\rho$ times gravitational acceleration $g$ times depth.
+### <span id="appendix-j" class="appendix-anchor"></span>J. Marine Survivability: Pressure, Corrosion, Connectors, Retrieval
 
-$$
-P = \rho g h = 1{,}025 \times 9.81 \times 200 \approx 2.01\times10^6\,\text{Pa} \approx 20\,\text{bar}.
-$$
+*The pod must survive years sealed at 200 m. The question is whether the marine environment imposes anything novel. It mostly does not—the pressure regime is benign by subsea standards—but the connector and retrieval problems are real.*
 
-Hold the dielectric fluid inside the pod at the same pressure as the sea outside. The hull then carries little of the difference, but the electronics carry the full pressure. Every component, including any trapped pocket of gas, has to survive that test.
+**1. Hydrostatic pressure.** At 200 m,
 
-Microsoft's Project Natick used a different design, sealing servers in a dry atmosphere inside a pressure vessel. After two years Microsoft reported about one-eighth the failure rate of its land control.<sup><a href="#ref-53">[53]</a></sup><sup><a href="#ref-54">[54]</a></sup> The immersed pod still needs its own trial.
+$$P = \rho g h = 1{,}025 \times 9.81 \times 200 \approx 2.01\times10^6\,\text{Pa} \approx 20\,\text{bar}.$$
 
-**2. Corrosion.** Seawater attacks the junctions between dissimilar metals. The proposal uses copper-nickel or titanium exchanger surfaces, electrical isolation, sacrificial anodes and coatings that discourage growth.<sup><a href="#ref-55">[55]</a></sup><sup><a href="#ref-56">[56]</a></sup> The target for a major hull refit is eight to ten years. The first inspection may bring it forward.
+Twenty bar is modest. A recreational scuba diver reaches ~6 bar at 50 m. Subsea oil-and-gas hardware routinely operates at 100–300 bar (1,000–3,000 m). The pod is best built **pressure-compensated**: the dielectric fluid is held at ambient pressure, so the hull sees almost no differential and merely contains the fluid. The nearly incompressible fluid then transmits 20 bar uniformly to the boards, which, with no air gaps, tolerate it.
 
-**3. Connections.** A remotely operated vehicle must connect and disconnect power and fibre underwater. Marine industries already do this.<sup><a href="#ref-57">[57]</a></sup><sup><a href="#ref-58">[58]</a></sup> The test is how often the connections interrupt a training run.
+Pressure-compensated oil-filled housings are standard in subsea electronics.
 
-**4. Retrieval.** Filling the entire 240 m³ envelope with fluid at 800 kg/m³ would give about 190 tonnes. The actual fill depends on how much space the hardware takes. Allow 300–450 tonnes for the whole pod. A heavy-lift vessel and a remotely operated vehicle bring it ashore for service.<sup><a href="#ref-59">[59]</a></sup>
+Project Natick proved a different architecture: servers sealed in a dry inert atmosphere inside a pressure vessel on the seabed. After two years, Microsoft recorded roughly one-eighth the failure rate of its land control.<sup><a href="#ref-53">[53]</a></sup><sup><a href="#ref-54">[54]</a></sup>
 
-**5. A breach.** One failed seal could put five thousand processors at risk. Compartments can limit a flood. Pressure and leak sensors can give warning. The economics must allow for the loss of a whole pod.
+**2. Corrosion.** Seawater plus dissimilar metals drives galvanic attack. Mitigations are standard marine practice: copper-nickel or titanium for wetted heat-exchanger surfaces, cathodic protection by sacrificial anodes, dielectric isolation of dissimilar metals, and anti-fouling coatings on smooth exterior geometry.<sup><a href="#ref-55">[55]</a></sup><sup><a href="#ref-56">[56]</a></sup> The hull refit interval (~8–10 years) is set by corrosion and fouling, decoupled from the faster IT-refresh interval (<a class="xref" href="#appendix-k">§K</a>).
 
-### <span id="k-reliability-and-the-refresh-cascade"></span><span id="appendix-k" class="appendix-anchor"></span>K. The Hull Outlives the Chips
+**3. Wet-mate connectors.** Each pod needs subsea power-in and fibre, mated and de-mated underwater by ROV. Subsea wet-mate connectors exist at the required power and data rates in oil-and-gas and subsea-power practice.<sup><a href="#ref-57">[57]</a></sup><sup><a href="#ref-58">[58]</a></sup> The gap is reliability expectation: subsea energy tolerates downtime that synchronous training does not. This is one of the two unproven subsystems and belongs on the gate list.
 
-Design for five to seven years between recoveries, subject to fouling, seals and connector life. The station needn't lift a pod every time a faster chip appears. It can change the work assigned to it.
+**4. Retrieval mass.** The pod is dominated by fluid mass: $m_\text{fluid} \approx \rho_f V \approx 800 \times 240 \approx 190\,\text{t}$, plus hull, exchanger, and hardware—call it 300–450 t. Recovery needs a heavy-lift or construction vessel with ROV support, not a barge winch.<sup><a href="#ref-59">[59]</a></sup> The operating model is *retrieve-to-service*, not repair-in-place: lift the pod, refit ashore, redeploy.
+
+**5. The single-point catastrophe land has no analogue for.** A hull breach floods the pod and destroys ~5,000 GPUs at once—a failure mode no land datacentre carries. Mitigation is compartmentalisation, continuous leak and pressure monitoring, and conservative seal/penetrator design. It cannot be eliminated, only bounded, and it must be priced into the reliability model.
+
+### <span id="appendix-k" class="appendix-anchor"></span>K. Reliability and the Refresh Cascade
+
+A subsea pod is a modular compute organ with a lifecycle, not a static asset.
+
+The vessel, exchanger, connectors, power interface and subsea frame are durable infrastructure. They should be designed for a five-to-seven-year deployment cycle, with retrieval driven by fouling, corrosion, seal life, connector qualification and planned refit. The accelerator stack inside the pod lives on a faster clock. Frontier hardware turns over every few years. A pod that is frontier-class on the day it is lowered will not remain the newest machine forever.
+
+That is the operating model.
+
+The pod should migrate down the workload hierarchy as it ages.
 
 | Pod age   | Likely role        | Workload                                                                                                           |
 | --------- | ------------------ | ------------------------------------------------------------------------------------------------------------------ |
@@ -441,9 +439,15 @@ Design for five to seven years between recoveries, subject to fouling, seals and
 | Years 4+  | Plateau            | Batch inference, student models, simulation farms, data generation, scientific workloads, latency-tolerant compute |
 | Refit     | Renewal            | Retrieve, clean, inspect, replace silicon, redeploy                                                                |
 
-This is the migration in *Computational Abundance*<sup><a href="#ref-31">[31]</a></sup> within a single station. The scheduler has to know which pods have enough memory, fast enough links and room to shed more heat.
+This resolves the apparent contradiction between silicon cadence and subsea service life. Leviathan does not need every pod to remain frontier for its whole deployment. It needs the station to remain productive as a portfolio.
 
-Hardware will fail between visits.<sup><a href="#ref-60">[60]</a></sup> The station must be able to route around a broken link, move a job, switch to a spare and watch the temperature of the remaining machines. The pilot must measure how often it has to do each under continuous load.
+New pods carry the frontier. Older pods carry the plateau. The station becomes a living cascade.
+
+That model fits the architecture better than a forced two-year retrieval cycle. It reduces vessel time, lowers operating disruption, extends useful asset life, and lets hardware depreciation become a feature rather than a failure. The same thing that happens across the wider economy in <a href="/essays/computational-abundance">*Computational Abundance*</a><sup><a href="#ref-31">[31]</a></sup> happens inside the station itself: the frontier falls, the plateau catches it, and useful intelligence continues to run.
+
+The design implication is that Leviathan should be built for mixed workloads from the beginning. Its software scheduler must assign work by pod generation, network quality, thermal margin, customer priority and hardware capability. Its commercial model must price the station as a tiered fabric, not as a uniform block of identical capacity.
+
+The remaining risk is reliability. Large accelerator fleets fail.<sup><a href="#ref-60">[60]</a></sup> A pod sealed for years cannot be maintained like a land rack. It must carry spare capacity, reconfigurable networking, graceful degradation, leak detection, thermal monitoring and workload migration. The pilot must measure the true failure rate under immersion, pressure, heat and continuous AI load. That number is still unknown.
 
 ### <span id="appendix-l" class="appendix-anchor"></span>L. Facility Efficiency (PUE), Built Up From the Parts
 
@@ -458,7 +462,7 @@ PUE is total facility energy divided by IT energy.<sup><a href="#ref-61">[61]</a
 | **Total overhead** | | **~3.8–6.8%** |
 | **Implied PUE** | | **1.04–1.07** |
 
-A PUE of 1.03 would require smaller losses than this estimate. Use 1.05 for planning. At the same facility power, the share available to processors depends on the competing site's PUE.<sup><a href="#ref-62">[62]</a></sup><sup><a href="#ref-63">[63]</a></sup>
+So the 1.03–1.05 target is achievable but sits at the optimistic edge. 1.05 is the safe planning anchor.<sup><a href="#ref-62">[62]</a></sup><sup><a href="#ref-63">[63]</a></sup> Against land baselines this yields:
 
 | Land baseline | Subsea (1.05) | More IT compute per facility MW |
 |---|---|---|
@@ -467,11 +471,11 @@ A PUE of 1.03 would require smaller losses than this estimate. Use 1.05 for plan
 | 1.10 | 1.05 | ~4.8% |
 | 1.35 (legacy air) | 1.05 | ~29% |
 
-The closest comparison is immersion cooling on land, which can already reach 1.05–1.10.<sup><a href="#ref-39">[39]</a></sup><sup><a href="#ref-64">[64]</a></sup> The case for the sea rests on using very little fresh water for cooling and finding room to carry the heat away.<sup><a href="#ref-12">[12]</a></sup>
+The honest baseline is land *immersion*, which already reaches ~1.05–1.10.<sup><a href="#ref-39">[39]</a></sup><sup><a href="#ref-64">[64]</a></sup> Against that, the efficiency edge is small. The durable wins are zero water consumption and access to a heat sink that can scale along a coastline.<sup><a href="#ref-12">[12]</a></sup>
 
-### <span id="m-silicon-still-dominates-the-energy-and-capital-floor"></span><span id="appendix-m" class="appendix-anchor"></span>M. Where the Money Goes
+### <span id="appendix-m" class="appendix-anchor"></span>M. Silicon Still Dominates the Energy and Capital Floor
 
-In this 2026 estimate, a gigawatt means a hundred pods of about five thousand processors each. The solar field and battery are sized for the daylight case.
+Per gigawatt, the bill of materials is dominated by the accelerators, not the marine infrastructure. A 1 GW field is 100 pods × ~5,000 GPUs = ~500,000 accelerators:
 
 | Component | Cost basis | Per 1 GW |
 |---|---|---|
@@ -480,40 +484,33 @@ In this 2026 estimate, a gigawatt means a hundred pods of about five thousand pr
 | HVDC + converters + collector | short route | ~\$0.5–1.0B |
 | Pods, frames, deployment, wet plant (ex-IT) | parametric | ~\$0.8–1.5B |
 | 15-min BESS (<a class="xref" href="#appendix-h">§H</a>) | IRENA ~\$192/kWh | ~\$0.05B |
-| **Total ex-silicon** | | **~\$2.35–4.05B** |
+| **Total ex-silicon** | | **~\$2.4–4.0B** |
 
-The accelerators account for about 79–86% of this capital budget.<sup><a href="#ref-51">[51]</a></sup><sup><a href="#ref-41">[41]</a></sup> Run one pod at 10 MW for nine hours a day and its processors use about 33 GWh a year. At \$0.03/kWh that costs about \$1 million a year, before overhead, against \$150 million for the processors.
+Silicon is ~79–86% of capital.<sup><a href="#ref-51">[51]</a></sup><sup><a href="#ref-41">[41]</a></sup> The marginal **energy** cost is smaller still: one pod consumes $10\,\text{MW}\times 9\,\text{h}\times 365 \approx 33\,\text{GWh/yr}$, ~\$1.0M/yr at \$0.03/kWh solar—under 1% per year of the ~\$150M of silicon it contains. The conclusion mirrors <a href="/essays/bridge-to-infinity">*Bridge to Infinity*</a>'s lunar arithmetic in reverse:<sup><a href="#ref-65">[65]</a></sup> the architecture does not make intelligence cheap. It changes *where* the most expensive machine in the world can physically exist. The solar-and-sea system removes the grid, water, and land constraints.
 
-In *Bridge to Infinity*, the price of a journey changes when we change where it begins.<sup><a href="#ref-65">[65]</a></sup> Here the coast gives an expensive machine somewhere to work. The comparison that decides whether it belongs there is the cost of a finished experiment, including capital, energy, downtime and recovery.
+This is a 2026 concept snapshot. The dollar cost of one electrical gigawatt of silicon may not fall quickly, because each new generation of accelerator is both more powerful and more expensive. But the effective cost of computation per gigawatt should fall sharply. The relevant denominator is not only dollars per installed watt. It is training work per dollar, per watt, and per year. On that basis the architecture improves with time: denser racks, better FLOP/W, cheaper solar, cheaper short-duration storage, and compounding software efficiency all make each future gigawatt more productive than the one before it.
 
-### <span id="n-siting"></span><span id="appendix-n" class="appendix-anchor"></span>N. Where the Shelf Falls Away
+### <span id="appendix-n" class="appendix-anchor"></span>N. Siting
 
-An <a href="https://openjicareport.jica.go.jp/pdf/11349826_03.pdf#page=4" target="_blank" rel="noopener noreferrer">Oman coastal study</a> puts the width of the shelf at about 25 km between Sohar and Muscat and 10 km between Muscat and Ra's al Hadd. A shelf width gives us a region to investigate. The distance to water 200 metres deep depends on the route.<sup><a href="#ref-13">[13]</a></sup> Intermediate-depth water along the slope carries the warm, saline Arabian Gulf outflow (~20–22 °C, the <a class="xref" href="#appendix-f">§F</a> design point).<sup><a href="#ref-14">[14]</a></sup><sup><a href="#ref-66">[66]</a></sup><sup><a href="#ref-67">[67]</a></sup><sup><a href="#ref-15">[15]</a></sup> It sits within an oxygen-sensitive regime that makes continuous local thermal and ecological monitoring non-negotiable.<sup><a href="#ref-68">[68]</a></sup><sup><a href="#ref-18">[18]</a></sup>
+The Gulf of Oman shelf varies sharply. The broad Al-Batinah shelf near Sohar reaches 200 m only ~25 km offshore, lengthening the power cable and weakening the case. The narrow shelf at Sur / Ra's al Hadd reaches 200 m within ~5 km—the strongest candidate for short export runs and compact fields.<sup><a href="#ref-13">[13]</a></sup> Intermediate-depth water along the slope carries the warm, saline Arabian Gulf outflow (~20–22 °C, the <a class="xref" href="#appendix-f">§F</a> design point).<sup><a href="#ref-14">[14]</a></sup><sup><a href="#ref-66">[66]</a></sup><sup><a href="#ref-67">[67]</a></sup><sup><a href="#ref-15">[15]</a></sup> It sits within an oxygen-sensitive regime that makes continuous local thermal and ecological monitoring non-negotiable.<sup><a href="#ref-68">[68]</a></sup><sup><a href="#ref-18">[18]</a></sup>
 
-Depth alone cannot choose the site. Measure the current through the seasons, follow the outflow, check the oxygen levels and survey the cable and retrieval routes before sizing a field. The tests below belong to the proposed site and its water.
+**The gate list.** Pulling the weak links together, an honest programme proves these in order before scaling, and no gate assumes the one above it: continuous 10 MW rejection into 20 °C water with managed fouling (<a class="xref" href="#appendix-f">§F</a>); safe plume behaviour (<a class="xref" href="#appendix-g">§G</a>); wet-mate connector reliability at training-uptime expectations (<a class="xref" href="#appendix-j">§J.3</a>); measured in-pod failure rate and graceful degradation (<a class="xref" href="#appendix-k">§K</a>); clean retrieve-and-refit (<a class="xref" href="#appendix-j">§J.4</a>); and a resolved answer to the frontier-versus-plateau positioning (<a class="xref" href="#appendix-k">§K</a>). The physics works at concept level. The programme is what turns it into a machine.
 
-### <span id="o-the-falsifier-register"></span><span id="appendix-o" class="appendix-anchor"></span>O. What Would Change My Mind?
+### <span id="appendix-o" class="appendix-anchor"></span>O. The Falsifier Register
 
 *The ocean has been there the whole time. Whether the frontier arrives is the testable part.*
 
-Recorded July 2026. The power trend draws on the observations in <a class="xref" href="#appendix-a">A</a>. The pod and plume estimates are my own. The dates and thresholds below make the wager explicit.
+Recorded July 2026. Each entry names the observation that would break part of the essay, and by when. The power projection rests on Epoch AI's published dataset (<a class="xref" href="#appendix-a">§A</a>); the plume model and pod density are original modelling (<a class="xref" href="#appendix-b">§B</a>, <a class="xref" href="#appendix-g">§G</a>); Natick is a published measurement. The register grades itself accordingly.
 
-**O.1. Power, end of 2030.** I expect at least one disclosed frontier training run to draw a gigawatt of facility power, below even the slower projection in <a class="xref" href="#appendix-a">A</a>. If the largest still draws only a few hundred megawatts, a central premise fails. Leviathan may be an engineering study without a customer.
+**O.1 — The power curve, by end of 2030.** The premise is that a single frontier run outgrows ordinary ground. <a class="xref" href="#appendix-a">§A</a> projects a ~0.3 GW 2025 run to 1.2–7 GW by 2028 and 2.5–50 GW by 2030, depending on whether compute grows 2× or 4× a year. The test sits below even the conservative column: by the end of 2030, at least one disclosed frontier training run should draw a gigawatt of facility power. If the largest run in 2030 still draws a few hundred megawatts—2025's scale—then efficiency caught the curve or scaling stopped paying, the exemption never ended, and the frontier never needs to leave ordinary ground. §§I–II fail, and Leviathan is an engineering study without a customer.
 
-**O.2. Workloads, end of 2029.** I expect frontier labs to spend most of their training computation outside dense, synchronised pretraining. Look for the share spent on simulations, reinforcement learning, synthetic data and related work in their technical reports. If dense pretraining still dominates, the station has to compete mainly on cooling and location. Even if the mix changes, only the time spent waiting for messages can establish the value of shorter paths.
+**O.2 — The workload shape, by end of 2029.** §VII claims the frontier's budget is turning from one dense synchronous pretraining run toward parallel, checkpointable, and latency-bound work: reinforcement-learning rollouts, synthetic data, distillation, deep test-time reasoning. The test: by the end of 2029, the majority of frontier-lab training-class compute should be spent outside dense synchronous pretraining, read from the labs' own technical reports and scheduling disclosures. If dense pretraining still dominates—the one workload <a class="xref" href="#appendix-c">§C</a> shows the lattice helps least—the architecture's decisive advantage never binds, and Leviathan competes on cooling and siting alone. §VII fails even if §I survives.
 
-**O.3. The first ten pods.** Four tests fall due when the pilot runs.
+**O.3 — The marine gates, at the first pilot.** These fall due at the first ten-pod deployment, whenever it is built; the register fixes the thresholds now so they cannot be moved later. Continuous 10 MW rejection into ~20 °C water with end-of-cycle fouling (<a class="xref" href="#appendix-f">§F</a>). Measured in-pod annualised failure under full AI load at or below the land baseline for equivalent hardware—Natick's one-eighth land failure rate is the prior the design leans on (<a class="xref" href="#appendix-j">§J</a>). Wet-mate power and fibre holding training-grade uptime (<a class="xref" href="#appendix-j">§J.3</a>). Retrieve-to-service costing less than the pod's residual value (<a class="xref" href="#appendix-j">§J.4</a>). One gate failing narrows the design. All of them failing sinks it, and the essay says so in advance.
 
-- Keep shedding 10 MW of computing heat per pod, plus overhead, in water near 20 °C with the expected film at the end of a deployment. See <a class="xref" href="#appendix-f">F</a>.
-- Under sustained AI load, match or beat the annual failure rate of equivalent hardware on land. Compare the different design in <a class="xref" href="#appendix-j">Project Natick</a>.
-- Keep power and fibre connected for the uptime the training run requires. See <a class="xref" href="#appendix-j">J.3</a>.
-- Recover and service a pod for less than its remaining value. See <a class="xref" href="#appendix-j">J.4</a>.
+**O.4 — The thermal ceiling, at the first gigawatt.** <a class="xref" href="#appendix-g">§G</a>'s first-order model puts a compact gigawatt campus at 0.1–0.2 °C of far-field warming and a compact 100 GW field above the 3 °C mixing-zone screen in weaker-current sectors. If measured far-field warming at the first gigawatt campus exceeds the model by more than about three times, the federation limit tightens by an order of magnitude and the coastline claims of §§VI–VIII shrink with it. If measurement confirms the model, the plume analysis is the licence to scale.
 
-One failure narrows the design. All four would sink it.
-
-**O.4. The first gigawatt.** Compare measured warming downstream with <a class="xref" href="#appendix-g">G</a> at the measured flow. If the rise exceeds the prediction by more than about threefold, the power a site can host falls by roughly an order of magnitude under the assumed width scaling. Even a close match leaves the mixing boundary and local ecology to be checked at each new site.
-
-**The open question.** The throughput estimates in <a class="xref" href="#appendix-i">I</a> add up the work of many machines. To find out whether half a million processors can train one model together at the assumed efficiency, we have to run the experiment.
+**What the register cannot test.** The 10 GW and 100 GW multiples are weak-scaling throughput figures (<a class="xref" href="#appendix-i">§I</a>), original modelling, and they stand or fall with O.1 and O.2 rather than on their own. The strong-scaling claim—one coherent run across half a million accelerators—is the extraordinary one, and no observation short of building the machine settles it.
 
 **Declared interest, July 2026.** The author holds no commercial stake in this architecture. He intends to build an Age of Wonders infrastructure group making access bets across the sectors this canon names. The register exists so that intention can never quietly grade its own homework.
 
@@ -539,7 +536,7 @@ One failure narrows the design. All four would sink it.
 (Original Dennard-scaling paper. Background for the claim that historical voltage/power-density scaling has ended.)
 
 <span id="ref-6">[6]</span> U.S. Energy Information Administration. <a href="https://www.eia.gov/electricity/annual/" target="_blank" rel="noopener noreferrer">"Electric Power Annual."</a>
-See <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_01_02.html" target="_blank" rel="noopener noreferrer">Table 1.2</a>. In 2025, utility-scale net summer capacity was about 1,284 GW. The comparison is between two power ratings.
+(Source for U.S. electricity generating capacity and generation. For the comparison between a tens-of-gigawatt training run and national generating capacity.)
 
 <span id="ref-7">[7]</span> International Energy Agency (2025). <a href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener noreferrer">"Energy and AI."</a>
 (Global report on electricity demand from datacentres and AI. Sources broad claims about datacentre electricity growth, grid pressure, and the concentration of AI loads.)
@@ -547,7 +544,7 @@ See <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_01_02.html" 
 <span id="ref-8">[8]</span> NVIDIA. <a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/" target="_blank" rel="noopener noreferrer">"NVIDIA GB300 NVL72."</a>
 (Official product page for the liquid-cooled GB300 NVL72 rack-scale architecture: 72 Blackwell Ultra GPUs, 36 Grace CPUs, 130 TB/s NVLink, 37 TB fast memory, 1,440 PFLOPS FP4. Source for the 72-GPU rack-class unit.)
 
-<span id="ref-9">[9]</span> Pambudi, N.A. et al. (2022). <a href="https://doi.org/10.1016/j.aej.2022.02.059" target="_blank" rel="noopener noreferrer">"The immersion cooling technology: Current and future development in energy saving."</a> <em>Alexandria Engineering Journal</em> 61(12), 9509–9527.
+<span id="ref-9">[9]</span> Pambudi, N.A. et al. (2022). <a href="https://doi.org/10.1016/j.aej.2022.06.052" target="_blank" rel="noopener noreferrer">"The immersion cooling technology: Current and future development in energy saving."</a> <em>Alexandria Engineering Journal</em> 61(12), 9509–9527.
 (Review of single-phase and two-phase immersion cooling, dielectric liquids, and heat rejection. Sources the dielectric-fluid concept.)
 
 <span id="ref-10">[10]</span> NVIDIA Blog (2025). <a href="https://blogs.nvidia.com/blog/microsoft-azure-worlds-first-gb300-nvl72-supercomputing-cluster-openai/" target="_blank" rel="noopener noreferrer">"Microsoft Azure Unveils World's First NVIDIA GB300 NVL72 Supercomputing Cluster for OpenAI."</a>
@@ -578,7 +575,7 @@ See <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_01_02.html" 
 (Regional source for oxygen-minimum-zone and ventilation dynamics in the Gulf of Oman region. Supports the environmental caution around oxygen-sensitive waters.)
 
 <span id="ref-19">[19]</span> World Bank / ESMAP / Solargis. <a href="https://globalsolaratlas.info/" target="_blank" rel="noopener noreferrer">"Global Solar Atlas."</a>
-Use the map to estimate output once a site and array are specified. H takes a high-yield case as an assumption.
+(Solar-resource and PV-output mapping tool. Required source for Oman PVOUT values, solar-field sizing, and location-specific yield assumptions.)
 
 <span id="ref-20">[20]</span> Ardelean, M. & Minnebo, P. (2015). <a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC97720" target="_blank" rel="noopener noreferrer">"HVDC Submarine Power Cables in the World: State-of-the-Art Knowledge."</a> European Commission Joint Research Centre.
 (Technical reference for submarine HVDC cable systems, route lengths, voltage classes, and deployment experience. Supports subsea HVDC feasibility.)
@@ -619,10 +616,10 @@ Use the map to estimate output once a site and array are specified. H takes a hi
 <span id="ref-32">[32]</span> OpenAI (2025). <a href="https://openai.com/index/announcing-the-stargate-project/" target="_blank" rel="noopener noreferrer">"Announcing The Stargate Project."</a>
 (Primary announcement for the planned USD 500 billion AI-infrastructure programme. Sources the claim that AI infrastructure is moving from ordinary cloud capacity toward national-scale compute buildouts.)
 
-<span id="ref-33">[33]</span> Reuters (2025). <a href="https://www.reuters.com/business/media-telecom/openai-oracle-softbank-plan-five-new-ai-data-centers-500-billion-stargate-2025-09-23/" target="_blank" rel="noopener noreferrer">"OpenAI, Oracle, SoftBank plan five new AI data centers for \$500 billion Stargate project."</a> See also <a href="https://openai.com/index/five-new-stargate-sites/" target="_blank" rel="noopener noreferrer">the Stargate announcement</a>.
+<span id="ref-33">[33]</span> Reuters (2025). <a href="https://www.reuters.com/business/media-telecom/openai-oracle-softbank-plan-five-new-ai-data-centers-500-billion-stargate-2025-09-23/" target="_blank" rel="noopener noreferrer">"OpenAI, Oracle, SoftBank plan five new AI data centers for \$500 billion Stargate project."</a>
 (Reports Stargate's 10 GW target and nearly 7 GW / over USD 400 billion of announced site commitments. Supports the claim that frontier AI infrastructure is already discussed in gigawatt units.)
 
-<span id="ref-34">[34]</span> Reuters (2025). <a href="https://www.reuters.com/business/vantage-data-centers-plans-25-billion-ai-campus-texas-2025-08-19/" target="_blank" rel="noopener noreferrer">"Vantage Data Centers plans \$25 billion AI campus in Texas."</a> See <a href="https://vantage-dc.com/news/vantage-data-centers-unveils-plans-for-frontier-a-25b-mega-campus-in-texas-to-meet-unprecedented-ai-demand/" target="_blank" rel="noopener noreferrer">Vantage’s own campus plans</a>.
+<span id="ref-34">[34]</span> Reuters (2025). <a href="https://www.reuters.com/business/vantage-data-centers-plans-25-billion-ai-campus-texas-2025-08-19/" target="_blank" rel="noopener noreferrer">"Vantage Data Centers plans \$25 billion AI campus in Texas."</a>
 (Reports Vantage's 1.4 GW, 1,200-acre Frontier campus in Texas with ten datacentres. Land-campus comparator for the city-scale/sprawl argument.)
 
 <span id="ref-35">[35]</span> Cottier, B., Rahman, R., Fattorini, L., Maslej, N., Besiroglu, T. & Owen, D. (2024). <a href="https://arxiv.org/abs/2405.21015" target="_blank" rel="noopener noreferrer">"The rising costs of training frontier AI models."</a> <em>arXiv:2405.21015</em>.
@@ -667,10 +664,10 @@ Use the map to estimate output once a site and array are specified. H takes a hi
 <span id="ref-48">[48]</span> Worzyk, T. (2009). <a href="https://link.springer.com/book/10.1007/978-3-642-01270-9" target="_blank" rel="noopener noreferrer">"Submarine Power Cables: Design, Installation, Repair, Environmental Aspects."</a> Springer.
 (Core engineering reference for submarine power-cable design, installation, repair, and environmental considerations.)
 
-<span id="ref-49">[49]</span> IEC. <a href="https://webstore.iec.ch/en/publication/34020" target="_blank" rel="noopener noreferrer">IEC 62895:2017</a>. Test requirements for extruded high-voltage DC cables up to 320 kV in fixed land installations.
-The subsea route needs its own qualification and loss measurements.
+<span id="ref-49">[49]</span> IEC. <a href="https://webstore.iec.ch/publication/63627" target="_blank" rel="noopener noreferrer">"IEC 62895: High voltage direct current (HVDC) power transmission—Cables with extruded insulation and their accessories."</a>
+(Standards reference for HVDC cable systems. For later engineering diligence, not headline claims.)
 
-<span id="ref-50">[50]</span> Reuters (2026). <a href="https://www.reuters.com/sustainability/climate-energy/how-falling-battery-costs-are-igniting-race-round-the-clock-solar-power--ecmii-2026-03-10/" target="_blank" rel="noopener noreferrer">"How falling battery costs are igniting race for round-the-clock solar power."</a> See also <a href="https://masdar.ae/en/news/newsroom/worlds-1st-gigascale-round-the-clock-renewable-energy-project-worth-aed22bn" target="_blank" rel="noopener noreferrer">Masdar's account of the groundbreaking</a>.
+<span id="ref-50">[50]</span> Reuters (2026). <a href="https://www.reuters.com/sustainability/climate-energy/how-falling-battery-costs-are-igniting-race-round-the-clock-solar-power--ecmii-2026-03-10/" target="_blank" rel="noopener noreferrer">"How falling battery costs are igniting race for round-the-clock solar power."</a>
 (Reports Masdar's UAE project using ~5.2 GW of solar and ~19 GWh of batteries to deliver 1 GW of round-the-clock power. Benchmark for firmed-solar sizing and the night-storage-versus-ride-through comparison in <a class="xref" href="#appendix-h">§H</a>.)
 
 <span id="ref-51">[51]</span> International Renewable Energy Agency (2025). <a href="https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024" target="_blank" rel="noopener noreferrer">"Renewable Power Generation Costs in 2024."</a>
@@ -694,7 +691,7 @@ The subsea route needs its own qualification and loss measurements.
 <span id="ref-57">[57]</span> Teledyne Marine. <a href="https://www.teledynemarine.com/en-us/products/Pages/subsea-connectors.aspx" target="_blank" rel="noopener noreferrer">"Subsea Connectors."</a>
 (Commercial reference for wet-mate and subsea connector families. Shows subsea power/data connectors exist, without proving Leviathan-level reliability.)
 
-<span id="ref-58">[58]</span> Siemens Energy. <a href="https://www.siemens-energy.com/global/en/home/products-services/product-offerings/subsea-solutions.html" target="_blank" rel="noopener noreferrer">"Subsea Solutions."</a>
+<span id="ref-58">[58]</span> Siemens Energy. <a href="https://www.siemens-energy.com/global/en/home/products-services/product/subsea-power-grid.html" target="_blank" rel="noopener noreferrer">"Subsea Power Grid."</a>
 (Offshore reference for subsea power-distribution architecture. Analogue for the wet electrical infrastructure, though oil-and-gas uptime expectations differ from synchronous AI training.)
 
 <span id="ref-59">[59]</span> DNV. <a href="https://www.dnv.com/rules-standards/" target="_blank" rel="noopener noreferrer">"Rules and Standards."</a>

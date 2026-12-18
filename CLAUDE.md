@@ -1,14 +1,8 @@
 # CLAUDE.md
 
-This file guides Claude Code (claude.ai/code) when working in this repository.
+Keep the site fast and stable. Protect Billy’s voice in the essays.
 
-It has two jobs.
-
-First, keep the site fast, stable, and clean.
-
-Second, protect the standard of the canon.
-
-Age of Wonders is a body of work about abundance, access, and the future humanity can build. The implementation has to carry that belief. The prose has to carry it too.
+**Before editing an essay**, read the [editorial standard](#editorial-standard), [The soul of Age of Wonders](STYLE_GUIDE.md) and the essay itself. Start with Billy’s latest manuscript, including local edits since publication. When he asks for a specific change, preserve the surrounding prose verbatim.
 
 ## Vision & Purpose
 
@@ -286,7 +280,7 @@ Strong lines do not need `<strong>` tags.
 
 Do not sell the work. Let it stand.
 
-Two sanctioned exceptions: the essay's irreducible final line is bolded (the canon's signature chord, consistent across all essays), and bold may serve as structural navigation — Perceptual Abundance bolds its opener/closer spine, Bridge to Infinity bolds its name-reveal drops. Bold marks structure, never emphasis.
+Preserve the essay’s bold final line and structural uses of bold, such as the name reveals in *Bridge to Infinity*. The typography follows the writing. Never invent a closing line to fill a typographic role.
 
 - Avoid phrases like "three simple ideas". Use "three ideas".
 - Use grey borders as the default state.
@@ -336,15 +330,42 @@ Browser validation bubbles are too harsh for the aesthetic.
 
 ## Editorial standard
 
-Read [The soul of Age of Wonders](STYLE_GUIDE.md) before drafting or revising an essay. It is the authoritative prose guide: close readings, argumentative standards, register, reader-facing surfaces, and the editing workflow. It replaces the former prose principles and five-pattern checklist.
+### What makes an Age of Wonders essay
 
-The central conviction remains: the universe offers more than we have learned to use, and making it available to another person is worthy work.
+The universe offers more than we have learned to use. Much of the pleasure of these essays comes from discovering how something apparently out of reach might become ordinary.
 
-Preserve the wonder. Strive for simplicity, beauty, and humanity. Protect the open horizon of a manifesto, the life inside a metaphor, and the room an ending leaves for the reader. Show constraints through the things themselves; minimise negative constructions and explanatory disclaimers. Make the mechanism legible while keeping possibility alive. The body and its captions should carry essential conditions naturally.
+In [*Computational Abundance*](src/content/essays/computational-abundance.mdx), a chip can become second-hand before anyone switches it on. It waits so long for a power connection that a newer generation gets its place in the rack. The displaced chip can still perform trillions of multiplications a second. At a fraction of its original price, it can let a small laboratory try an idea that would have stayed in a notebook.
 
-The canon has a point of view, and it may be wrong. Preserve the conviction, vulnerability, and risk of the writing. Qualify where the qualification carries information; let the central thesis stand directly. Keep sources accurate and the author's judgement their own. A reader should have something substantial to agree or disagree with.
+That last possibility depends on the whole journey. Cut the wait and the economics become mysterious. Cut the notebook and we know the price of computation but have forgotten why we cared. **Simplify the work of following the thought. Give the thought as much room as it needs.**
 
-Protect flow and graduated disclosure. The body carries a continuous argument; appendices reward deeper reading. Short sentences need not become separate paragraphs. Visual elements also supply pace and emphasis: a deliberate refrain can earn its repetition. Highlight the idea worth carrying away, not the qualification surrounding it.
+In the [September *Leviathan*](https://github.com/Veloc1tyE/age-of-wonders/blob/fbc45ae56d350cdbf87609a05080ba0a67b4cce1/src/content/essays/leviathan.mdx), a supercomputer large enough to be a national asset becomes a single brick. You can put another beside it. “Submerged, the floor disappears.” Now you can put one below it. By the time the square root and cube root arrive, you can already see why the distances change. A good image lets the reader do some of the thinking.
+
+What can the reader see by the end that they might have walked straight past at the beginning? What does Billy believe about it that an informed reader could dispute? Use those questions to find the passages to protect. Each essay can take its own route. A manifesto can speak directly about what we owe one another. A flight can begin in a passenger seat.
+
+### What went wrong in earlier edits
+
+- **Mistaking brevity for simplicity.** Breaking an explanation into a question, an answer and a succession of one-line paragraphs can make the reader assemble the argument from fragments. Cut the second explanation before shortening the first. Keep cause and consequence together. Let a long sentence carry a view or a sequence of events.
+- **Manufacturing a finish.** Billy cut “A precision instrument. A chip. A seed.” from [*Bridge to Infinity*](src/content/essays/bridge-to-infinity.mdx). The cargo was already getting smaller and more precious. In *Computational Abundance*, “Waiting for a transformer. Waiting for a substation. Waiting for steel from another state.” makes the delay accumulate. Read the passage without the repetition. What disappears besides the rhythm?
+- **Editing out the person doing the thinking.** Billy asked to put “Here is the lovely part.” back before the Pythagorean Dividend. It lets us share his delight just before we try the geometry ourselves. Protect the aside, the first person, the unexpected turn of phrase. Resist explaining afterwards what the reader should have felt.
+- **Adding humanity by inventing a scene.** In [*Create an Age of Wonders*](src/content/essays/create-an-age-of-wonders.mdx), Billy restored the argument beginning “Abundance enables moral expansion.” An invented clinic story displaced the conviction he wanted to defend. A person taking responsibility for a belief is already a human presence.
+- **Filling every pause.** Billy wanted the callout about how much atmosphere lies below Meridian to stand alone. Leave out the extra sentence about the wing. A polished line that could move unchanged to three other essays is a good candidate for deletion.
+
+### Where to begin and end a section
+
+In [*Leviathan*](src/content/essays/leviathan.mdx), a warm plume explains why the proposed campuses need space between them. Billy let the section end with the campuses strung along the coast, “bound into one system by light rather than by water.” He cut “The ocean limits the cell. The network lets the system grow.” The reader could already picture the distance between the campuses and the fibre joining them.
+
+He also cut the opening of “Waiting for Light” about how the frontier was changing. Now we go straight into a training run, with processors exchanging updates at every step. We get to see what changes and why it matters how far a message travels.
+
+When a section feels slow, try reading it without the sentence that announces the subject or the one that sums it up. Keep the explanation that lets the reader reach the conclusion. A few words of delight can earn their place where a whole sentence of summary cannot.
+
+### How to edit an existing essay
+
+1. **Establish the text.** Preserve local work. For a disputed revision, compare the working file, the last published version and any version Billy names. Recover the earlier text for comparison before attempting another rewrite. An editable local copy lets him judge it on the page. Use Astro dev on loopback with Cmd+E and Cmd+S.
+2. **Honour the scope.** “Delete” means remove the words and stop. “Only keep” means keep those words. A verbatim restoration gets no polish. For broader work, read the body straight through with the appendices closed. Identify the specific stumble and what the original does well before touching it. A general preference for simplicity never authorises a sweep through other essays.
+3. **Separate factual repair from prose revision.** Trace a changed assumption through the claims, calculations, captions and callouts that depend on it. For an 18 km exit, distinguish the altitudes of the summit, the exit and engine ignition. Verify observations against sources. Put essential assumptions beside a prediction and let Billy own the judgement. Give the curious reader the derivation and competing cases in the appendix. If the evidence changes the conclusion, say so. Flag factual concerns separately when restoring a historical text verbatim.
+4. **Compare in context.** Read the original and revision from the preceding paragraph through the next. Can the reader still follow the mechanism, hear the author and arrive at the discovery themselves? Try deleting the proposed addition. If the original works as well, keep it. Review the final diff against Billy’s request and undo incidental rewrites. Check for intervening author edits before saving.
+
+### Publication and continuity
 
 Canonical membership and order come from the site's `CANONICAL_ORDER` arrays. Symbolic Superintelligence occupies position nine. Irreducible remains available as its superseded predecessor; retain its `supersededBy` field and historical route.
 
@@ -355,6 +376,8 @@ Keep new essays as drafts until publication is authorised. Existing published es
 The September 2026 work is recorded in [the initial editorial review](docs/editorial-review-2026-09.md) and [the complete canon pass](docs/canon-complete-pass-2026-09.md), including its remaining evidential limits.
 
 ## Social Media & Distribution
+
+The formats below apply only to social posts. Let each essay find its own cadence.
 
 ### Daily Social Loop
 
