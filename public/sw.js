@@ -1,7 +1,7 @@
 // Service Worker for Age of Wonders
 // Stale-while-revalidate: instant from cache, fresh in background
 
-const CACHE_VERSION = 'age-of-wonders-v198';
+const CACHE_VERSION = 'age-of-wonders-v199';
 
 // Install event - take over immediately
 self.addEventListener('install', () => {
@@ -64,10 +64,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Let the browser handle video seeking, partial responses and the large 3D bundle.
+  // Let the browser handle video seeking, partial responses and the 3D bundles.
   const path = new URL(event.request.url).pathname;
-  if (path === '/sw.js' || path.startsWith('/media/bridge-to-infinity/') ||
-      path.startsWith('/media/computational-abundance/') ||
+  if (path === '/sw.js' || path.startsWith('/media/') ||
       path.startsWith('/play/infinite-canvas/') ||
       event.request.headers.has('range') || ['video', 'audio'].includes(event.request.destination)) {
     return;

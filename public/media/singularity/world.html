@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#051622">
+ <title>Singularity — Age of Wonders</title>
+ <link rel="icon" href="data:,">
+ <link rel="preload" href="./assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body class="loading" data-mode="cover">
+<canvas id="world" aria-label="An interactive journey through Singularity"></canvas>
+<div id="veil"></div>
+<header id="mast">
+ <a class="brand" href="../../" aria-label="Age of Wonders home"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15"/><ellipse cx="21" cy="21" rx="22" ry="6" transform="rotate(-38 21 21)"/><circle cx="33" cy="12" r="2.3" fill="currentColor"/></svg>Age of Wonders</a>
+ <a class="text" target="_blank" rel="noopener" href="/essays/singularity/">Read the essay <i data-icon="arrow"></i></a>
+</header>
+<main id="cover">
+ <h1><em>Singularity</em></h1>
+ <p>What might a civilisation leave behind?</p>
+ <div class="actions">
+  <button class="pill primary" id="begin"><i data-icon="play"></i><span>Begin journey</span></button>
+  <button class="pill" id="explore"><i data-icon="cube"></i>Explore in 3D</button>
+ </div>
+</main>
+<div id="loading" role="status"><div class="loader"></div><span>Singularity</span></div>
+<div id="coverbar">
+ <span id="length">01:30</span>
+ <button data-voice class="text" aria-pressed="true" title="Narration (V)">Voice on</button>
+ <button data-sound class="text" title="Toggle sound"><i data-icon="sound"></i>Sound on</button>
+ <button data-screen class="square" aria-label="Full screen" title="Full screen"><i data-icon="full"></i></button>
+</div>
+<div id="player">
+ <div id="now" class="topbar">
+  <button class="back" title="Back to title" data-return><i data-icon="back"></i>Back</button>
+  <button id="dive" class="pill"><i data-icon="cube"></i>Explore scene</button>
+ </div>
+ <div id="caption"></div>
+ <div id="legend"></div>
+ <div id="transport">
+  <div id="track"><div id="bars"></div><input type="range" id="time" aria-label="Journey time" min="0" max="90" step=".01" value="0"></div>
+  <div class="panel">
+   <button id="play" class="square" aria-label="Pause" title="Play or pause (Space)"><i data-icon="pause"></i></button>
+   <button class="square" id="previous" title="Previous chapter" aria-label="Previous chapter"><i data-icon="prev"></i></button>
+   <button class="square" id="next" title="Next chapter" aria-label="Next chapter"><i data-icon="next"></i></button>
+   <span id="clock"></span>
+   <button id="list" class="text" aria-label="Chapters" aria-expanded="false"><i data-icon="list"></i><span id="chapter"></span></button>
+   <button class="square" data-voice aria-pressed="true" title="Narration (V)" aria-label="Narration"></button>
+   <button class="square" id="sub" aria-pressed="true" title="Captions (C)" aria-label="Captions"><i data-icon="cc"></i></button>
+   <button data-sound class="square" title="Toggle sound (M)" aria-label="Sound"><i data-icon="sound"></i></button>
+   <button data-screen class="square" aria-label="Full screen" title="Full screen (F)"><i data-icon="full"></i></button>
+  </div>
+ </div>
+ <div id="chapters" hidden></div>
+</div>
+<div id="lab">
+ <div class="topbar">
+  <button class="back" data-return><i data-icon="back"></i>Back</button>
+  <div class="right"><button data-sound class="square" title="Toggle sound" aria-label="Sound"></button><button data-screen class="square" aria-label="Full screen" title="Full screen"></button><button class="pill" id="resume"></button></div>
+ </div>
+ 
+ <aside id="details">
+  <h2 id="feature"></h2>
+  <p id="copy"></p>
+  <div id="readings"></div>
+  <div id="params">
+   <div id="capacity" role="group" aria-label="Options"></div>
+   <label id="currentLabel" for="current">Setting <output id="speed"></output></label>
+   <input type="range" id="current">
+   <div id="risk"></div>
+  </div>
+  <a target="_blank" rel="noopener" id="source" class="text">Appendix <i data-icon="arrow"></i></a>
+ </aside>
+ <div id="labbar">
+  <div class="tools">
+   <button id="out" class="square" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+   <button id="reset" class="square" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i></button>
+   <button id="in" class="square" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+  </div>
+  <div id="modes" aria-label="Scenes"></div>
+  <span class="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom</span>
+ </div>
+</div>
+<div id="shade"></div>
+<script id="voyage" data-music="./assets/score.m4a" data-narration="./assets/narration.m4a" src="./voyage.js"></script>
+</body></html>

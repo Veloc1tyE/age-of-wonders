@@ -117,8 +117,8 @@ if (!import.meta.env.PROD) {
     <time datetime={publishedTime.slice(0, 10)}>
       {entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
     </time>
-    {(slug === 'bridge-to-infinity' || slug === 'computational-abundance') && (
-      <a class="film-link" href={`/films/${slug}/`} data-astro-reload>
+    {currentIndex >= 0 && (
+      <a class="film-link" href={`/films/${slug}/`} data-astro-reload data-astro-prefetch="false">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="10.5" stroke="currentColor" />
           <path d="M10 7.8 16.5 12 10 16.2Z" fill="currentColor" />
@@ -158,6 +158,12 @@ if (!import.meta.env.PROD) {
         </a>
       )}
     </nav>
+  )}
+
+  {currentIndex >= 0 && (
+    <a class="collection-link" href={`/films/#${entry.slug}`} data-astro-reload data-astro-prefetch="false">
+      All films and interactive journeys <span aria-hidden="true">→</span>
+    </a>
   )}
 
   <!-- Edit Mode (localhost only) -->
@@ -314,6 +320,20 @@ if (!import.meta.env.PROD) {
     text-decoration: underline;
   }
 
+  .collection-link {
+    display: block;
+    width: fit-content;
+    margin: 44px auto 0;
+    font: 400 14px/1.5 "Inter", sans-serif;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .collection-link:is(:hover, :focus-visible) {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
   .supersession-note {
     margin: -16px 0 48px;
     padding: 16px 20px;
@@ -425,7 +445,7 @@ if (!import.meta.env.PROD) {
   }
 
   @media print {
-    .essay-nav, .essay-subscribe {
+    .essay-nav, .essay-subscribe, .collection-link {
       display: none;
     }
   }
