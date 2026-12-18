@@ -117,8 +117,8 @@ if (!import.meta.env.PROD) {
     <time datetime={publishedTime.slice(0, 10)}>
       {entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
     </time>
-    {slug === 'bridge-to-infinity' && (
-      <a class="film-link" href="/films/bridge-to-infinity/" data-astro-reload>
+    {(slug === 'bridge-to-infinity' || slug === 'computational-abundance') && (
+      <a class="film-link" href={`/films/${slug}/`} data-astro-reload>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="10.5" stroke="currentColor" />
           <path d="M10 7.8 16.5 12 10 16.2Z" fill="currentColor" />
